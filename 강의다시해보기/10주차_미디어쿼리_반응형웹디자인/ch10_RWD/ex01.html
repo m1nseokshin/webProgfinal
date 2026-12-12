@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- TODO 2.뷰포인트 확인 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기본 해상도의 이해</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        ul,
+        ol,
+        li {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border: 1px solid rgb(195, 195, 239);
+
+        }
+
+        li {
+            background-color: beige;
+        }
+
+        /* TODO 04. 폰트사이즈 설정*/
+        .card {
+            font-size: 16px;
+            /* 기준 크기 */
+            padding: 1.5em;
+        }
+
+        .card h2 {
+            font-size: 1.5em;
+            /* 24px */
+        }
+
+        .card p {
+            font-size: 1em;
+            /* 16px */
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+
+        SECTION {
+            MARGIN: 30PX;
+        }
+
+        /* TODO 01. 이미지 사이즈를 줄여보자.width: 100px; */
+        img {}
+
+        /* TODO 03. 고정형 레이아웃, 유동형레이아웃 max-width*/
+        .container {}
+
+        div {
+            border: 1px solid #eee;
+            background-color: aqua;
+            padding: 50px;
+            text-align: center;
+        }
+
+        /* TODO 04. px, % 변화- width: 100%; */
+        .imgSize img {
+            width: 100%;
+        }
+
+        /* TODO 04. px, % 변화- font-size: 0.75em; */
+        imgSize p {}
+
+
+        /* TODO 05. 메뉴 만들기             display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;*/
+        .header {}
+
+        /* display: flex;
+            flex-wrap: wrap;
+            gap: 16px; */
+        .menu {}
+
+        .menu a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        /* TODO 07. Grid             display: grid;
+            grid-template-columns: repeat(3, 1fr); gap: 20px; */
+        .card-grid {
+
+            /* grid-template-columns: 1fr 2fr 1fr; */
+
+        }
+
+        /* TODO 06. 미디어쿼리-반응형 확장 */
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <a href="#" class="logo">ART PICK</a>
+
+        <nav>
+            <ul class="menu">
+                <li><a href="#">전시 소개</a></li>
+                <li><a href="#">프로그램</a></li>
+                <li><a href="#">갤러리</a></li>
+                <li><a href="#">문의하기</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>1. 이미지의 불러와서 너비를 변경 해 보자.</h2>
+            <img src="image/art01.svg" alt="디지털 아트 작품">
+        </section>
+        <section>
+            <h2>2. 고정형 레이아웃, 유동형레이아웃 max-width</h2>
+            <div class="container">
+                고정형 레이아웃
+            </div>
+        </section>
+
+        <section>
+
+            <div class="card">
+                <h2>상대 단위와 절대 단위-px, % 변화</h2>
+                <p><img src="image/art01.svg" alt="디지털 아트 작품"></p>
+                <p>폰트사이즈: 일반적으로 px root 잡고, 나머지는 상대적 크기</p>
+            </div>
+        </section>
+
+        <section>
+
+            <div>
+                <h2>3. Grid는 여러 열과 행으로 이루어진 콘텐츠 배치</h2>
+                <ul class="card-grid">
+                    <li>박스1</li>
+                    <li>박스1</li>
+                    <li>박스1</li>
+                    <li>박스1</li>
+                    <li>박스1</li>
+                    <li>박스1</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

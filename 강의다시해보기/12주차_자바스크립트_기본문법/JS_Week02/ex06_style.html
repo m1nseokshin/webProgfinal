@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>실습06 CSS classList</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* 실습용: 수업에서 직접 수정할 CSS만 HTML에 작성 */
+      /* 다크모드 스타일 정의하기 */
+      body.dark {
+        background: #152339;
+        color: white;
+      }
+
+      body.dark main {
+        background: #253751;
+        border-color: #41546d;
+      }
+
+      body.dark h1 {
+        color: #eef5ff;
+      }
+
+      body.dark .result {
+        background: #354a65;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>Section 06. classList로 스타일 변경하기</h1>
+      <h2>classList</h2>
+      <p>
+        자바스크립트는 CSS 클래스를 추가·제거·전환하여 화면 스타일을 변경할 수
+        있다.
+      </p>
+      <ul>
+        <li>add("dark"):클래스 추가</li>
+        <li>remove("dark"): 클래스 제거</li>
+        <li>toggle("dark"): 있으면 제거, 없으면 추가</li>
+        <li>contains("dark"): 클래스 포함 여부 확인</li>
+      </ul>
+
+      <hr />
+      <h2>실습6. 다크모드 토글</h2>
+      <p>버튼을 누를 때마다 화면 스타일과 버튼 글자가 바뀐다.</p>
+
+      <!-- classList를 활용한 다크모드 만들기 -->
+      <button id="themeBtn">다크모드</button>
+      <p id="result" class="result">현재 라이트모드이다.</p>
+    </main>
+
+    <script>
+      //2.버튼 요소 선택하기
+      const button = document.querySelector("#themeBtn");
+      const result = document.querySelector("#result");
+
+      //3.클릭 이벤트 등록하기
+      button.addEventListener("click", function () {
+        // 버튼을 클릭하면 실행할 코드
+        document.body.classList.toggle("dark");
+
+        if (document.body.classList.contains("dark")) {
+          button.textContent = "라이트모드";
+          result.textContent = "현재 다크모드이다.";
+        } else {
+          button.textContent = "다크모드";
+          result.textContent = "현재 라이트모드이다.";
+        }
+      });
+    </script>
+  </body>
+</html>

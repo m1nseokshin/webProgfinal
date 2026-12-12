@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>부산의 날씨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <h1>부산의 날씨</h1>
+        <p>오늘 부산의 날씨 정보를 확인하여 보자.</p>
+        <h2 id="temp">-- °C</h2>
+        <p id="humidity">습도: -- %</p>
+        <button id="weatherBtn">날씨 정보 가져오기</button>
+        <p id="result">버튼을 클릭하여 주세요.</p>
+        <p class="source">Weather data: <a href="https://open-meteo.com/">Open-Meteo</a></p>
+    </main>
+    <script>
+        // STEP 01. 주요 DOM 요소 선택하기
+        const temp = document.getElementById("temp");
+        const humidity = document.getElementById("humidity");
+        const weatherBtn = document.getElementById("weatherBtn");
+        const result = document.getElementById("result");
+
+        // STEP 02. 초기 데이터 정의하기
+        const url = "https://api.open-meteo.com/v1/forecast" +
+            "?latitude=35.18&longitude=129.07" +
+            "&current=temperature_2m,relative_humidity_2m" +
+            "&timezone=Asia%2FSeoul";
+
+        // STEP 03. 기능별 함수 작성하기
+        async function getWeather() {
+            result.textContent = "날씨 정보를 가져오는 중입니다.";
+
+            // TODO 01. 날씨 데이터 요청하기
+            _______작성_______
+
+            // TODO 02. JSON 데이터 변환하기
+            _______작성_______
+
+            // TODO 03. 화면에 출력하기
+            _______작성_______
+            _______작성_______
+            _______작성_______
+
+        }
+
+        // STEP 04. 이벤트 연결하기
+        _______작성_______
+
+        // STEP 05. 프로그램 초기화하기
+        // 버튼 클릭 시 조회한다. 자동 조회하려면 getWeather();를 추가한다.
+        _______작성_______
+    </script>
+</body>
+
+</html>

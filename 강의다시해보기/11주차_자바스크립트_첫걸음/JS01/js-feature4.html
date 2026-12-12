@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 특징4</title>
+    <style>
+        body {
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .dark {
+            background: #171A21;
+            color: #F6F4EE;
+        }
+
+        .dark mark {
+            background: #F2C230;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>메뉴, 탭, 슬라이드 같은 UI 만들기</h1>
+    <p>자바스크립트로 햄버거 메뉴, 이미지 슬라이드, 탭 메뉴, 아코디언, 팝업창, 모달창, 드롭다운, <mark>다크모드 전환</mark> 같은 UI를 만들 수 있다.</p>
+    <p>이런 기능은 사용자 경험(UX)을 높인다. 원리는 간단하다. 클릭(이벤트)을 받으면 요소를 보이거나 숨기거나, 클래스를 바꾼다(DOM 조작).</p>
+
+    <hr>
+    <h2>맛보기 1 · 다크모드</h2>
+    <button onclick="toggleTheme()">다크모드 켜기/끄기</button>
+
+    <h2>맛보기 2 · 아코디언</h2>
+    <button onclick="toggleAnswer()">Q. 자바스크립트는 어디에서 실행될까? ▼</button>
+    <p id="answer" hidden>A. 웹 브라우저 안에서 실행된다. 그래서 따로 설치할 것이 없다.</p>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle("dark");      // dark 클래스를 붙였다 뗐다
+        }
+
+        function toggleAnswer() {
+            const answer = document.getElementById("answer");
+            answer.hidden = !answer.hidden;              // 숨김 ↔ 보임
+        }
+    </script>
+
+</body>
+
+</html>

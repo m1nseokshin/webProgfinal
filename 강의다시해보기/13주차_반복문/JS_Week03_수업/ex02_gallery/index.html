@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실습 02 · 작품 검색 갤러리</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="wrap">
+    <h1>졸업전시 작품 검색</h1>
+    <p class="sub">배열 + for...of + if로 원하는 작품만 골라 보여 준다.</p>
+
+    <input id="searchInput" aria-label="작품명 검색" type="text" placeholder="검색어 입력 (예: 아트)">
+    <p id="countText" class="hint"></p>
+    <ul id="artList" class="art-list"></ul>
+  </main>
+  <script>
+    // 실습 02 · 졸업전시 작품 검색 | 학생용 TODO
+    // HTML과 CSS는 제공된다. 아래 TODO 01~05를 교안 순서대로 완성한다.
+
+    // DOM 요소 선택 (제공 코드)
+    //<input id="searchInput" 박스 영역
+    const searchInput = document.getElementById("searchInput");
+    //개수 표시 영역 = p id="countText"
+    const countText = document.getElementById("countText");
+    //<ul id="artList
+    const artList = document.getElementById("artList");
+
+    // TODO 01. 전시 작품명 6개를 배열에 입력한다.
+    // 교안 STEP 01의 문자열 여섯 개를 여기에 작성한다.
+    const arts = [
+      "미디어아트 포스터",
+      "인터랙티브 조명",
+      "사운드 설치",
+      "제너러티브 아트",
+      "모션 그래픽 영상",
+      "AI 아트 북"
+    ];
+
+    // console.log로 리스트를 읽어보자.
+
+    // 검색 결과를 화면에 다시 그리는 함수 (기본 틀 제공)-render()
+    function render() {
+      _______작성________  // 검색어 앞뒤 공백 제거
+      _______작성________  // 이전 결과 artList 지우기
+      _______작성________  // 찾은 작품 개수 found = 0
+
+      // TODO 02. for...of와 if, includes()를 이용
+
+
+
+
+      // TODO 03. 검색 결과가 0개일 때 안내 문구를 출력한다.
+
+
+
+
+
+      // TODO 04. 검색 결과 개수 출력
+
+    } //함수 end
+
+    // TODO 05. 검색창에 글자를 입력할 때마다 render() 실행하도록 연결한다.
+
+
+    // 페이지를 처음 열었을 때 한 번 실행한다.
+    render();
+
+  </script>
+</body>
+
+</html>

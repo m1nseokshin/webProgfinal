@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11주차 04 · 좋아요 버튼</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+            background: #F6F4EE;
+            color: #1C1F26;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 40px 20px;
+            transition: background 0.4s;
+        }
+        .tag { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #8A6100; margin: 0; }
+        h1 { margin: 0; font-size: 40px; text-align: center; transition: color 0.3s; }
+        .card {
+            background: #FFFDF7;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(23, 26, 33, 0.08);
+            text-align: center;
+            min-width: 320px;
+        }
+        button {
+            font: inherit;
+            font-weight: 700;
+            padding: 12px 22px;
+            margin: 4px;
+            border: 0;
+            border-radius: 12px;
+            background: #1E222B;
+            color: #F2C230;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+        }
+        button:hover { background: #3A4150; }
+        button:active { transform: scale(0.95); }
+        footer { font-size: 12px; color: #8C93A3; }
+    </style>
+    <style>
+        .post-img {
+            width: 280px; height: 200px; border-radius: 16px; margin-bottom: 16px;
+            background: linear-gradient(135deg, #F2C230, #E4572E 60%, #3A6EA5);
+        }
+        .like-row { display: flex; align-items: center; gap: 12px; justify-content: center; }
+        #heart {
+            font-size: 44px; background: none; color: #1C1F26; padding: 0 8px;
+            transition: transform 0.2s, color 0.2s;
+        }
+        #heart:hover { background: none; }
+        #heart.on { color: #E4572E; transform: scale(1.25); }
+        #likes { font-size: 22px; font-weight: 700; }
+    </style>
+</head>
+
+<body>
+    <p class="tag">11주차 · 04 좋아요 버튼</p>
+    <div class="card">
+        <div class="post-img"></div>
+        <div class="like-row">
+            <button id="heart" onclick="toggleLike()">♡</button>
+            <span>좋아요 <span id="likes">128</span>개</span>
+        </div>
+    </div>
+    <footer>Copyright(c) AIPICK. Jungsoo Bae</footer>
+
+    <script>
+        const heart = document.getElementById("heart");
+        const likesText = document.getElementById("likes");
+
+        let likes = 128;      // 좋아요 수
+        let liked = false;    // 내가 눌렀는지 (true / false)
+
+        function toggleLike() {
+            if (liked) {
+                // 이미 눌렀다면 → 취소
+                likes = likes - 1;
+                heart.textContent = "♡";
+            } else {
+                // 아직 안 눌렀다면 → 좋아요
+                likes = likes + 1;
+                heart.textContent = "♥";
+            }
+
+            liked = ___①___;                 // true ↔ false 뒤집기
+            heart.___②___.toggle("on");  // on 클래스를 붙였다 뗐다 (CSS가 빨갛게, 크게)
+            likesText.textContent = likes;
+        }
+    </script>
+</body>
+
+</html>

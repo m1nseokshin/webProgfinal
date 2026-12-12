@@ -1,0 +1,105 @@
+:root {
+  --ink: #1a2540;
+  --muted: #67738a;
+  --accent: #2558c8;
+  --line: #e4eaf2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  color: var(--ink);
+  background: #f6f8fc;
+  line-height: 1.55;
+}
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: 1100px;
+  width: calc(100% - 40px);
+  margin: 0 auto;
+}
+
+/* TODO 01: 스크롤 시 상단에 고정되도록 position: sticky; top: 0; z-index: 30; 작성 */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  /* 여기에 작성 */
+}
+
+/* TODO 02: Flexbox로 로고와 메뉴를 양 끝 정렬(space-between) 및 세로 가운데 정렬 */
+.header-inner {
+  padding: 18px 0;
+  /* 여기에 작성 */
+}
+.logo { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+.logo span { color: var(--accent); }
+.nav-list {
+  margin: 0; padding: 0; list-style: none;
+  display: flex; gap: 24px;
+}
+.nav-list a { font-size: 14px; font-weight: 600; color: #47536a; }
+
+.hero {
+  margin: 28px 0 36px;
+  padding: 44px 48px;
+  border-radius: 20px;
+  background: linear-gradient(110deg, #e6efff, #f0ecff 60%, #fff0e8);
+}
+.eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: 1px; }
+.hero h1 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 38px); line-height: 1.25; }
+.hero p:last-child { margin: 0; font-size: 14px; color: var(--muted); }
+
+.section-title {
+  margin-bottom: 18px;
+  display: flex; justify-content: space-between; align-items: end; gap: 12px;
+}
+.section-title h2 { margin: 0; font-size: 22px; }
+.section-title p { margin: 0; font-size: 13px; color: var(--muted); }
+.programs { padding-bottom: 60px; }
+
+/* TODO 03: 균등 3열 Grid (repeat(3, minmax(0, 1fr)), gap: 20px) 및 featured 카드 2열 확장 */
+.card-grid {
+  /* 여기에 작성 */
+}
+.card--featured {
+  /* 여기에 작성 */
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(30, 54, 90, 0.05);
+}
+.card__thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+.card--featured .card__thumb { aspect-ratio: 16 / 7; }
+.badge {
+  position: absolute; top: 14px; left: 14px;
+  background: #fff; color: var(--ink);
+  font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+}
+.card__body { padding: 18px; }
+.card__category { margin: 0 0 6px; font-size: 11px; font-weight: 800; color: var(--accent); }
+.card__title { margin: 0 0 6px; font-size: 18px; }
+.card__desc { margin: 0; font-size: 13px; color: var(--muted); }
+
+.site-footer {
+  padding: 24px 0; text-align: center; font-size: 12px; color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* TODO 04: 900px 이하에서 .card-grid를 2열로 변경 */
+@media (max-width: 900px) {
+
+}
+
+/* TODO 05~06: 600px 이하에서 1열 전환, featured span 해제, .card 내부 112px 2열 리스트 */
+@media (max-width: 600px) {
+
+}

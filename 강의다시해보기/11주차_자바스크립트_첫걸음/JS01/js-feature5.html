@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 특징5</title>
+</head>
+
+<body>
+    <h1>서버에서 데이터 가져오기</h1>
+    <p>자바스크립트는 외부 서버의 데이터를 가져와 화면에 보여 줄 수 있다. 이때 <mark>Fetch API</mark>를 사용한다.</p>
+    <p>영화 검색, 날씨 정보, 뉴스 목록, 도서 검색 사이트가 이 방식을 쓴다. 맛보기에서는 같은 폴더의 <code>data.json</code> 파일을 서버 데이터라고 생각하고 가져온다.</p>
+
+    <hr>
+    <h2>맛보기</h2>
+    <button onclick="loadData()">작품 목록 가져오기</button>
+    <ul id="list"></ul>
+    <p><small>※ VS Code의 Live Server로 열어야 동작한다. (파일을 더블클릭해서 열면 보안 때문에 막힌다)</small></p>
+
+    <script>
+        function loadData() {
+            fetch("data.json")                              // 1. 데이터 요청(주문)
+                .then(response => response.json())          // 2. 받은 응답을 JS 데이터로(포장 풀기)
+                .then(data => {                             // 3. 데이터 사용
+                    console.log(data);
+                    const list = document.getElementById("list");
+                    list.innerHTML = "";
+                    for (const item of data) {
+                        list.innerHTML += `<li>${item.title} — ${item.artist}</li>`;
+                    }
+                });
+        }
+    </script>
+
+    <footer><small>Copyright(c) AIPICK. Jungsoo Bae</small></footer>
+</body>
+
+</html>

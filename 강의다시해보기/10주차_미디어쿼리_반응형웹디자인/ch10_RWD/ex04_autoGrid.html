@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반응형 Grid와 clamp() 실습</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, 'Malgun Gothic', sans-serif;
+            color: #222;
+        }
+
+        /* 예제 02: clamp()로 제목과 여백 자동 조절 */
+        .hero {
+            padding: clamp(24px, 5vw, 80px);
+            background: #f2f5fc;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: clamp(1.5rem, 3vw, 3rem);
+            color: #234d89;
+        }
+
+        .hero p {
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1200px;
+            margin: 36px auto;
+        }
+
+        /* 예제 01: @media 없이 자동으로 바뀌는 카드 열 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            padding: 28px 16px;
+            border-radius: 12px;
+            background: #e3efff;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .card:nth-child(even) {
+            background: #ffe9da;
+        }
+
+        .notes {
+            margin-top: 28px;
+            padding: 18px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        .notes h2 {
+            margin: 0 0 8px;
+            font-size: 1.1rem;
+        }
+
+        .notes p {
+            margin: 6px 0;
+        }
+
+        code {
+            background: #f1f1f1;
+            padding: 2px 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <h1>ART PICK 전시 프로그램</h1>
+        <p>브라우저 너비를 변경하여 제목 크기와 여백의 변화를 확인하자.</p>
+    </header>
+
+    <main>
+        <h2>전시 카드 목록</h2>
+        <div class="card-grid">
+            <div class="card">전시 01</div>
+            <div class="card">전시 02</div>
+            <div class="card">전시 03</div>
+            <div class="card">전시 04</div>
+            <div class="card">전시 05</div>
+            <div class="card">전시 06</div>
+        </div>
+
+        <section class="notes">
+            <h2>💻 실습 확인</h2>
+            <p><strong>① Grid:</strong> <code>auto-fit</code>은 공간에 맞추어 열 수를 정하고, <code>minmax()</code>는 열의 최소·최대 크기를
+                설정한다.</p>
+            <p><strong>② clamp():</strong> <code>clamp(최소값, 선호값, 최대값)</code>은 화면에 따라 제목 크기와 안쪽 여백을 조절한다.</p>
+            <p><strong>✏️ 연습:</strong> 카드의 <code>250px</code>을 <code>180px</code>로, 제목의 <code>3vw</code>를
+                <code>4vw</code>로 변경하여 비교한다.</p>
+        </section>
+    </main>
+</body>
+
+</html>

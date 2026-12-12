@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹프로그래밍 기말고사 — 03 주차별 16:9 강의자료 (36장)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <style>
+    :root {
+      /* SDM Surfaces */
+      --sdm-bg: #FFFFFF;
+      --sdm-bg-lavender: #F1F1FB;
+      --sdm-bg-light: #F8F8F8;
+      --sdm-bg-card: #E7EAF6;
+      --sdm-bg-card-alt: #E6EBFF;
+      --sdm-bg-dark: #000000;
+
+      /* SDM Typography Colors */
+      --sdm-ink: #111111;
+      --sdm-ink-kr: #8C8C8C;
+      --sdm-ink-muted: #999999;
+      --sdm-ink-on-dark: #FFFFFF;
+      --sdm-ink-on-dark-kr: rgba(255, 255, 255, 0.68);
+
+      /* SDM Brand Accents */
+      --sdm-soft-pink: #FFE3F2;
+      --sdm-pink: #FF9CD2;
+      --sdm-purple: #95A2FE;
+      --sdm-blue: #408CFE;
+
+      /* Borders & Radii */
+      --sdm-hairline: #E5E7EB;
+      --sdm-radius-card: 12px;
+      --sdm-radius-sharp: 0px;
+
+      /* Type & Layout */
+      --sdm-font: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --sdm-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sdm-canvas-width: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sdm-font);
+      background: #F4F5F7;
+      color: var(--sdm-ink);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      width: 100%;
+      overflow-x: clip;
+    }
+
+    .sdm-canvas,
+    .sdm-slide,
+    .sdm-header-split > *,
+    .sdm-split-2 > *,
+    .sdm-grid-3 > *,
+    .sdm-grid-2 > * {
+      min-width: 0;
+    }
+
+    /* Sticky Single-Row Compact Topbar */
+    .sdm-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sdm-hairline);
+      padding: 7px clamp(14px, 2vw, 28px);
+    }
+    .sdm-topbar-inner {
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sdm-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--sdm-ink);
+      white-space: nowrap;
+    }
+    .sdm-brand-mark {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      border-bottom: 1.5px solid var(--sdm-ink);
+      padding-bottom: 1px;
+    }
+    .sdm-brand-sub { font-size: 10.5px; color: var(--sdm-ink-muted); }
+    .sdm-nav { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+    .sdm-nav a {
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--sdm-ink-kr);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .sdm-nav a:hover { color: var(--sdm-ink); background: var(--sdm-bg-light); }
+    .sdm-nav a.is-active {
+      color: var(--sdm-ink);
+      background: var(--sdm-bg-lavender);
+      border-color: rgba(149, 162, 254, 0.45);
+    }
+
+    /* Inline Toolbar (Same Row on Wide Desktop) */
+    .sdm-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .sdm-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .sdm-chip {
+      appearance: none;
+      border: 1px solid var(--sdm-hairline);
+      background: #FFFFFF;
+      color: var(--sdm-ink-kr);
+      font-family: var(--sdm-font);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .sdm-chip:hover { border-color: var(--sdm-ink); color: var(--sdm-ink); }
+    .sdm-chip.is-active {
+      background: var(--sdm-ink);
+      border-color: var(--sdm-ink);
+      color: #FFFFFF;
+    }
+    .sdm-btn {
+      appearance: none;
+      border: 1px solid var(--sdm-ink);
+      background: var(--sdm-ink);
+      color: #FFFFFF;
+      font-family: var(--sdm-font);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .sdm-btn:hover { opacity: 0.86; }
+    .sdm-btn--ghost {
+      background: #FFFFFF;
+      color: var(--sdm-ink);
+      border-color: var(--sdm-hairline);
+    }
+    .sdm-btn--ghost:hover { border-color: var(--sdm-ink); opacity: 1; }
+
+    /* SDM Slide Deck Canvas — Full-Screen Presentation Mode */
+    body.deck-mode.present-mode {
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--sdm-bg);
+    }
+    body.deck-mode .sdm-canvas {
+      width: 100%;
+      max-width: 1360px;
+      margin: 20px auto 32px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    body.deck-mode.present-mode .sdm-canvas {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      gap: 0;
+    }
+    body.deck-mode .sdm-slide {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--sdm-bg);
+      padding: clamp(20px, 2.6vw, 40px) clamp(24px, 4.5vw, 72px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    body.deck-mode.present-mode .sdm-slide { display: none; }
+    body.deck-mode.present-mode .sdm-slide.is-present-active {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      box-shadow: none;
+      overflow-y: auto;
+    }
+    .sdm-slide.is-hidden { display: none !important; }
+
+    .sdm-slide--lavender { background: var(--sdm-bg-lavender) !important; }
+    .sdm-slide--light { background: var(--sdm-bg-light) !important; }
+    .sdm-slide--dark {
+      background: var(--sdm-bg-dark) !important;
+      color: var(--sdm-ink-on-dark);
+    }
+
+    /* Slide Header & Footer Chrome */
+    .sdm-slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .sdm-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--sdm-ink);
+    }
+    .sdm-slide--dark .sdm-eyebrow { color: var(--sdm-ink-on-dark); }
+    .sdm-slide-num {
+      font-size: 11px;
+      color: var(--sdm-ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .sdm-slide--dark .sdm-slide-num { color: rgba(255, 255, 255, 0.45); }
+
+    /* SDM Typography (Balanced for Edge-to-Edge Fullscreen) */
+    .sdm-title {
+      font-size: clamp(22px, 2.2vw, 34px);
+      font-weight: 500;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      color: var(--sdm-ink);
+      word-break: keep-all;
+    }
+    .sdm-title .accent { color: var(--sdm-purple); }
+    .sdm-title .accent-blue { color: var(--sdm-blue); }
+    .sdm-title .accent-pink { color: var(--sdm-pink); }
+    .sdm-slide--dark .sdm-title { color: var(--sdm-ink-on-dark); }
+
+    .sdm-body-main {
+      font-size: clamp(12.5px, 0.98vw, 15px);
+      font-weight: 400;
+      line-height: 1.54;
+      color: var(--sdm-ink);
+      word-break: keep-all;
+    }
+    .sdm-body-sub {
+      font-size: clamp(11px, 0.88vw, 13px);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--sdm-ink-kr);
+      margin-top: 6px;
+      word-break: keep-all;
+    }
+    .sdm-slide--dark .sdm-body-main { color: var(--sdm-ink-on-dark); }
+    .sdm-slide--dark .sdm-body-sub { color: var(--sdm-ink-on-dark-kr); }
+
+    .sdm-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .sdm-pill--prof { background: var(--sdm-soft-pink); color: #8A1C59; }
+    .sdm-pill--trap { background: #111111; color: #FFFFFF; }
+    .sdm-pill--easy { background: var(--sdm-bg-card); color: #24387A; }
+    .sdm-slide--dark .sdm-pill--prof { background: var(--sdm-pink); color: #111111; }
+
+    /* Header Archetypes */
+    .sdm-header-split {
+      display: grid;
+      grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+      gap: clamp(16px, 2.8vw, 36px);
+      align-items: start;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+    .sdm-centered {
+      max-width: 660px;
+      margin: auto;
+      text-align: center;
+    }
+    .sdm-wordmark {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      border-bottom: 1.5px solid var(--sdm-ink);
+      padding-bottom: 2px;
+      margin-bottom: 16px;
+    }
+    .sdm-slide--dark .sdm-wordmark { border-color: #FFFFFF; }
+
+    /* Body Layouts */
+    .sdm-slide-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+    .sdm-split-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+      gap: clamp(16px, 2.6vw, 32px);
+      align-items: center;
+    }
+    .sdm-split-2--code {
+      grid-template-columns: minmax(0, 50fr) minmax(0, 50fr);
+      align-items: stretch;
+    }
+    .sdm-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .sdm-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Visual Image Box */
+    .sdm-visual-box {
+      background: #FFFFFF;
+      border: 1px solid var(--sdm-hairline);
+      border-radius: var(--sdm-radius-card);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      max-height: min(44vh, 420px);
+      width: 100%;
+    }
+    .sdm-visual-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Cards & Role List */
+    .sdm-card {
+      background: var(--sdm-bg-light);
+      border-radius: var(--sdm-radius-card);
+      padding: clamp(14px, 1.4vw, 22px) clamp(16px, 1.6vw, 24px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sdm-card--lavender { background: var(--sdm-bg-card-alt); }
+    .sdm-card--white { background: #FFFFFF; border: 1px solid var(--sdm-hairline); }
+    .sdm-card-idx { font-size: clamp(10px, 0.82vw, 11.5px); color: var(--sdm-ink-muted); font-weight: 500; }
+    .sdm-card-title { font-size: clamp(13.5px, 1.15vw, 16.5px); font-weight: 600; color: var(--sdm-ink); letter-spacing: -0.015em; }
+    .sdm-card-desc { font-size: clamp(11.5px, 0.94vw, 14px); line-height: 1.56; color: #4B5563; word-break: keep-all; }
+
+    /* Line-by-Line Role Spec List */
+    .sdm-spec-list { display: flex; flex-direction: column; gap: clamp(5px, 0.55vh, 8px); }
+    .sdm-spec-item {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 146px) minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      padding-bottom: clamp(4px, 0.5vh, 7px);
+      border-bottom: 1px solid var(--sdm-hairline);
+      font-size: clamp(11.5px, 0.88vw, 13.5px);
+    }
+    .sdm-spec-num { color: var(--sdm-ink-muted); font-size: clamp(10px, 0.78vw, 11px); font-weight: 500; }
+    .sdm-spec-key { font-weight: 600; color: var(--sdm-ink); font-family: var(--sdm-mono); font-size: clamp(11px, 0.85vw, 12.8px); }
+    .sdm-spec-key--kr { font-family: var(--sdm-font); font-size: clamp(11.5px, 0.88vw, 13.2px); }
+    .sdm-spec-val { color: #4B5563; line-height: 1.46; word-break: keep-all; }
+    .sdm-slide--dark .sdm-spec-item { border-color: rgba(255, 255, 255, 0.16); }
+    .sdm-slide--dark .sdm-spec-key { color: #FFFFFF; }
+    .sdm-slide--dark .sdm-spec-val { color: rgba(255, 255, 255, 0.72); }
+
+    /* Syntax Highlighted Code Block */
+    .sdm-code-wrap {
+      background: #14161D;
+      border-radius: 10px;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .sdm-code-badge {
+      font-size: 10px;
+      color: #9CA3AF;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 5px;
+    }
+    .sdm-code {
+      color: #E5E7EB;
+      font-family: var(--sdm-mono);
+      font-size: clamp(11px, 0.86vw, 13.2px);
+      line-height: 1.48;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .sdm-slide--dark .sdm-code-wrap {
+      background: #14161D;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .tok-cmt { color: #7E889E; font-style: italic; }
+    .tok-kw  { color: #C4B5FD; font-weight: 500; }
+    .tok-str { color: #86EFAC; }
+    .tok-num { color: #FCD34D; }
+    .tok-tag { color: #FDA4AF; }
+    .tok-fn  { color: #7DD3FC; }
+
+    .sdm-ic {
+      font-family: var(--sdm-mono);
+      font-size: 0.92em;
+      background: rgba(149, 162, 254, 0.15);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--sdm-ink);
+    }
+    .sdm-slide--dark .sdm-ic {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    /* Callout */
+    .sdm-callout {
+      border-left: 2.5px solid var(--sdm-purple);
+      padding: 8px 12px;
+      background: var(--sdm-bg-lavender);
+      border-radius: 0 8px 8px 0;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--sdm-ink);
+      word-break: keep-all;
+    }
+    .sdm-callout--dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-left-color: var(--sdm-pink);
+    }
+
+    /* Slide Footer */
+    .sdm-slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 7px;
+      border-top: 1px solid var(--sdm-hairline);
+      font-size: 10px;
+      color: var(--sdm-ink-muted);
+      flex-shrink: 0;
+    }
+    .sdm-slide--dark .sdm-slide-foot {
+      border-color: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Presentation Bottom Controls */
+    .sdm-present-bar {
+      display: none;
+      flex-shrink: 0;
+      width: 100%;
+      background: #FFFFFF;
+      border-top: 1px solid var(--sdm-hairline);
+      padding: 8px clamp(16px, 3vw, 48px);
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    body.present-mode .sdm-present-bar { display: flex; }
+    @media (max-width: 1280px) {
+      .sdm-brand-sub { display: none; }
+    }
+    .sdm-deck-progress {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sdm-deck-track {
+      flex: 1;
+      height: 5px;
+      background: #D1D5DB;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .sdm-deck-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sdm-purple), var(--sdm-blue));
+      transition: width 0.2s ease;
+    }
+
+    @media (max-width: 900px) {
+      body.deck-mode.present-mode {
+        height: auto;
+        overflow-y: auto;
+      }
+      body.deck-mode.present-mode .sdm-slide.is-present-active {
+        width: 100%;
+      }
+      body.deck-mode .sdm-slide {
+        aspect-ratio: auto;
+        min-height: 440px;
+      }
+      .sdm-header-split,
+      .sdm-split-2,
+      .sdm-split-2--code,
+      .sdm-grid-3,
+      .sdm-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .sdm-visual-box { max-height: 250px; }
+    }
+  </style>
+</head>
+<body class="deck-mode present-mode">
+
+  <header class="sdm-topbar">
+    <div class="sdm-topbar-inner">
+      <a class="sdm-brand" href="#top">
+        <span class="sdm-brand-mark">웹프로그래밍 기말</span>
+        <span class="sdm-brand-sub">부산대 · 9~14주차</span>
+      </a>
+      <nav class="sdm-nav" aria-label="학습 메뉴">
+        <a href="final_quiz.html">01 필기 퀴즈</a>
+        <a href="final_practical.html">02 실기 훈련</a>
+        <a href="final_slides.html" class="is-active">03 강의자료</a>
+      </nav>
+      <div id="top" class="sdm-toolbar">
+        <div class="sdm-chip-row" id="weekFilters">
+          <button class="sdm-chip is-active" data-week="all">전체(36)</button>
+          <button class="sdm-chip" data-week="w09">9주</button>
+          <button class="sdm-chip" data-week="w10">10주</button>
+          <button class="sdm-chip" data-week="w11">11주</button>
+          <button class="sdm-chip" data-week="w12">12주</button>
+          <button class="sdm-chip" data-week="w13">13주</button>
+          <button class="sdm-chip" data-week="w14">14주</button>
+        </div>
+        <div class="sdm-chip-row">
+          <button class="sdm-btn sdm-btn--ghost" id="btnFullscreen">전체화면 (F)</button>
+          <button class="sdm-btn" id="btnTogglePresent">1장씩 보기</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="sdm-canvas" id="deckCanvas">
+
+    <!-- ==================== 01. 표지 ==================== -->
+    <section class="sdm-slide sdm-slide--lavender" data-week="all">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">기말고사 총정리 · 2026년 12월 15일</span>
+        <span class="sdm-slide-num">01 / 36</span>
+      </div>
+      <div class="sdm-centered">
+        <span class="sdm-wordmark">9~14주차 전체 예제 완전 해부</span>
+        <h1 class="sdm-title" style="font-size:clamp(26px,3.1vw,38px); margin-bottom:14px;">
+          모든 실습 코드 정답부터<br /><span class="accent">한 줄씩 무슨 역할인지</span> 끝낸다
+        </h1>
+        <p class="sdm-body-main">
+          키보드 좌우 화살표(<strong>← / →</strong>)로 넘기면서 보세요. 9주차부터 14주차까지 수업 예제 파일 하나도 안 빼놓고 전부 정답 코드, 구문 색상 강조, 그리고 줄별 역할 해설까지 다 정리했습니다.
+        </p>
+        <p class="sdm-body-sub">
+          솔직히 예제 코드 흐름만 이해하면 시험 문제는 졸라 쉽습니다. 대신 교수님이 중요하다고 한 포인트와 실제 실습 파일에서 자주 틀리는 함정은 따로 표시했으니 반드시 챙기세요.
+        </p>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>조작법: 키보드 ← / → 화살표 · 상단 주차 버튼으로 바로 이동</span>
+        <span>부산대학교 아트테크놀러지디자인전공</span>
+      </div>
+    </section>
+
+    <!-- ==================== 02. 9주차 개념 + 6대 원칙 ==================== -->
+    <section class="sdm-slide" data-week="w09">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">9주차 · 레이아웃 원리와 좋은 레이아웃 6대 원칙 (블로그 #486)</span>
+        <span class="sdm-slide-num">02 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--prof">교수님 중요 강조</span>
+          <h2 class="sdm-title">좋은 레이아웃의<br /><span class="accent">6가지 설계 원칙</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            시맨틱 태그(<span class="sdm-ic">header</span>, <span class="sdm-ic">nav</span>, <span class="sdm-ic">main</span>, <span class="sdm-ic">aside</span>, <span class="sdm-ic">footer</span>)는 역할만 구분하고 실제 배치는 CSS가 합니다. <span class="sdm-ic">box-sizing: border-box</span>는 padding·border를 너비에 포함하지만 <strong>margin은 포함 안 합니다</strong>. (이 함정에 절반은 걸림!)
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2">
+          <div class="sdm-visual-box">
+            <img src="img/w09_grid_flex.png" alt="1차원 Flexbox 정렬과 2차원 CSS Grid 매트릭스 도표" />
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key sdm-spec-key--kr">시각적 계층 구조</span><span class="sdm-spec-val">중요한 정보가 먼저 보이게 크기·위치 조절</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key sdm-spec-key--kr">정렬</span><span class="sdm-spec-val">관련 요소를 일정한 기준선에 맞춰 배치</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key sdm-spec-key--kr">간격</span><span class="sdm-spec-val">콘텐츠 사이에 적절한 여백 확보</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key sdm-spec-key--kr">일관성</span><span class="sdm-spec-val">메뉴·카드·버튼 등에 반복 배치 규칙 적용</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key sdm-spec-key--kr">반응성</span><span class="sdm-spec-val">다양한 화면 크기에서도 정보 구조·사용성 유지</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">06</span><span class="sdm-spec-key sdm-spec-key--kr">접근성</span><span class="sdm-spec-val">시각적 배치뿐 아니라 문서의 논리적 순서 고려</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>암기: 계층 · 정렬 · 간격 / 일관성 · 반응성 · 접근성 (블로그 #486 인포그래픽)</span>
+        <span>그리드 시스템 = 일정한 열과 간격 정리 (CSS Grid로 구현)</span>
+      </div>
+    </section>
+
+    <!-- ==================== 03. 9주차 예제 01 (ex01_display.html) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w09">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">9주차 예제 01 정답 · ex01_display.html</span>
+        <span class="sdm-slide-num">03 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--easy">기본 흐름 이해</span>
+          <h2 class="sdm-title">inline-block으로<br />3개 카드 <span class="accent-blue">한 줄 배치</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            HTML 줄바꿈도 인라인 요소 사이에서는 약 4px짜리 공백 글자로 취급됩니다. 그래서 부모 <span class="sdm-ic">.cards</span>에 <span class="sdm-ic">font-size: 0</span>을 주지 않으면 33.333% 카드 3개가 넘쳐서 다음 줄로 떨어집니다!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex01_display.html</span><span>CSS</span></div>
+            <pre class="sdm-code" data-lang="css">/* TODO 1: 줄바꿈 공백 제거 */
+.cards {
+  font-size: 0;
+}
+
+/* TODO 2: 한 줄 3등분 카드 배치 */
+.box {
+  display: inline-block;
+  width: calc(33.333% - 14px);
+  margin: 7px;
+  font-size: 18px;
+  vertical-align: top;
+}</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">font-size: 0</span><span class="sdm-spec-val">HTML 태그 사이 줄바꿈(공백 문자) 너비를 0으로 없애서 줄넘김 방지</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">inline-block</span><span class="sdm-spec-val">한 줄에 나란히 놓이면서 width/height/margin 크기도 적용 가능</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">calc(33.333% - 14px)</span><span class="sdm-spec-val">좌우 margin 7px씩(총 14px)을 3등분 너비에서 빼야 딱 100% 맞음</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">font-size: 18px</span><span class="sdm-spec-val">부모에서 0으로 끈 글자 크기를 카드 내부만 다시 복구!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">vertical-align: top</span><span class="sdm-spec-val">인라인블록 카드 높이가 달라도 윗선(top)을 깔끔하게 정렬</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>한계: 브라우저 너비가 좁아져도 자동 열 조절이 안 돼 Grid/Flexbox보다 불편함</span>
+        <span>9주차 실습 01 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 04. 9주차 예제 02 (ex02_position.html) ==================== -->
+    <section class="sdm-slide" data-week="w09">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">9주차 예제 02 정답 · ex02_position.html</span>
+        <span class="sdm-slide-num">04 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--trap">실습 파일 누락 주의!</span>
+          <h2 class="sdm-title">position 4종 세트<br /><span class="accent">배지 · 스티키 · 탑버튼</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            실습 파일 <span class="sdm-ic">ex02_position.html</span> 보니까 TODO 1(<span class="sdm-ic">.visual</span>)이 비어 있던데, 부모에 <span class="sdm-ic">relative</span> 안 주면 배지가 화면 맨 위 오른쪽으로 날아갑니다! <strong>absolute의 기준은 가장 가까운 static 아닌 조상</strong>입니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex02_position.html</span><span>CSS</span></div>
+            <pre class="sdm-code" data-lang="css">/* TODO 1: 배지의 기준점이 되는 부모 */
+.visual { position: relative; }
+
+/* TODO 2: 부모 오른쪽 위 16px 고정 */
+.badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* TODO 3: 스크롤 시 상단에 붙음 */
+.sticky { position: sticky; top: 0; z-index: 10; }
+
+/* TODO 4: 화면(뷰포트) 오른쪽 아래 고정 */
+.top { position: fixed; right: 24px; bottom: 24px; }</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">relative</span><span class="sdm-spec-val">원래 자리 공간을 유지하면서 자식 absolute 요소의 좌표 기준점 역할</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">absolute</span><span class="sdm-spec-val">일반 흐름에서 빠져 기준 부모(.visual) 안쪽 원하는 좌표에 얹힘</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">sticky</span><span class="sdm-spec-val">평소엔 흐름 유지하다 스크롤이 top: 0에 닿으면 상단에 붙음</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">fixed</span><span class="sdm-spec-val">흐름에서 빠져 브라우저 화면(뷰포트) 기준으로 항상 떠 있음</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">z-index: 10</span><span class="sdm-spec-val">스크롤 중 다른 콘텐츠 아래로 가려지지 않게 쌓임 순서 위로 올림</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>시험 단골: sticky(흐름 공간 유지) vs fixed(흐름 제외, 항상 뷰포트 기준)</span>
+        <span>9주차 실습 02 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 05. 9주차 예제 03 (ex03_flex.html) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w09">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">9주차 예제 03 정답 · ex03_flex.html</span>
+        <span class="sdm-slide-num">05 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--easy">이거 졸라 쉬움</span>
+          <h2 class="sdm-title">Flexbox 1차원<br />내비게이션과 <span class="accent-blue">flex: 1</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            부모에 <span class="sdm-ic">display: flex</span>만 걸면 직계 자식들이 한 줄로 쫙 서고, 간격은 <span class="sdm-ic">gap</span>으로 주면 끝입니다. 로고-메뉴-버튼에서 메뉴만 오른쪽으로 밀고 싶을 땐 <span class="sdm-ic">margin-left: auto</span> 한 줄이면 됩니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex03_flex.html</span><span>CSS</span></div>
+            <pre class="sdm-code" data-lang="css">/* TODO 1: 로고-메뉴-버튼 한 줄 정렬 */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+/* TODO 2: 메뉴 항목 가로 배치 */
+.nav ul { display: flex; gap: 30px; }
+/* TODO 3: 메뉴 왼쪽 남은 공간 전부 마진으로 밀기 */
+.nav nav { margin-left: auto; }
+/* TODO 4~5: 기능 카드 균등 분배 */
+.features { display: flex; gap: 16px; }
+.features .box { flex: 1; }</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">justify-content</span><span class="sdm-spec-val">주축 정렬 (<span class="sdm-ic">space-between</span> = 양끝 붙이고 사이 균등 배분)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">align-items</span><span class="sdm-spec-val">교차축 정렬 (<span class="sdm-ic">center</span> = 높이 달라도 세로 가운데 맞춤)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">margin-left: auto</span><span class="sdm-spec-val">nav 왼쪽의 남는 여백을 모두 흡수해 로고는 왼쪽, 메뉴·버튼은 오른쪽!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">flex: 1</span><span class="sdm-spec-val"><span class="sdm-ic">grow:1; shrink:1; basis:0%</span> 단축키 → 남는 공간 똑같이 나눠 가짐</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">flex-direction</span><span class="sdm-spec-val"><span class="sdm-ic">column</span>이면 주축이 세로로 바뀌어 justify-content가 세로를 담당!</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>주의: flex-wrap: wrap은 줄마다 독립 정렬하므로 줄 간 열 맞춤엔 Grid를 쓴다</span>
+        <span>9주차 실습 03 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 06. 9주차 예제 04 (ex04_grid.html) ==================== -->
+    <section class="sdm-slide" data-week="w09">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">9주차 예제 04 정답 · ex04_grid.html</span>
+        <span class="sdm-slide-num">06 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">CSS Grid 2차원<br /><span class="accent">3열 갤러리</span> &amp; span 2</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            Grid는 행과 열을 동시에 잡습니다. 열 3개를 만들면 경계선(<strong>Grid Line</strong>)은 <strong>4개</strong> 생기고, 두 라인 사이 공간을 <strong>Grid Track</strong>이라 부릅니다. 첫 번째 작품만 2칸 차지하게 하려면 <span class="sdm-ic">grid-column: span 2</span>를 쓰면 됩니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex04_grid.html</span><span>CSS</span></div>
+            <pre class="sdm-code" data-lang="css">/* TODO 1: 균등 3열 그리드 */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* TODO 2: 첫 번째 작품만 2열 차지 */
+.tile.special { grid-column: span 2; }
+
+/* TODO 3: 680px 이하 1열 + span 해제 */
+@media (max-width: 680px) {
+  .gallery { grid-template-columns: 1fr; }
+  .tile.special { grid-column: auto; }
+}</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">repeat(3, minmax(0, 1fr))</span><span class="sdm-spec-val">최소 0부터 최대 1fr(남는 비율)까지 3개 열을 완전히 똑같은 폭으로 생성</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">grid-column: span 2</span><span class="sdm-spec-val">가로 2개 열 트랙을 합쳐서 차지 (<span class="sdm-ic">1 / 3</span>과 같은 결과)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">grid-column: auto</span><span class="sdm-spec-val">모바일 1열일 때 span 2가 남아있으면 2열이 강제 생성되므로 반드시 해제!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">fr 단위</span><span class="sdm-spec-val"><span class="sdm-ic">1fr 2fr 1fr</span>(1000px) → 각각 250px, 500px, 250px 비율 분배</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">grid-template-areas</span><span class="sdm-spec-val">"header header" / "aside main" 식으로 영역 명명 (반드시 직사각형!)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>암시적 그리드: 명시한 행 수보다 자식이 많으면 브라우저가 자동으로 새 행 생성</span>
+        <span>9주차 실습 04 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 07. 9주차 예제 05 (ex05_float.html) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w09">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">9주차 예제 05 정답 · ex05_float.html &amp; 모바일 8dp 그리드</span>
+        <span class="sdm-slide-num">07 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">float · clear: both<br />그리고 <span class="accent-blue">flow-root</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            float는 신문처럼 이미지 옆으로 글자가 흐르게 할 때 씁니다. 단, 자식들이 다 float면 부모 높이가 0으로 찌그러지는데 이걸 살리는 최신 한 줄이 바로 <strong><span class="sdm-ic">display: flow-root</span></strong>입니다!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex05_float.html</span><span>CSS</span></div>
+            <pre class="sdm-code" data-lang="css">/* TODO 1~2: 이미지 좌/우 띄우고 여백 */
+.left  { float: left;  margin-right: 16px; }
+.right { float: right; margin-left: 16px; }
+
+/* TODO 3: 앞 float 영향 끊고 아래로 이동 */
+.next { clear: both; }
+
+/* TODO 4: float 자식 높이를 부모가 감싸도록 복구 */
+.fixed-parent { display: flow-root; }
+
+/* TODO 5: Flexbox 버전 (텍스트 감싸기 효과 없음) */
+.flex-area { display: flex; gap: 16px; }</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">float: left/right</span><span class="sdm-spec-val">요소를 좌우 끝에 띄우고 나머지 글자/인라인 요소가 주변을 감싸며 흐름</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">clear: both</span><span class="sdm-spec-val">float를 삭제하는 게 아니라 뒤따르는 제목이 float 아래 줄부터 시작하게 함</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">display: flow-root</span><span class="sdm-spec-val">새 BFC(블록 서식 문맥)를 만들어 float 자식 높이를 부모가 정상 계산</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key sdm-spec-key--kr">그리드 3요소</span><span class="sdm-spec-val">블로그 #486 참고: <strong>컬럼(Column) · 거터(Gutter) · 마진(Margin)</strong></span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key sdm-spec-key--kr">8dp 기본 그리드</span><span class="sdm-spec-val">hdpi(1.5배) 등 다양한 화면 밀도에서도 8의 배수는 정수 픽셀로 떨어짐</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>Float vs Flexbox: Float는 텍스트 감싸기용, Flexbox는 UI 정렬·공간 분배용</span>
+        <span>9주차 실습 05 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 08. 9주차 종합실습 (capstone.css ARTWAVE) ==================== -->
+    <section class="sdm-slide" data-week="w09">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">9주차 종합실습 정답 · capstone.css (ARTWAVE)</span>
+        <span class="sdm-slide-num">08 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--trap">내 파일 오타 체크!</span>
+          <h2 class="sdm-title">ARTWAVE TODO 01~15<br /><span class="accent">총정리 정답</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            실습 파일 <span class="sdm-ic">capstone.css</span> 13번째 줄에 <span class="sdm-ic">display: flexbox</span>로 잘못 적혀 있던 거 확인했습니다! 시험장에선 무조건 <strong><span class="sdm-ic">display: flex</span></strong>입니다. 이것만 조심하면 종합실습은 껌입니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · capstone.css 핵심 TODO</span><span>CSS</span></div>
+            <pre class="sdm-code" data-lang="css">.site-header   { position: sticky; top: 0; z-index: 30; }
+.header-inner  { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.primary-nav ul{ display: flex; align-items: center; gap: 30px; list-style: none; }
+.hero          { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.hero-visual   { position: relative; }
+.hero-stamp    { position: absolute; top: 29px; right: -25px; }
+.content-layout{ display: grid; grid-template-columns: minmax(0, 1fr) 252px; gap: 24px; }
+.gallery       { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.art-card--featured { grid-column: span 2; }
+.back-top      { position: fixed; right: 25px; bottom: 25px; z-index: 40; }</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">minmax(0, 1fr) 252px</span><span class="sdm-spec-val">왼쪽 메인 콘텐츠는 남은 너비 유연하게, 오른쪽 사이드바는 252px 고정</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">hero-visual / stamp</span><span class="sdm-spec-val">히어로 이미지(relative) 위에 원형 도장 배지(absolute)를 겹쳐 올림</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">.filters</span><span class="sdm-spec-val"><span class="sdm-ic">display: flex; flex-wrap: wrap; gap: 9px;</span>로 태그 자동 줄바꿈</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">TODO 14 (720px)</span><span class="sdm-spec-val"><span class="sdm-ic">.hero, .content-layout { grid-template-columns: 1fr; }</span> 1열 전환</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">TODO 15 (520px)</span><span class="sdm-spec-val"><span class="sdm-ic">.gallery { grid-template-columns: 1fr; }</span> + featured <span class="sdm-ic">grid-column: auto</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>실기 팁: display: flexbox 라는 CSS 값은 존재하지 않는다! 반드시 display: flex!</span>
+        <span>9주차 종합실습 완전 정복</span>
+      </div>
+    </section>
+
+    <!-- ==================== 09. 10주차 개념 + 뷰포트 + DPR ==================== -->
+    <section class="sdm-slide" data-week="w10">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">10주차 · 반응형 웹 디자인과 뷰포트 (블로그 #487)</span>
+        <span class="sdm-slide-num">09 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--prof">개념·배경 필기 단골</span>
+          <h2 class="sdm-title">단순 축소가 아닌<br /><span class="accent">화면별 재배치</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            2010년 <strong>이선 마코트(Ethan Marcotte)</strong>가 정립한 반응형 웹(RWD)은 같은 HTML을 다양한 화면에 맞게 재배치합니다. 3대 핵심 기술은 <strong>① 유동형 레이아웃 ② 유연한 미디어 ③ 미디어 쿼리</strong>입니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2">
+          <div class="sdm-visual-box">
+            <img src="img/w10_responsive.png" alt="데스크톱 3열, 태블릿 2열, 모바일 1열로 전환되는 반응형 레이아웃 도표" />
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">viewport 메타</span><span class="sdm-spec-val"><span class="sdm-ic">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span> 없으면 모바일이 PC 가상 뷰포트로 축소해 미디어 쿼리가 먹통됨</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">확대 제한 금지</span><span class="sdm-spec-val"><span class="sdm-ic">user-scalable=no</span>, <span class="sdm-ic">maximum-scale=1</span>은 접근성 위반으로 비권장</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key sdm-spec-key--kr">72 PPI 통념</span><span class="sdm-spec-val">웹 브라우저는 PPI를 무시하고 <strong>픽셀 수(가로×세로)</strong>만 본다!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key sdm-spec-key--kr">DPR 계산</span><span class="sdm-spec-val">물리 1170px / DPR 3 = 390 CSS px. 레티나용 @2x(600px)·@3x(900px) 권장</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">Layout vs Visual</span><span class="sdm-spec-val">Layout(CSS 계산 기준) vs Visual(실제 보이는 화면, 가상 키보드 시 줄어듦)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>함정: initial-scale=2.0은 디스플레이 해상도를 2배 높이는 게 아니라 초기 확대 비율만 200%로 바꾼다</span>
+        <span>10주차 핵심 이론</span>
+      </div>
+    </section>
+
+    <!-- ==================== 10. 10주차 예제 01 (01_layout.html/css) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w10">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">10주차 예제 01 정답 · 01_layout.html &amp; css/01_layout.css</span>
+        <span class="sdm-slide-num">10 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">시맨틱 메뉴와<br /><span class="accent-blue">반응형 컨테이너</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            ART PICK 1단계입니다. <span class="sdm-ic">aria-label="주 메뉴"</span>는 화면에 보이지는 않지만 스크린 리더가 탐색 영역을 구분하도록 이름을 달아주는 접근성 속성입니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · HTML-01 &amp; CSS-01~04</span><span>HTML/CSS</span></div>
+            <pre class="sdm-code" data-lang="html">&lt;!-- HTML-01: 접근성 내비게이션 --&gt;
+&lt;nav aria-label="주 메뉴"&gt;
+  &lt;ul class="nav-list"&gt;
+    &lt;li&gt;&lt;a href="#programs"&gt;프로그램&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#about"&gt;소개&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#footer"&gt;문의&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</pre>
+            <pre class="sdm-code" data-lang="css" style="margin-top:8px;">/* CSS-01~03: 헤더 정렬 &amp; 유동 컨테이너 */
+.header-inner { display: flex; justify-content: space-between; align-items: center; }
+.nav-list     { margin: 0; padding: 0; list-style: none; display: flex; gap: 26px; }
+.container    { max-width: 1100px; width: calc(100% - 40px); margin: 0 auto; }</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">aria-label</span><span class="sdm-spec-val">시각적 제목 없이 스크린 리더 사용자에게 메뉴 영역의 이름을 설명</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">href="#programs"</span><span class="sdm-spec-val">같은 문서 내부의 해당 id(<span class="sdm-ic">id="programs"</span>) 위치로 스크롤 점프</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">list-style: none</span><span class="sdm-spec-val"><span class="sdm-ic">&lt;ul&gt;</span> 기본 검은 점(글머리 기호) 제거 후 <span class="sdm-ic">display: flex</span>로 가로 나열</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">calc(100% - 40px)</span><span class="sdm-spec-val">화면이 좁아져도 양쪽에 최소 20px씩 여백이 남도록 반응형 너비 지정</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">max-width + auto</span><span class="sdm-spec-val">PC에서 1100px을 넘지 않게 막고 좌우 여백 자동 균등 분할(가운데 정렬)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>CSS-04 .hero: border-radius: 22px; background: linear-gradient(110deg, #e6efff, #f0ecff 60%, #fff0e8);</span>
+        <span>10주차 실습 01 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 11. 10주차 예제 02 (02_grid.html/css) ==================== -->
+    <section class="sdm-slide" data-week="w10">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">10주차 예제 02 정답 · 02_grid.html &amp; css/02_grid.css</span>
+        <span class="sdm-slide-num">11 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">6개 카드 갤러리와<br /><span class="accent">이미지 비율 통일</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            카드 이미지 높이가 제각각이면 갤러리가 지저분해집니다. <span class="sdm-ic">aspect-ratio</span>와 <span class="sdm-ic">object-fit: cover</span>, 그리고 카드 모서리가 둥글 때 이미지가 삐져나오지 않게 하는 <span class="sdm-ic">overflow: hidden</span> 3종 세트가 핵심입니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · CSS-05~08 (02_grid.css)</span><span>CSS</span></div>
+            <pre class="sdm-code" data-lang="css">/* CSS-05: 3열 균등 그리드 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+/* CSS-06: 카드 박스 &amp; CSS 변수 */
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+/* CSS-07~08: 이미지 비율 통일 &amp; 본문 여백 */
+.card__image { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.card__body  { padding: 18px; }</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">var(--line)</span><span class="sdm-spec-val">CSS 사용자 정의 속성(CSS 변수)에서 미리 정한 테두리 색상값 불러오기</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">overflow: hidden</span><span class="sdm-spec-val">내부 이미지가 <span class="sdm-ic">border-radius: 16px</span> 둥근 모서리 밖으로 튀어나오는 것 방지</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">aspect-ratio: 16/10</span><span class="sdm-spec-val">원본 파일 크기가 달라도 모든 카드 이미지 영역 비율을 16:10으로 통일</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">object-fit: cover</span><span class="sdm-spec-val">이미지를 찌그러뜨리지 않고 비율 유지한 채 빈틈없이 채움(일부 잘림)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">display: block</span><span class="sdm-spec-val"><span class="sdm-ic">&lt;img&gt;</span> 태그는 원래 인라인 요소라 아래에 생기는 미세한 틈 제거</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>HTML-02: &lt;article class="card"&gt; 6개 동일 클래스 유지, src/alt/category/title/desc만 교체</span>
+        <span>10주차 실습 02 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 12. 10주차 예제 03 (03_media.css) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w10">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">10주차 예제 03 정답 · css/03_media.css (Desktop-first)</span>
+        <span class="sdm-slide-num">12 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--trap">순서 틀리면 0점!</span>
+          <h2 class="sdm-title">900px 2열 → 600px<br /><span class="accent-blue">가로형 모바일 리스트</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            390px 화면은 600px 이하이면서 900px 이하이기도 합니다. 그래서 <strong>반드시 큰 기준(900px)을 위, 작은 기준(600px)을 아래</strong>에 써야 모바일 1열이 덮어써져서 정상 적용됩니다!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · CSS-09~14 (03_media.css)</span><span>CSS</span></div>
+            <pre class="sdm-code" data-lang="css">@media (max-width: 900px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .card-grid    { grid-template-columns: 1fr; }
+  .header-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .nav-list     { gap: 18px; flex-wrap: wrap; }
+  .card         { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+  .card__image  { height: 100%; aspect-ratio: auto; object-fit: cover; }
+  .card__body   { padding: 14px; }
+  .hero         { padding: 28px 24px; }
+  .section-title{ display: block; }
+}</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">flex-direction: column</span><span class="sdm-spec-val">로고와 메뉴가 위아래 세로로 쌓이게 주축을 세로로 변경</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">flex-wrap: wrap</span><span class="sdm-spec-val">아주 좁은 화면(320px)에서 메뉴 항목이 삐져나가지 않고 다음 줄로 넘김</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">112px minmax(0, 1fr)</span><span class="sdm-spec-val">카드 1장 자체를 2열 Grid로 바꿔 왼쪽 112px 이미지 + 오른쪽 텍스트 리스트!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">aspect-ratio: auto</span><span class="sdm-spec-val">PC용 16:10 고정 비율을 풀어 height: 100%로 카드 세로 높이에 딱 맞춤</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">minmax(0, 1fr)</span><span class="sdm-spec-val">긴 텍스트가 Grid 열을 억지로 늘려 가로 스크롤 생기는 버그 방지</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>크롬 F12 → Ctrl+Shift+M 디바이스 모드로 1200px(3열) · 800px(2열) · 390px(1열 리스트) 확인</span>
+        <span>10주차 실습 03 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 13. 10주차 예제 04 (Mobile-first & autoGrid & clamp) ==================== -->
+    <section class="sdm-slide" data-week="w10">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">10주차 예제 04 정답 · ex02_Mobile.html · ex04_autoGrid.html</span>
+        <span class="sdm-slide-num">13 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">Mobile-first와<br />미디어 쿼리 없는 <span class="accent">자동 Grid</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            Mobile-first는 작은 화면(1열)부터 시작해 <span class="sdm-ic">min-width</span>로 확장합니다. 반면 <span class="sdm-ic">auto-fit</span>과 <span class="sdm-ic">clamp()</span>를 쓰면 아예 <span class="sdm-ic">@media</span> 없이도 화면 크기에 맞춰 자동으로 반응합니다!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex02_Mobile &amp; ex04_autoGrid</span><span>CSS</span></div>
+            <pre class="sdm-code" data-lang="css">/* 1. Mobile-first (작은 값 → 큰 값 순서!) */
+.card-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 601px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 901px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* 2. @media 없이 열 개수 자동 조절 (Intrinsic Layout) */
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 20px;
+}
+
+/* 3. 유동형 타이포그래피·여백 */
+.hero h1 { font-size: clamp(1.5rem, 3vw, 3rem); }
+.hero    { padding: clamp(24px, 5vw, 80px); }</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">min-width</span><span class="sdm-spec-val">"최소 ~px 이상일 때" 적용 → Mobile-first에서는 작은 값(601)부터 큰 값(901) 순!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">auto-fit</span><span class="sdm-spec-val">컨테이너 가용 너비에 들어갈 수 있는 만큼 열 개수를 브라우저가 자동 계산</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">min(100%, 250px)</span><span class="sdm-spec-val">화면이 250px보다 좁은 초소형 폰에서도 열이 100%를 넘겨 잘리지 않게 방어</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">clamp(최소, 선호, 최대)</span><span class="sdm-spec-val">뷰포트(3vw) 따라 크기가 스무스하게 변하되 최소·최대 한계를 넘지 않음</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key sdm-spec-key--kr">비교</span><span class="sdm-spec-val">열 수를 정확히 3→2→1로 통제할 땐 @media, 알아서 채울 땐 auto-fit!</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>ex04_autoGrid.html의 .card:nth-child(even)은 짝수 번째 카드만 배경색을 다르게 주는 가상 클래스</span>
+        <span>10주차 심화 예제 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 14. 10주차 예제 05 & 최신 CSS 기술 ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w10">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">10주차 예제 05 · ex05_img.html &amp; 실무 최신 반응형 CSS</span>
+        <span class="sdm-slide-num">14 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">컨테이너 쿼리,<br /><span class="accent-blue">dvh</span> 그리고 접근성</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            블로그 #487 후반부에서 필기 4지선다로 내기 딱 좋은 최신 CSS 개념들입니다. 이름과 역할만 딱 1:1로 매칭해서 외우면 틀릴 수가 없습니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-grid-3">
+          <div class="sdm-card sdm-card--white">
+            <span class="sdm-card-idx">01 · CONTAINER QUERY</span>
+            <div class="sdm-card-title">@container (부모 기준)</div>
+            <div class="sdm-card-desc">
+              • <span class="sdm-ic">@media</span>는 브라우저 전체 화면(뷰포트) 기준<br />
+              • <strong><span class="sdm-ic">@container</span></strong>는 부모 박스에 <span class="sdm-ic">container-type: inline-size</span>를 주고 <strong>그 부모 크기</strong> 기준으로 내부 카드 모양을 바꿈! (재사용 위젯용)
+            </div>
+          </div>
+          <div class="sdm-card sdm-card--lavender">
+            <span class="sdm-card-idx">02 · 모바일 높이 &amp; 이미지</span>
+            <div class="sdm-card-title">svh · lvh · dvh &amp; srcset</div>
+            <div class="sdm-card-desc">
+              모바일 주소창이 들락날락할 때 <span class="sdm-ic">100vh</span>가 잘리는 문제 해결:<br />
+              • <span class="sdm-ic">svh</span>(작은 높이), <span class="sdm-ic">lvh</span>(큰 높이), <strong><span class="sdm-ic">dvh</span>(동적 높이)</strong><br />
+              • <span class="sdm-ic">srcset</span>(해상도 후보) + <span class="sdm-ic">sizes</span>(예상 너비)<br />
+              • <span class="sdm-ic">cover</span>(자르며 채움) vs <span class="sdm-ic">contain</span>(전체 다 보임)
+            </div>
+          </div>
+          <div class="sdm-card sdm-card--white">
+            <span class="sdm-card-idx">03 · WCAG 2.2 접근성</span>
+            <div class="sdm-card-title">320px · 24px · 동작 감소</div>
+            <div class="sdm-card-desc">
+              • 너비 <strong>320 CSS px</strong>에서도 양방향(가로) 스크롤 없이 재배치돼야 함<br />
+              • 터치 포인터 최소 크기 <strong>24×24 CSS px</strong><br />
+              • OS 동작 감소 설정 대응:<br />
+              <span class="sdm-ic">@media (prefers-reduced-motion: reduce)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>ex05_img.html에서는 .card img { max-width: 100%; height: auto; } 로 이미지 넘침을 기본 방지한다</span>
+        <span>10주차 마무리</span>
+      </div>
+    </section>
+
+    <!-- ==================== 15. 11주차 배경 & DOM 나무 ==================== -->
+    <section class="sdm-slide" data-week="w11">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">11주차 · 자바스크립트 등장 배경과 DOM (블로그 #426)</span>
+        <span class="sdm-slide-num">15 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--prof">배경·개념 출제 1순위</span>
+          <h2 class="sdm-title">정적인 웹을 깨운<br /><span class="accent">브렌던 아이크</span>와 DOM</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            집으로 비유하면 HTML은 <strong>뼈대(구조)</strong>, CSS는 <strong>인테리어(디자인)</strong>, 자바스크립트는 <strong>전기와 스위치(동작)</strong>입니다. 버튼 클릭 시 글자 바뀌는 동적인 웹을 만들기 위해 태어났습니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2">
+          <div class="sdm-visual-box">
+            <img src="img/w11_dom_tree.png" alt="HTML 구조, CSS 스타일, JS 스위치가 DOM 트리 노드로 연결되는 도표" />
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key sdm-spec-key--kr">고안자 · 연도</span><span class="sdm-spec-val"><strong>1995년</strong> 넷스케이프(Netscape) 소속 <strong>브렌던 아이크(Brendan Eich)</strong>가 약 10일 만에 개발</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key sdm-spec-key--kr">이름 변천</span><span class="sdm-spec-val">Mocha → LiveScript → JavaScript (Java와는 이름만 비슷, 완전 다른 언어!)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">ECMAScript</span><span class="sdm-spec-val">국제 공식 표준 명칭. 특히 <strong>2015년 ES6</strong>에서 <span class="sdm-ic">let</span>, <span class="sdm-ic">const</span>, 화살표 함수 도입</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">DOM</span><span class="sdm-spec-val">Document Object Model — 브라우저가 HTML을 JS로 손댈 수 있게 바꾼 나무 구조</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key sdm-spec-key--kr">점(.) 읽기</span><span class="sdm-spec-val"><span class="sdm-ic">document.getElementById("msg").textContent</span> = "문서의 msg 찾아서 글자 바꿔!"</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>React · Vue · Svelte 모두 자바스크립트 기반 프레임워크, TypeScript는 타입을 붙여 실수 줄인 언어</span>
+        <span>11주차 배경 지식</span>
+      </div>
+    </section>
+
+    <!-- ==================== 16. 11주차 실습 (js01.html & output2.html) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w11">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">11주차 실습 정답 · js01.html (작성법) &amp; output2.html (출력 5종)</span>
+        <span class="sdm-slide-num">16 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">스크립트 위치와<br /><span class="accent-blue">5가지 출력 방식</span> 비교</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            <span class="sdm-ic">&lt;script&gt;</span>를 <span class="sdm-ic">&lt;/body&gt;</span> 바로 위에 쓰는 이유는 HTML 요소가 먼저 다 만들어진 뒤 JS가 실행돼야 요소를 찾을 수 있기 때문입니다. (외부 <span class="sdm-ic">.js</span> 파일 안엔 <span class="sdm-ic">&lt;script&gt;</span> 태그 안 씀!)
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>실습 정답 · js01.html &amp; output2.html</span><span>HTML/JS</span></div>
+            <pre class="sdm-code" data-lang="js">// 1. HTML 해석 vs 순수 텍스트 차이
+box1.innerHTML = "&lt;strong style='color:red'&gt;굵게&lt;/strong&gt;"; // 태그 해석함!
+box2.innerText = "&lt;u&gt;굵게&lt;/u&gt;";                             // 태그 글자 그대로 보임!
+
+// 2. 알림창 &amp; 개발자 도구 디버깅 &amp; 인쇄
+window.alert("알림창 (화면 흐름 멈춤)");
+console.log(`${name}는 올해 ${age + 1}이다`);               // F12 Console 출력
+window.print();                                             // 인쇄 창 열기
+
+// 3. 주의! 문서 로드 후 클릭으로 document.write() 실행 시 기존 HTML 다 날아감!
+// &lt;button onclick="document.write('어? 다 사라졌다!')"&gt;</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">3가지 작성법</span><span class="sdm-spec-val">인라인(<span class="sdm-ic">onclick="..."</span>) · 내부(<span class="sdm-ic">&lt;script&gt;</span>) · 외부(<span class="sdm-ic">&lt;script src="text.js"&gt;</span>, 가장 권장!)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">innerHTML</span><span class="sdm-spec-val">문자열 안의 HTML 태그를 실제 태그로 해석해 렌더링</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">innerText / textContent</span><span class="sdm-spec-val">태그를 해석하지 않고 순수 문자열 그대로 출력 (보안·성능 유리)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">document.write()</span><span class="sdm-spec-val">문서 로딩이 끝난 뒤 호출하면 기존 페이지 전체를 덮어써서 지워버림</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">console.log()</span><span class="sdm-spec-val">사용자 화면에는 안 보이고 개발자 도구(F12) Console에만 출력(디버깅용)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>js-feature9.html 맛보기: img.src 속성도 바꿔서 전구를 켜고 끈다(pic_bulbon.png / pic_bulboff.png)</span>
+        <span>11주차 블로그 #427, #428 핵심</span>
+      </div>
+    </section>
+
+    <!-- ==================== 17. 11주차 실습 (js02.html 변수·규칙·연산 함정) ==================== -->
+    <section class="sdm-slide" data-week="w11">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">11주차 실습 정답 · js02.html &amp; 코딩 규칙 (블로그 #430~432)</span>
+        <span class="sdm-slide-num">17 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--trap">연산 순서 함정!</span>
+          <h2 class="sdm-title">변수 · 식별자 규칙<br />그리고 <span class="accent">"5" + 2 + 3</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            수업 중 <span class="sdm-ic">js02.html</span>에서 주석 처리해 둔 <span class="sdm-ic">const name="정수"; name="불변";</span>은 상수에 재대입해서 에러 나는 걸 보여준 겁니다. 그리고 <span class="sdm-ic">+</span> 연산자 문자열 연결 순서는 필기 단골입니다!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>핵심 코드 · js02.html &amp; 변수 규칙</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">let carName;                 // 선언만 하고 값 없음 → undefined!
+const price = 5000;          // 안 바뀌는 값 → const (재대입 시 에러)
+let count = 3;               // 바뀌는 값 → let
+
+// 필기 최빈출! 왼쪽부터 계산
+console.log("5" + 2 + 3);    // "523" (앞이 문자열이라 뒤도 문자열 붙이기)
+console.log(2 + 3 + "5");    // "55"  (2+3=5 먼저 더하고 "5" 연결)
+
+// 식별자 규칙
+let _count = 1, $price = 2;  // 가능 (_, $ 시작 가능)
+// let 1score, user-name, let; // 에러! (숫자시작·하이픈·예약어 불가)</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">undefined</span><span class="sdm-spec-val">변수를 <span class="sdm-ic">let</span>으로 선언만 하고 값을 안 넣은 초기 상태</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">대소문자 구분</span><span class="sdm-spec-val"><span class="sdm-ic">getElementById</span> (○) / <span class="sdm-ic">getElementByID</span> (✗) — userName ≠ username</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">카멜 표기법</span><span class="sdm-spec-val">CSS의 <span class="sdm-ic">background-color</span>는 JS에서 <span class="sdm-ic">style.backgroundColor</span>로 작성</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key sdm-spec-key--kr">복붙 기호 오류</span><span class="sdm-spec-val">카톡·블로그 복붙 시 둥근 따옴표(“ ”)나 전각 세미콜론(；) 들어가면 에러!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">** 연산자</span><span class="sdm-spec-val"><span class="sdm-ic">x ** y</span>는 거듭제곱(x의 y승), <span class="sdm-ic">x % y</span>는 나눈 나머지</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>백틱(` `) 템플릿 리터럴 안에는 ${변수}를 바로 삽입할 수 있다</span>
+        <span>11주차 규칙·변수 핵심</span>
+      </div>
+    </section>
+
+    <!-- ==================== 18. 11주차 예제 01~02 (01-button, 02-counter) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w11">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">11주차 연습문제 01~02 정답 · 01-button.html · 02-counter.html</span>
+        <span class="sdm-slide-num">18 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--easy">이건 졸라 쉽습니다</span>
+          <h2 class="sdm-title">찾고 바꾸는 버튼과<br /><span class="accent-blue">카운터 변수</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            01번은 HTML 요소를 찾아 글자(<span class="sdm-ic">textContent</span>)와 색(<span class="sdm-ic">style.color</span>)을 바꾸고, 02번은 숫자 기억 상자 <span class="sdm-ic">let count = 0</span>의 값을 버튼마다 바꾼 뒤 화면을 갱신하는 함수 <span class="sdm-ic">show()</span>를 부릅니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · 01-button &amp; 02-counter</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">// [01] 찾고, 글자와 색 바꾸기
+const title = document.getElementById("title");
+function changeText()  { title.textContent = "반가워요, 자바스크립트!"; }
+function changeColor() { title.style.color = "#E4572E"; }
+
+// [02] 카운터 (값이 계속 변하므로 반드시 let!)
+let count = 0;
+const number = document.getElementById("number");
+function show()  { number.textContent = count; }
+function plus()  { count = count + 1; show(); }
+function minus() { count = count - 1; show(); }
+function reset() { count = 0; show(); }</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">getElementById</span><span class="sdm-spec-val">HTML에서 해당 id를 가진 요소를 딱 하나 찾아 변수에 저장</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">let count = 0</span><span class="sdm-spec-val">만약 <span class="sdm-ic">const count</span>로 바꾸면 버튼 누를 때 콘솔에 TypeError 발생!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">count = count + 1</span><span class="sdm-spec-val">수학 등식이 아님! "기존 count에 1을 더해 다시 count 상자에 넣어라"</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">show() 호출</span><span class="sdm-spec-val">변수 count 값만 바꾸면 화면은 안 바뀜 → 반드시 DOM(<span class="sdm-ic">textContent</span>) 갱신!</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>onclick="plus()" = HTML 버튼이 클릭되면 plus 함수를 실행하라는 뜻</span>
+        <span>11주차 연습문제 01~02 정답</span>
+      </div>
+    </section>
+
+    <!-- ==================== 19. 11주차 예제 03~04 (03-random-color, 04-like-button) ==================== -->
+    <section class="sdm-slide" data-week="w11">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">11주차 연습문제 03~04 정답 · 03-random-color · 04-like-button</span>
+        <span class="sdm-slide-num">19 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--trap">못 외우면 ㅂㅅ임</span>
+          <h2 class="sdm-title">랜덤 뽑기 공식과<br /><span class="accent">좋아요 스위치</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            배열 인덱스는 0부터 시작합니다. 6개짜리 배열에서 하나 뽑을 때는 <span class="sdm-ic">Math.random()</span>(0~0.999)에 배열 길이 6을 곱하고 <span class="sdm-ic">Math.floor()</span>로 소수점을 버리면 정확히 0~5가 나옵니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · 03-random-color &amp; 04-like-button</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">// [03] 배열에서 랜덤 색상 뽑기
+const colors = ["#F2C230", "#E4572E", "#3A6EA5", "#3E8E7E"];
+const index = Math.floor(Math.random() * colors.length);
+document.body.style.background = colors[index];
+
+// [04] 좋아요 버튼 토글
+let likes = 128, liked = false;
+function toggleLike() {
+  if (liked) { likes--; heart.textContent = "♡"; }
+  else       { likes++; heart.textContent = "♥"; }
+  liked = !liked;                  // true ↔ false 반전
+  heart.classList.toggle("on");    // CSS .on 클래스 붙였다 뗐다
+  likesText.textContent = likes;
+}</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">Math.random()</span><span class="sdm-spec-val">0 이상 1 미만의 무작위 실수 생성 (예: 0.73)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">* colors.length</span><span class="sdm-spec-val">0.73 × 4 = 2.92 (배열 개수만큼 범위 확장)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">Math.floor()</span><span class="sdm-spec-val">소수점 버림(바닥) → 2 → <span class="sdm-ic">colors[2]</span> 꺼내기!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">liked = !liked</span><span class="sdm-spec-val">불리언 논리 부정 <span class="sdm-ic">!</span> 연산자로 현재 눌림 상태를 반대로 뒤집음</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">classList.toggle</span><span class="sdm-spec-val">판단은 JS가 하고, 빨간색·크기 확대 모양은 CSS의 <span class="sdm-ic">.on</span>이 담당</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>완전 랜덤 16진수 색: "#" + Math.floor(Math.random()*16777216).toString(16).padStart(6,"0").toUpperCase()</span>
+        <span>11주차 연습문제 03~04 정답</span>
+      </div>
+    </section>
+
+    <!-- ==================== 20. 11주차 예제 05~06 (05-palette, 06-dice-fortune) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w11">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">11주차 연습문제 05~06 정답 · 05-palette · 06-dice-fortune</span>
+        <span class="sdm-slide-num">20 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">값 돌려주는 <span class="accent-blue">return</span>과<br />주사위 <span class="accent">index + 1</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            함수에서 결과를 밖으로 던져줄 때는 <span class="sdm-ic">return</span>을 씁니다. 그리고 컴퓨터는 0부터 세고 사람은 1부터 세기 때문에 주사위 눈을 글로 쓸 땐 <span class="sdm-ic">index + 1</span>을 해 줍니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · 05-palette &amp; 06-dice-fortune</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">// [05] 값 반환 함수 &amp; 매개변수 &amp; 클립보드 복사
+function randomColor() { return "#" + ...; }
+function paint(id) {
+  const color = randomColor();
+  document.getElementById(id).style.background = color;
+}
+function copyColor(id) {
+  const color = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(color);
+}
+document.addEventListener("keydown", function (e) {
+  if (e.code === "Space") { e.preventDefault(); generate(); }
+});
+// [06] 주사위 0~5 뽑아 1~6 출력
+const index = Math.floor(Math.random() * 6);
+dice.textContent = faces[index];
+diceText.textContent = (index + 1) + "이(가) 나왔습니다!";</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">return</span><span class="sdm-spec-val">자판기처럼 함수가 계산한 결과값을 호출한 곳으로 돌려줌</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">paint(id)</span><span class="sdm-spec-val">괄호 안의 <span class="sdm-ic">id</span>는 매개변수! <span class="sdm-ic">paint("s1")</span> 부르면 id에 "s1"이 들어감</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">writeText(color)</span><span class="sdm-spec-val">클립보드 복사 (보안 때문에 파일 더블클릭 말고 Live Server로 실행!)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">e.preventDefault()</span><span class="sdm-spec-val">스페이스바 누를 때 브라우저 화면이 아래로 스크롤되는 기본 동작 차단</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">void dice.offsetWidth</span><span class="sdm-spec-val">클래스를 뺐다(<span class="sdm-ic">remove</span>) 다시 붙일(<span class="sdm-ic">add</span>) 때 CSS 애니메이션 재시작 트릭</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>배열에서 문장 하나 랜덤 뽑기: const index = Math.floor(Math.random() * messages.length);</span>
+        <span>11주차 연습문제 05~06 정답</span>
+      </div>
+    </section>
+
+    <!-- ==================== 21. 12주차 개념 + ex01_compare + ex02_if ==================== -->
+    <section class="sdm-slide" data-week="w12">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">12주차 예제 01~02 정답 · ex01_compare · ex02_if (블로그 #489)</span>
+        <span class="sdm-slide-num">21 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--trap">else if 순서 함정!</span>
+          <h2 class="sdm-title">엄격 일치 <span class="accent-pink">===</span>와<br />등급 판정의 순서</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            <span class="sdm-ic">if / else if</span>는 위에서 아래로 검사하다가 <strong>처음 참(true)이 된 블록 딱 하나만 실행</strong>하고 탈출합니다. 그래서 점수 판정은 무조건 큰 숫자(90 → 80 → 70)부터 써야 합니다!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2">
+          <div class="sdm-visual-box">
+            <img src="img/w12_branch_flow.png" alt="조건 분기 경로와 다크 라이트 토글 오브 도표" />
+          </div>
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex01_compare &amp; ex02_if</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">// [01] == vs === 비교
+console.log(5 == "5");    // true  (자동 형 변환 후 비교)
+console.log(5 === "5");   // false (자료형까지 일치해야 참, 권장!)
+
+// [02] 등급 판정 (높은 점수 조건을 먼저!)
+let grade;
+if (score >= 90)      { grade = "A"; }
+else if (score >= 80) { grade = "B"; }
+else if (score >= 70) { grade = "C"; } // 이게 맨 위에 있으면 95점도 C됨!
+else                  { grade = "D"; }
+
+// [02-미니] 홀짝 판별
+if (num % 2 === 0) { /* 짝수 */ } else { /* 홀수 */ }</pre>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>90점 이상 100점 이하: score &gt;= 90 &amp;&amp; score &lt;= 100 (90 &lt;= score &lt;= 100 ✗)</span>
+        <span>12주차 실습 01~02 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 22. 12주차 예제 03 (ex03_logic.html) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w12">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">12주차 예제 03 정답 · ex03_logic.html (논리 연산자)</span>
+        <span class="sdm-slide-num">22 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--easy">이것도 졸라 쉬움</span>
+          <h2 class="sdm-title">논리 연산자 3대장<br /><span class="accent">&amp;&amp; · || · !</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            여러 조건을 묶을 때는 논리곱(<span class="sdm-ic">&amp;&amp;</span>), 논리합(<span class="sdm-ic">||</span>), 부정(<span class="sdm-ic">!</span>) 세 개만 알면 됩니다. 단답형이나 조건식 빈칸 채우기로 100% 나옵니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex03_logic.html</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">const age = 20, hasTicket = true, isVIP = false, isLogin = false;
+let message = "";
+
+// 1. AND (&amp;&amp;): 둘 다 참이어야 입장!
+if (age >= 18 &amp;&amp; hasTicket) {
+  message += "입장 가능합니다.\n";
+} else {
+  message += "입장할 수 없습니다.\n";
+}
+// 2. OR (||): 하나 이상 참이면 혜택!
+if (isVIP || age &lt;= 19) {
+  message += "특별 혜택 대상입니다.\n";
+}
+// 3. NOT (!): 거짓을 참으로 반전 (로그인 안 됐으면)
+if (!isLogin) { message += "로그인이 필요합니다."; }</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">&amp;&amp; (AND)</span><span class="sdm-spec-val">모든 조건이 true여야 전체가 true (하나라도 false면 탈락)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">|| (OR)</span><span class="sdm-spec-val">조건 중 하나라도 true면 전체가 true</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">! (NOT)</span><span class="sdm-spec-val">true → false, false → true로 뒤집음 (<span class="sdm-ic">!isLogin</span> = 로그인 안 한 상태)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key sdm-spec-key--kr">교안 확인문제 답</span><span class="sdm-spec-val">"예약했고 18세 이상": <span class="sdm-ic">hasReserved &amp;&amp; age &gt;= 18</span><br />"VIP이거나 학생": <span class="sdm-ic">isVIP || isStudent</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>+= 는 기존 문자열 뒤에 새 문장을 이어 붙이는 복합 대입 연산자</span>
+        <span>12주차 실습 03 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 23. 12주차 예제 04 (ex04_switch & ex04_switch2) ==================== -->
+    <section class="sdm-slide" data-week="w12">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">12주차 예제 04 정답 · ex04_switch.html &amp; ex04_switch2.html</span>
+        <span class="sdm-slide-num">23 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">switch · case · break<br />그리고 <span class="accent-blue">Fall-through</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            값이 딱딱 떨어질 때(메뉴, 전시관 등)는 <span class="sdm-ic">if</span>보다 <span class="sdm-ic">switch</span>가 깔끔합니다. 단, 각 <span class="sdm-ic">case</span> 끝에 <strong><span class="sdm-ic">break;</span></strong>를 안 쓰면 아래 case까지 줄줄이 다 실행돼 버립니다!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex04_switch2.html</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">button.addEventListener("click", function () {
+  const zone = zoneSelect.value;
+  let guide;
+  // 이전에 붙어 있던 색상 클래스 전부 청소!
+  result.classList.remove("video", "sound", "vr", "ai");
+
+  switch (zone) {
+    case "video": guide = "영상 아트"; result.classList.add("video"); break;
+    case "sound": guide = "사운드 아트"; result.classList.add("sound"); break;
+    case "vr":    guide = "VR 체험"; result.classList.add("vr"); break;
+    case "ai":    guide = "AI 아트"; result.classList.add("ai"); break;
+    default:      guide = "전시관을 선택하세요.";
+  }
+  result.textContent = guide;
+});</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">switch (zone)</span><span class="sdm-spec-val">비교할 대상 값(<span class="sdm-ic">zoneSelect.value</span>)을 괄호에 지정</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">break;</span><span class="sdm-spec-val">일치한 case 실행 후 switch문을 즉시 빠져나감 (생략 시 Fall-through)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">default:</span><span class="sdm-spec-val">어떤 case와도 일치하지 않을 때(예: "선택하세요" 빈 값) 실행</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">classList.remove</span><span class="sdm-spec-val">전시관을 여러 번 바꿔 클릭할 때 이전 배경색 클래스가 겹치지 않게 선제거</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">&lt;select&gt;.value</span><span class="sdm-spec-val">드롭다운에서 사용자가 고른 <span class="sdm-ic">&lt;option value="..."&gt;</span> 값을 읽어옴</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>ex04_switch 미션: menu = 1인데 break 없으면 아메리카노, 카페라테, 아이스티 3개 다 출력됨!</span>
+        <span>12주차 실습 04 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 24. 12주차 예제 05 (ex05_dom_event.html — 교수님 중요!) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w12">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">12주차 예제 05 정답 · ex05_dom_event.html</span>
+        <span class="sdm-slide-num">24 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--prof">교안 마크(중요!) 표시</span>
+          <h2 class="sdm-title">Number("") === 0 함정<br />&amp; <span class="accent">빈 값 먼저 검사</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            <span class="sdm-ic">ex05_dom_event.html</span> 안에 교수님이 직접 <span class="sdm-ic">&lt;mark&gt;중요&lt;/mark&gt;</span> 태그까지 달아놓은 내용입니다. <span class="sdm-ic">&lt;input type="number"&gt;</span>여도 JS가 읽으면 무조건 문자열이고, 빈 칸 <span class="sdm-ic">""</span>을 숫자로 바꾸면 <strong>0</strong>이 됩니다!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex05_dom_event.html</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">const input = document.querySelector("#score");
+const button = document.querySelector("#checkBtn");
+const result = document.querySelector("#result");
+
+button.addEventListener("click", function () {
+  const raw = input.value;         // 1. 아직 문자열!
+  if (raw === "") {                // 2. 빈 값 검사 먼저 (Number("") === 0 방지!)
+    result.textContent = "점수를 입력하세요";
+    return;                        // 함수 즉시 종료
+  }
+  const score = Number(raw);       // 3. 숫자 변환
+  if (score &lt; 0 || score &gt; 100)  result.textContent = "0~100 사이 입력";
+  else if (score >= 60)          result.textContent = `점수 ${score}점: 통과입니다!`;
+  else                           result.textContent = `점수 ${score}점: 다시 도전하세요.`;
+});</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">querySelector("#id")</span><span class="sdm-spec-val">CSS 선택자 문법(#, .)으로 요소 선택. <span class="sdm-ic">getElementById("id")</span>는 # 안 씀!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">raw === ""</span><span class="sdm-spec-val">변환 전에 빈 문자열인지 먼저 체크해야 아무것도 안 썼을 때 0점 오판 안 함</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">return;</span><span class="sdm-spec-val">빈 값 안내만 띄우고 아래 점수 판정 코드로 내려가지 않도록 함수 중단</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">Number(raw)</span><span class="sdm-spec-val">문자열 "85"를 숫자 85로 변환</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">score &lt; 0 || score &gt; 100</span><span class="sdm-spec-val">유효 범위(0~100)를 벗어난 이상한 숫자 차단</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>실행 순서: 클릭 → input.value 읽기 → 빈 값 검사 → Number() 변환 → 조건 판단 → textContent 출력</span>
+        <span>12주차 실습 05 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 25. 12주차 예제 06~07 (ex06_style, ex07_lucky) ==================== -->
+    <section class="sdm-slide" data-week="w12">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">12주차 예제 06~07 정답 · ex06_style.html · ex07_lucky.html</span>
+        <span class="sdm-slide-num">25 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">다크모드 <span class="accent">classList</span>와<br />1~4 랜덤 메시지</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            다크모드는 JS에서 직접 색을 하나하나 바꾸지 않고, CSS에 <span class="sdm-ic">body.dark</span>를 미리 만들어 둔 뒤 JS에서 <span class="sdm-ic">classList.toggle("dark")</span> 한 줄로 껐다 켰다 하는 게 정석입니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex06_style &amp; ex07_lucky</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">// [06] 다크모드 토글 (ex06_style.html)
+themeBtn.addEventListener("click", function () {
+  document.body.classList.toggle("dark");
+  if (document.body.classList.contains("dark")) {
+    themeBtn.textContent = "라이트모드";
+  } else {
+    themeBtn.textContent = "다크모드";
+  }
+});
+
+// [07] 1~4 랜덤 아트 뽑기 (ex07_lucky.html)
+const number = Math.floor(Math.random() * 4) + 1; // 1, 2, 3, 4 중 하나
+switch (number) {
+  case 1: message = "🎨 색채의 날!"; break;
+  case 2: message = "🎵 음악에서 영감을!"; break;
+  case 3: message = "🚀 새로운 시도!"; break;
+  default: message = "💡 일상을 관찰하자!";
+}</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">classList.add()</span><span class="sdm-spec-val">지정한 CSS 클래스 추가</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">classList.remove()</span><span class="sdm-spec-val">지정한 CSS 클래스 제거</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">classList.toggle()</span><span class="sdm-spec-val">클래스가 없으면 붙이고, 이미 있으면 떼는 스위치</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">classList.contains()</span><span class="sdm-spec-val">현재 그 클래스가 붙어 있는지 true / false 확인 (교체 기능 아님!)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">* 4) + 1</span><span class="sdm-spec-val"><span class="sdm-ic">Math.floor(Math.random() * 4)</span>는 0~3이므로 <span class="sdm-ic">+ 1</span>을 해서 1~4로 맞춤</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>CSS 규칙: body.dark { background: #152339; color: white; }</span>
+        <span>12주차 실습 06~07 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 26. 12주차 종합실습 (festival.html) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w12">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">12주차 종합실습 정답 · festival.html (디지털 아트 페스티벌 입장 확인)</span>
+        <span class="sdm-slide-num">26 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--prof">실기 종합 문제 모델</span>
+          <h2 class="sdm-title">12주차 모든 문법을<br />하나로 묶은 <span class="accent-blue">5단계 흐름</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            빈칸 채우기 실기 문제로 출제하기 가장 좋은 구조입니다. <span class="sdm-ic">trim()</span>, <span class="sdm-ic">Number()</span>, <span class="sdm-ic">!ticket.checked</span>, <span class="sdm-ic">switch</span>, <span class="sdm-ic">classList.remove/add</span> 5개가 순서대로 들어갑니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · festival.html STEP 1~5</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">button.addEventListener("click", function () {
+  const name = nameInput.value.trim();
+  const ageText = ageInput.value;
+  const age = Number(ageText);
+  let message, allowed = false;
+
+  if (name === "" || ageText === "") { message = "이름과 나이를 입력하세요."; }
+  else if (age &lt; 0 || age &gt; 120 || !Number.isInteger(age)) { message = "나이를 다시 확인하세요."; }
+  else if (age &lt; 18)                 { message = "18세 이상만 입장 가능합니다."; }
+  else if (!ticket.checked)          { message = "사전예약을 확인하세요."; }
+  else {
+    allowed = true; let guide;
+    switch (zone.value) {
+      case "video": guide = "영상 아트 전시관"; break;
+      case "sound": guide = "사운드 아트 전시관"; break;
+      default:      guide = "VR 체험관";
+    }
+    message = `${name}님, 입장 가능합니다!\n${guide}으로 안내합니다.`;
+  }
+  result.textContent = message;
+  result.classList.remove("ok", "no");
+  result.classList.add(allowed ? "ok" : "no");
+});</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">value.trim()</span><span class="sdm-spec-val">스페이스바만 잔뜩 입력했을 때 앞뒤 공백을 잘라 빈 문자열(<span class="sdm-ic">""</span>)로 판별</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">Number.isInteger</span><span class="sdm-spec-val">소수점 나이(예: 20.5세) 입력 시 정수인지 검사</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">!ticket.checked</span><span class="sdm-spec-val">체크박스 상태는 <span class="sdm-ic">.value</span>가 아니라 <span class="sdm-ic">.checked</span>(true/false)로 확인</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">allowed 플래그</span><span class="sdm-spec-val">통과 여부(true/false)를 기억해 마지막에 녹색(<span class="sdm-ic">.ok</span>)/빨간색(<span class="sdm-ic">.no</span>) 결정</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">remove("ok", "no")</span><span class="sdm-spec-val">실패했다가 다시 성공했을 때 기존 .no 클래스를 깔끔히 지워야 색상 변경</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>실패(allowed=false)면 #result.no(빨간 카드), 성공(allowed=true)면 #result.ok(녹색 카드)</span>
+        <span>12주차 종합실습 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 27. 13주차 개념 + ex01_loop_basic.html ==================== -->
+    <section class="sdm-slide" data-week="w13">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">13주차 개념 &amp; 기본문법 정답 · ex01_loop_basic.html (블로그 #490)</span>
+        <span class="sdm-slide-num">27 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">for · while · for...of<br />그리고 <span class="accent-blue">break 추적</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            반복문은 <strong>① 어디서 시작(초기식) ② 언제까지(조건식) ③ 어떻게 변화(증감식)</strong> 세 가지만 보면 됩니다. 배열 값만 꺼낼 땐 <span class="sdm-ic">for...of</span>가 압도적으로 편합니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2">
+          <div class="sdm-visual-box">
+            <img src="img/w13_loop_array.png" alt="배열 카드들이 반복 루프 링을 거쳐 목록으로 쌓이는 도표" />
+          </div>
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex01_loop_basic.html (TODO 01~06)</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">// TODO 02: 배열 + 기본 for (0부터 length-1까지!)
+const fruits = ["사과", "바나나", "딸기", "포도"];
+for (let i = 0; i &lt; fruits.length; i++) { /* fruits[i] 사용 */ }
+
+// TODO 03: for...of (인덱스 없이 값만 바로 꺼냄!)
+for (const fruit of fruits) { /* fruit 바로 사용 */ }
+
+// TODO 04: while문 (num++ 빼먹으면 무한 루프!)
+let num = 1;
+while (num &lt;= 5) { num++; }
+
+// TODO 06: 합계가 20 넘으면 즉시 종료 (필기 코드 추적 단골!)
+let total = 0;
+for (let i = 1; i &lt;= 10; i++) {
+  total = total + i;
+  if (total &gt; 20) break;  // 1+2+3+4+5=15 → i=6일 때 total=21 &gt; 20 탈출!
+}</pre>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>TODO 05 짝수 출력: for (let i = 1; i &lt;= 10; i++) { if (i % 2 === 0) ... }</span>
+        <span>13주차 기본문법 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 28. 13주차 예제 01 (ex01_loop/script.js) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w13">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">13주차 예제 01 정답 · ex01_loop/script.js (반복문 놀이터)</span>
+        <span class="sdm-slide-num">28 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">createElement로<br /><span class="accent">구구단 &amp; 별 계단</span> 만들기</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            HTML에 미리 태그를 안 써 두고, JS 반복문으로 <span class="sdm-ic">&lt;div&gt;</span>나 <span class="sdm-ic">&lt;li&gt;</span>를 공장에서 찍어내듯 만들어 부모(<span class="sdm-ic">appendChild</span>) 안에 꽂아 넣는 실습입니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex01_loop TODO 1~5</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">// TODO 1: 숫자 1~10 동그라미 생성
+for (let i = 1; i &lt;= 10; i++) {
+  const num = document.createElement("div");
+  num.className = "num"; num.textContent = i;
+  numBox.appendChild(num);
+}
+// TODO 2~3: 구구단 (이전 목록 비우기 + 범위 검사 + 1~9 출력)
+function showDan() {
+  const dan = Number(danInput.value);
+  danList.innerHTML = "";
+  if (dan &lt; 2 || dan &gt; 9) { alert("2~9 사이 입력"); return; }
+  for (let i = 1; i &lt;= 9; i++) {
+    const li = document.createElement("li");
+    li.textContent = `${dan} × ${i} = ${dan * i}`;
+    danList.appendChild(li);
+  }
+}
+// TODO 4~5: 이벤트 연결 + 별 계단 5줄
+danBtn.addEventListener("click", showDan); showDan();
+for (let i = 1; i &lt;= 5; i++) {
+  const line = document.createElement("p");
+  line.textContent = "★".repeat(i); starBox.appendChild(line);
+}</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">createElement</span><span class="sdm-spec-val">메모리에 새 HTML 요소(<span class="sdm-ic">&lt;li&gt;</span>, <span class="sdm-ic">&lt;div&gt;</span>)를 생성 (아직 화면엔 안 보임)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">appendChild(li)</span><span class="sdm-spec-val">만든 자식 요소를 부모(<span class="sdm-ic">danList</span>) 맨 마지막에 실제로 붙임</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">danList.innerHTML=""</span><span class="sdm-spec-val">다른 단을 출력할 때 이전 9줄이 그대로 남지 않도록 먼저 비움</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">"★".repeat(i)</span><span class="sdm-spec-val">문자열 <span class="sdm-ic">"★"</span>을 <span class="sdm-ic">i</span>번 반복한 새 문자열 생성 (1개 → 5개 계단)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">showDan();</span><span class="sdm-spec-val">페이지 열리자마자 기본값(7단)을 한 번 미리 출력해 두는 초기화 호출</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>요소 선택(getElementById)과 요소 생성(createElement)을 절대 헷갈리지 말 것!</span>
+        <span>13주차 실습 01 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 29. 13주차 예제 02 (ex02_gallery/script.js) ==================== -->
+    <section class="sdm-slide" data-week="w13">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">13주차 예제 02 정답 · ex02_gallery/script.js (졸업전시 작품 검색)</span>
+        <span class="sdm-slide-num">29 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--prof">실기 단골 패턴</span>
+          <h2 class="sdm-title">for...of + includes()로<br /><span class="accent-blue">실시간 검색</span> 구현</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            검색창에 글자를 칠 때마다(<span class="sdm-ic">input</span> 이벤트) 기존 목록을 싸그리 비우고(<span class="sdm-ic">innerHTML = ""</span>), 검색어가 포함된 작품만 새로 뽑아 그려주는 정석 패턴입니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex02_gallery TODO 01~05</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">const arts = ["미디어아트 포스터", "인터랙티브 조명", "사운드 설치",
+              "제너러티브 아트", "모션 그래픽 영상", "AI 아트 북"];
+
+function render() {
+  const keyword = searchInput.value.trim(); // 1. 검색어
+  artList.innerHTML = "";                   // 2. 이전 목록 비우기!
+  let found = 0;
+
+  for (const art of arts) {                 // 3. 배열 순회
+    if (art.includes(keyword)) {            // 4. 포함 여부 검사
+      const li = document.createElement("li");
+      li.textContent = art; artList.appendChild(li); found++;
+    }
+  }
+  if (found === 0) {                        // 5. 검색 결과 0개 처리
+    const li = document.createElement("li");
+    li.className = "empty"; li.textContent = "검색 결과가 없다.";
+    artList.appendChild(li);
+  }
+  countText.textContent = `전체 ${arts.length}개 중 ${found}개 표시`;
+}
+searchInput.addEventListener("input", render);
+render();</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">artList.innerHTML=""</span><span class="sdm-spec-val">안 비우면 타자 칠 때마다 기존 결과 밑에 새 결과가 계속 중복 누적됨!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">art.includes(keyword)</span><span class="sdm-spec-val">작품명에 검색어가 들어있으면 true. 빈 문자열 <span class="sdm-ic">""</span>은 모든 글자에 true!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">found++</span><span class="sdm-spec-val">검색에 걸린 개수를 1씩 올려 0개인지 체크하고 개수 텍스트에 출력</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">"input", render</span><span class="sdm-spec-val"><span class="sdm-ic">click</span>이 아니라 <span class="sdm-ic">input</span> 이벤트! 입력·삭제할 때마다 즉시 재실행</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">render();</span><span class="sdm-spec-val">맨 아래 한 번 실행해 둬야 페이지 처음 열었을 때 6개 전체가 바로 뜸</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>countText는 반드시 for...of 바깥(함수 안)에서 한 번만 출력한다!</span>
+        <span>13주차 실습 02 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 30. 13주차 예제 03 (ex03_todo/script.js) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w13">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">13주차 예제 03 정답 · ex03_todo/script.js (나의 To-Do List)</span>
+        <span class="sdm-slide-num">30 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">함수 분리와<br /><span class="accent">요소 안의 요소</span> 조립</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            초기 할 일 3개를 그리는 코드랑 [+ 추가] 버튼 눌렀을 때 그리는 코드가 똑같죠? 그래서 <span class="sdm-ic">addTask(text)</span> 함수 하나로 묶고, <span class="sdm-ic">&lt;li&gt;</span> 안에 <span class="sdm-ic">&lt;span&gt;</span>과 완료 <span class="sdm-ic">&lt;button&gt;</span>을 조립합니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · ex03_todo TODO 01~05</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">function addTask(text) {
+  const li = document.createElement("li");
+  const taskText = document.createElement("span");
+  taskText.className = "task-text"; taskText.textContent = text;
+
+  const checkBtn = document.createElement("button");
+  checkBtn.type = "button"; checkBtn.className = "check-btn";
+  checkBtn.textContent = "완료";
+
+  checkBtn.addEventListener("click", function () {
+    li.classList.toggle("done");
+    checkBtn.textContent = li.classList.contains("done") ? "취소" : "완료";
+  });
+  li.appendChild(taskText); li.appendChild(checkBtn);
+  todoList.appendChild(li);
+}
+for (const task of initialTasks) { addTask(task); }
+function addFromInput() {
+  const text = todoInput.value.trim();
+  if (text === "") { alert("할 일을 입력하세요."); return; }
+  addTask(text); todoInput.value = ""; todoInput.focus();
+}
+addBtn.addEventListener("click", addFromInput);</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">checkBtn.type="button"</span><span class="sdm-spec-val">동적 생성 버튼이 폼 제출로 동작하지 않게 type 명시</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">li.classList.toggle</span><span class="sdm-spec-val">버튼 누른 바로 그 <span class="sdm-ic">li</span>에만 취소선(<span class="sdm-ic">.done</span>) 클래스를 붙였다 뗌</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">appendChild 조립</span><span class="sdm-spec-val"><span class="sdm-ic">li</span>에 글자(<span class="sdm-ic">span</span>) + 버튼(<span class="sdm-ic">button</span>) 넣고, 마지막에 <span class="sdm-ic">todoList</span>에 <span class="sdm-ic">li</span> 추가</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">value = ""; focus()</span><span class="sdm-spec-val">할 일 추가 후 입력창을 비우고 커서를 다시 깜빡이게 복귀</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">addFromInput</span><span class="sdm-spec-val">이벤트 연결 시 소괄호 <span class="sdm-ic">()</span> 쓰면 즉시 실행돼 버리므로 이름만 전달!</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>TODO 03 기존 반복문과 TODO 04 addTask() 반복문 두 개를 동시에 남기면 할 일이 6개로 중복됨!</span>
+        <span>13주차 실습 03 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 31. 13주차 핵심 비교 & 실수 방지 ==================== -->
+    <section class="sdm-slide" data-week="w13">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">13주차 핵심 비교 · 필기 4지선다 단골 함정</span>
+        <span class="sdm-slide-num">31 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">13주차에서 절반이<br /><span class="accent-pink">헷갈려 틀리는</span> 3가지</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            코드를 외우기는 했는데 막상 시험지 4지선다 보기로 나오면 어버버하는 3가지 개념만 깔끔하게 비교해 둡니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-grid-3">
+          <div class="sdm-card sdm-card--lavender">
+            <span class="sdm-card-idx">01 · 선택 vs 생성</span>
+            <div class="sdm-card-title">getElementById vs createElement</div>
+            <div class="sdm-card-desc">
+              • <span class="sdm-ic">document.getElementById("todoList")</span><br />→ 이미 HTML에 존재하는 태그를 찾아옴<br /><br />
+              • <span class="sdm-ic">document.createElement("li")</span><br />→ 존재하지 않던 새 태그를 메모리에 새로 만듦 (<span class="sdm-ic">appendChild</span> 해야 화면에 보임!)
+            </div>
+          </div>
+          <div class="sdm-card">
+            <span class="sdm-card-idx">02 · 이벤트 등록</span>
+            <div class="sdm-card-title">fn vs fn() 차이</div>
+            <div class="sdm-card-desc">
+              • <span class="sdm-ic">btn.addEventListener("click", showDan)</span><br />→ 함수 자체를 넘겨 <strong>클릭할 때</strong> 실행<br /><br />
+              • <span class="sdm-ic">btn.addEventListener("click", showDan())</span><br />→ 등록하는 순간 <strong>즉시 실행</strong>되어 버리는 버그!
+            </div>
+          </div>
+          <div class="sdm-card">
+            <span class="sdm-card-idx">03 · 반복문 선택 기준</span>
+            <div class="sdm-card-title">for vs for...of vs while</div>
+            <div class="sdm-card-desc">
+              • <strong>기본 for</strong>: 1~10, 구구단, 인덱스 번호(i)가 필요할 때<br />
+              • <strong>for...of</strong>: 배열에서 값만 하나씩 꺼내 쓸 때(최고 편함)<br />
+              • <strong>while</strong>: 횟수보다 특정 조건이 참인 동안 돌 때 (증감식 필수)
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>단답형 키워드: createElement · appendChild · for...of · includes() · repeat() · input 이벤트</span>
+        <span>13주차 정리 완료</span>
+      </div>
+    </section>
+
+    <!-- ==================== 32. 14주차 긴급 출제 예고 (다크 슬라이드) ==================== -->
+    <section class="sdm-slide sdm-slide--dark" data-week="w14">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">긴급 출제 예고 · 02_storage 주석 &amp; 블로그 #76 (입력 Form)</span>
+        <span class="sdm-slide-num">32 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--prof">시험 100% 출제 예고!</span>
+          <h2 class="sdm-title">&lt;input type="..."&gt;<br />&amp; <span class="accent-pink">&lt;label for&gt;</span> 연결</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            수업 중 교수님이 <span class="sdm-ic">&lt;input type="color"&gt;</span>랑 <span class="sdm-ic">&lt;label for="colorInput"&gt;</span> 주석을 가리키며 <strong>인풋 타입에 들어가는 것들 시험에 낸다</strong>고 직접 얘기했습니다. 이거 못 쓰면 진짜 억울합니다!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-grid-2">
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key" style="color:var(--sdm-pink);">text (txt 아님!)</span><span class="sdm-spec-val">한 줄 일반 텍스트 입력 (철자 <span class="sdm-ic">txt</span> 함정 절대 주의!)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">color</span><span class="sdm-spec-val">색상 선택기(컬러 피커) 열림, 값은 <span class="sdm-ic">#e8f0fe</span> 형태</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">number</span><span class="sdm-spec-val">숫자 입력(<span class="sdm-ic">min/max</span> 지정 가능, 단 JS에선 문자열 반환)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">checkbox / radio</span><span class="sdm-spec-val">복수 선택 vs 단일 선택(radio는 같은 <span class="sdm-ic">name</span> 필수!)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">password / email</span><span class="sdm-spec-val">글자 가림(●) / 제출 시 이메일 형식 자동 검증</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">06</span><span class="sdm-spec-key">date / file / submit</span><span class="sdm-spec-val">날짜 달력 / 파일(<span class="sdm-ic">accept</span>) / 제출(<span class="sdm-ic">reset</span>은 초기화)</span></div>
+          </div>
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:10px;">
+            <div class="sdm-code-wrap">
+              <div class="sdm-code-badge"><span>출제 예고 핵심 코드 · 02_storage/index.html</span><span>HTML</span></div>
+              <pre class="sdm-code" data-lang="html">&lt;!-- label의 for 값과 input의 id 값이 같아야 글자 클릭 시 열림! --&gt;
+&lt;label for="colorInput"&gt;테마 컬러&lt;/label&gt;
+&lt;input type="color" id="colorInput" value="#e8f0fe"&gt;
+
+&lt;!-- 폼 속성 비교 (블로그 #76) --&gt;
+&lt;input type="text" value="한국" readonly&gt;  &lt;!-- 수정불가, 전송됨 --&gt;
+&lt;input type="text" value="부산" disabled&gt;  &lt;!-- 클릭불가, 전송안됨 --&gt;</pre>
+            </div>
+            <div class="sdm-callout sdm-callout--dark">
+              <strong>GET vs POST</strong>: GET은 URL 쿼리 노출(검색·조회용), POST는 HTTP 요청 본문 전송(등록·로그인용). 단, POST도 암호화는 아니므로 보안엔 <strong>HTTPS</strong> 필수!
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>name 속성이 없는 input은 폼 제출 데이터(이름=값)에 포함되지 않는다</span>
+        <span>출제 예고 핵심 정리</span>
+      </div>
+    </section>
+
+    <!-- ==================== 33. 14주차 예제 01 (01_todo/script.js 진행률) ==================== -->
+    <section class="sdm-slide" data-week="w14">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">14주차 예제 01 정답 · 01_todo/script.js (To-Do 진행률 확장)</span>
+        <span class="sdm-slide-num">33 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">IPO 패턴으로 구현하는<br /><span class="accent-blue">진행률 계산 &amp; 막대</span></h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            IPO는 <strong>Input(입력: total, done) → Process(처리: 비율 계산) → Output(출력: 텍스트·막대 너비)</strong> 흐름입니다. 할 일이 0개일 때 0으로 나누면 <span class="sdm-ic">NaN</span>이 뜨기 때문에 <span class="sdm-ic">if (total &gt; 0)</span> 방어가 핵심입니다.
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · 01_todo/script.js TODO 01~03</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">function updateProgress() {
+  // TODO 01: 전체 &amp; 체크된 개수 구하기
+  const total = todoList.children.length;
+  const done  = todoList.querySelectorAll("input:checked").length;
+
+  // TODO 02: 0 나눗셈 방지 + 반올림 백분율 계산
+  let percent = 0;
+  if (total &gt; 0) {
+    percent = Math.round((done / total) * 100);
+  }
+  // TODO 03: 화면 &amp; 막대 너비 출력
+  countText.textContent    = `${done} / ${total} 완료`;
+  progressText.textContent = `${percent}%`;
+  progressFill.style.width = `${percent}%`;
+}
+// 체크박스 변경 &amp; 삭제 시마다 updateProgress() 재호출!
+check.addEventListener("change", () =&gt; { li.classList.toggle("done", check.checked); updateProgress(); });
+del.addEventListener("click",   () =&gt; { li.remove(); updateProgress(); });</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">children.length</span><span class="sdm-spec-val"><span class="sdm-ic">todoList</span> 바로 아래 직접 자식(<span class="sdm-ic">li</span>)의 전체 개수</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">input:checked</span><span class="sdm-spec-val">현재 체크되어 있는 체크박스 요소들만 골라 그 개수를 셈</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">if (total &gt; 0)</span><span class="sdm-spec-val">할 일을 다 삭제해서 0개가 됐을 때 0 / 0 = NaN 오류 방지(0% 유지)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">style.width = `${p}%`</span><span class="sdm-spec-val">진행률 막대(<span class="sdm-ic">#progressFill</span>)의 CSS 너비 퍼센트를 실시간 변경</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">li.remove()</span><span class="sdm-spec-val">해당 할 일 <span class="sdm-ic">li</span>를 DOM에서 완전히 삭제한 뒤 진행률 다시 계산</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>Math.round()는 소수점 반올림, Math.floor()는 버림 — 용도 구분!</span>
+        <span>14주차 실습 01 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 34. 14주차 예제 02 (02_storage + w14 이미지) ==================== -->
+    <section class="sdm-slide sdm-slide--light" data-week="w14">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">14주차 예제 02 정답 · 02_storage/index.html (localStorage)</span>
+        <span class="sdm-slide-num">34 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--easy">이것도 졸라 쉬움</span>
+          <h2 class="sdm-title">브라우저 사물함<br /><span class="accent">localStorage</span> 3종</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            서버나 DB 없이 브라우저에 키-값(문자열)으로 데이터를 저장합니다. 새로고침해도 남아있지만, 개발자 도구에서 누구나 다 볼 수 있으므로 <strong>비밀번호 등 민감 정보는 절대 저장 금지</strong>!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2">
+          <div class="sdm-visual-box">
+            <img src="img/w14_storage_fetch.png" alt="브라우저 내부 저장소와 외부 서버 사이를 JSON 데이터가 오가는 도표" />
+          </div>
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · 02_storage TODO 01~03</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">const defaultColor = "#e8f0fe";
+
+function showColor() {
+  // TODO 01: 키로 불러오기 (저장된 적 없으면 null 반환!)
+  let color = localStorage.getItem("myColor");
+  if (color === null) { color = defaultColor; }
+  document.body.style.backgroundColor = color;
+  colorInput.value = color;
+  result.textContent = `현재 색상: ${color}`;
+}
+// TODO 02: 저장하기 (setItem)
+saveBtn.addEventListener("click", function () {
+  localStorage.setItem("myColor", colorInput.value);
+  showColor();
+});
+// TODO 03: 삭제하기 (removeItem)
+delBtn.addEventListener("click", function () {
+  localStorage.removeItem("myColor");
+  showColor();
+});
+showColor(); // 페이지 열릴 때 자동 복원!</pre>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>저장: setItem(키, 값) · 조회: getItem(키) → 없으면 null · 삭제: removeItem(키)</span>
+        <span>14주차 실습 02 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 35. 14주차 예제 03 (03_json/index.html) ==================== -->
+    <section class="sdm-slide" data-week="w14">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">14주차 예제 03 정답 · 03_json/index.html (객체와 JSON)</span>
+        <span class="sdm-slide-num">35 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <h2 class="sdm-title">문자열로 포장하고<br /><span class="accent-blue">객체로 푸는</span> JSON</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            더글러스 크록포드(Douglas Crockford)가 대중화한 JSON은 언어 상관없이 데이터를 주고받는 텍스트 포맷입니다. <span class="sdm-ic">localStorage</span>나 서버 통신은 문자열만 주고받을 수 있어 <span class="sdm-ic">stringify</span> ↔ <span class="sdm-ic">parse</span>가 필수입니다!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · 03_json TODO 01~03</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">let jsonData = "";
+
+function convertToJSON() {
+  // TODO 01: 작품 정보 객체 만들기 (연도는 숫자로 변환)
+  const artwork = {
+    title: titleInput.value,
+    artist: artistInput.value,
+    year: Number(yearInput.value)
+  };
+  // TODO 02: JS 객체 → JSON 문자열로 변환!
+  jsonData = JSON.stringify(artwork);
+  jsonResult.textContent = jsonData;
+}
+
+function convertToObject() {
+  if (jsonData === "") return;
+  // TODO 03: JSON 문자열 → JS 객체로 복원!
+  const artwork = JSON.parse(jsonData);
+  objectResult.textContent = `${artwork.title} / ${artwork.artist} / ${artwork.year}`;
+}</pre>
+          </div>
+          <div class="sdm-spec-list">
+            <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">JS 객체 vs JSON</span><span class="sdm-spec-val">객체: <span class="sdm-ic">{title: "Garden", year: 2026}</span><br />JSON: <span class="sdm-ic">{"title":"Garden","year":2026}</span> (<strong>키와 문자열은 무조건 큰따옴표!</strong>)</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">숫자·불리언 규칙</span><span class="sdm-spec-val">JSON에서 숫자(2026)와 true/false는 큰따옴표로 감싸지 않음!</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">JSON.stringify()</span><span class="sdm-spec-val">JS 객체/배열을 전송·저장 가능한 JSON 문자열로 변환</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">JSON.parse()</span><span class="sdm-spec-val">JSON 문자열을 다시 <span class="sdm-ic">artwork.title</span>처럼 꺼내 쓸 수 있는 객체로 복원</span></div>
+            <div class="sdm-spec-item"><span class="sdm-spec-num">05</span><span class="sdm-spec-key">Number(yearInput)</span><span class="sdm-spec-val">입력창 값을 숫자로 바꿔야 JSON 변환 시 <span class="sdm-ic">"year":2026</span>(숫자)로 저장됨</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>암기: stringify(string으로 만든다) ↔ parse(해석해서 객체로 푼다)</span>
+        <span>14주차 실습 03 정답 및 해설</span>
+      </div>
+    </section>
+
+    <!-- ==================== 36. 14주차 예제 04 (04_fetch) & 마무리 ==================== -->
+    <section class="sdm-slide sdm-slide--lavender" data-week="w14">
+      <div class="sdm-slide-top">
+        <span class="sdm-eyebrow">14주차 예제 04 정답 · 04_fetch/index.html &amp; 최종 마무리</span>
+        <span class="sdm-slide-num">36 / 36</span>
+      </div>
+      <div class="sdm-header-split">
+        <div>
+          <span class="sdm-pill sdm-pill--prof">이론+실기 출제 1순위</span>
+          <h2 class="sdm-title">Fetch API · Promise<br /><span class="accent">async / await</span> 총정리</h2>
+        </div>
+        <div>
+          <p class="sdm-body-main">
+            <strong>Promise(약속 상자)</strong> 3가지 상태: <strong>Pending(대기) · Fulfilled(이행) · Rejected(거부)</strong>. <span class="sdm-ic">fetch()</span>도, <span class="sdm-ic">response.json()</span>도 Promise를 돌려주므로 둘 다 앞에 <strong><span class="sdm-ic">await</span></strong>를 붙여야 합니다!
+          </p>
+        </div>
+      </div>
+      <div class="sdm-slide-body">
+        <div class="sdm-split-2 sdm-split-2--code">
+          <div class="sdm-code-wrap">
+            <div class="sdm-code-badge"><span>정답 코드 · 04_fetch TODO 01~03</span><span>JS</span></div>
+            <pre class="sdm-code" data-lang="js">async function getWeather() {
+  result.textContent = "날씨 정보를 가져오는 중입니다.";
+  try {
+    const response = await fetch(url);      // TODO 01: HTTP 요청 → Response 객체
+    if (!response.ok) {                     // 200~299 성공 아니면 중단
+      result.textContent = "날씨 정보를 가져오지 못하였습니다.";
+      return;
+    }
+    const data = await response.json();     // TODO 02: JSON 파싱 (await 필수!)
+    temp.textContent     = `${data.current.temperature_2m}°C`;
+    humidity.textContent = `습도: ${data.current.relative_humidity_2m}%`;
+    result.textContent   = "날씨 정보를 가져왔습니다.";
+  } catch (error) {
+    result.textContent = "데이터를 가져오지 못하였습니다.";
+  }
+}
+weatherBtn.addEventListener("click", getWeather);</pre>
+          </div>
+          <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div class="sdm-spec-list">
+              <div class="sdm-spec-item"><span class="sdm-spec-num">01</span><span class="sdm-spec-key">async / await</span><span class="sdm-spec-val">함수 앞 <span class="sdm-ic">async</span> 선언해야 내부에서 <span class="sdm-ic">await</span>로 응답 대기 가능</span></div>
+              <div class="sdm-spec-item"><span class="sdm-spec-num">02</span><span class="sdm-spec-key">response.ok</span><span class="sdm-spec-val">HTTP 상태 코드가 200~299일 때 true 반환</span></div>
+              <div class="sdm-spec-item"><span class="sdm-spec-num">03</span><span class="sdm-spec-key">try / catch</span><span class="sdm-spec-val">인터넷 끊김·JSON 오류 시 프로그램 안 뻗고 <span class="sdm-ic">catch</span>에서 안내</span></div>
+              <div class="sdm-spec-item"><span class="sdm-spec-num">04</span><span class="sdm-spec-key">%2F 인코딩</span><span class="sdm-spec-val">URL 쿼리 안의 슬래시(<span class="sdm-ic">/</span>)를 인코딩한 값 (<span class="sdm-ic">Asia%2FSeoul</span>)</span></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <a href="final_quiz.html" class="sdm-btn" style="flex:1; text-align:center; text-decoration:none;">01 필기 퀴즈(75문항) 풀기 →</a>
+              <a href="final_practical.html" class="sdm-btn sdm-btn--ghost" style="flex:1; text-align:center; text-decoration:none;">02 실기 빈칸(56칸) 풀기 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sdm-slide-foot">
+        <span>API(Application Programming Interface): 정해진 방식으로 기능·데이터를 이용하게 해주는 창구</span>
+        <span>14주차 실습 04 정답 및 기말고사 완주!</span>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="sdm-present-bar" id="presentBar">
+    <button class="sdm-btn sdm-btn--ghost" id="btnPrevSlide">← 이전 슬라이드</button>
+    <div class="sdm-deck-progress">
+      <div class="sdm-deck-track"><div class="sdm-deck-fill" id="deckFill"></div></div>
+      <span id="presentIndicator" style="font-size:12px; color:var(--sdm-ink); font-weight:600; font-variant-numeric:tabular-nums;">01 / 36</span>
+    </div>
+    <button class="sdm-btn" id="btnNextSlide">다음 슬라이드 →</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAFE SINGLE-PASS SYNTAX HIGHLIGHTER
+    // =========================================================================
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function highlightCode(text, lang) {
+      let pattern;
+      if (lang === "html") {
+        pattern = /(<!--[\s\S]*?-->)|(<\/?[a-zA-Z0-9-]+)|(\/?>)|("(?:\\.|[^"])*"|'(?:\\.|[^'])*')|(\b(?:type|id|for|value|name|href|src|class|aria-label|placeholder|required|readonly|disabled|min|max)\b(?==))/g;
+        return text.replace(pattern, (m, cmt, tag, close, str, attr) => {
+          if (cmt)  return `<span class="tok-cmt">${escapeHtml(cmt)}</span>`;
+          if (tag)  return `<span class="tok-tag">${escapeHtml(tag)}</span>`;
+          if (close)return `<span class="tok-tag">${escapeHtml(close)}</span>`;
+          if (str)  return `<span class="tok-str">${escapeHtml(str)}</span>`;
+          if (attr) return `<span class="tok-fn">${escapeHtml(attr)}</span>`;
+          return escapeHtml(m);
+        });
+      }
+      if (lang === "css") {
+        pattern = /(\/\*[\s\S]*?\*\/)|(@[a-zA-Z-]+)|("(?:\\.|[^"])*"|'(?:\\.|[^'])*')|([.#][a-zA-Z_][a-zA-Z0-9_-]*)|(\b(?:display|position|top|right|bottom|left|z-index|grid-template-columns|grid-template-areas|grid-column|gap|align-items|justify-content|flex-direction|flex-wrap|flex|margin-left|margin-right|margin|padding|width|max-width|height|aspect-ratio|object-fit|overflow|border|border-radius|background|font-size|vertical-align|list-style|clear|float|min-width|container-type)\b(?=\s*:))|(\b\d+(?:\.\d+)?(?:px|rem|em|vw|vh|dvh|svh|fr|%)?\b)/g;
+        return text.replace(pattern, (m, cmt, atRule, str, sel, prop, num) => {
+          if (cmt)    return `<span class="tok-cmt">${escapeHtml(cmt)}</span>`;
+          if (atRule) return `<span class="tok-kw">${escapeHtml(atRule)}</span>`;
+          if (str)    return `<span class="tok-str">${escapeHtml(str)}</span>`;
+          if (sel)    return `<span class="tok-tag">${escapeHtml(sel)}</span>`;
+          if (prop)   return `<span class="tok-fn">${escapeHtml(prop)}</span>`;
+          if (num)    return `<span class="tok-num">${escapeHtml(num)}</span>`;
+          return escapeHtml(m);
+        });
+      }
+      // JS (also supports inline HTML tags inside comments/strings)
+      pattern = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(`(?:\\.|[^`])*`|"(?:\\.|[^"])*"|'(?:\\.|[^'])*')|(\b(?:const|let|var|function|if|else|for|of|switch|case|break|default|return|async|await|try|catch|true|false|null|undefined)\b)|(\b(?:document|window|console|Math|JSON|localStorage|Number|navigator|getElementById|querySelector|querySelectorAll|createElement|appendChild|addEventListener|classList|toggle|contains|add|remove|includes|repeat|trim|round|floor|random|stringify|parse|getItem|setItem|removeItem|fetch|json|alert|write|print|log|preventDefault|focus|textContent|innerHTML|innerText|style|children|length|checked|value|ok|isInteger)\b)|(\b\d+(?:\.\d+)?\b)/g;
+      return text.replace(pattern, (m, cmt, str, kw, fn, num) => {
+        if (cmt) return `<span class="tok-cmt">${escapeHtml(cmt)}</span>`;
+        if (str) return `<span class="tok-str">${escapeHtml(str)}</span>`;
+        if (kw)  return `<span class="tok-kw">${escapeHtml(kw)}</span>`;
+        if (fn)  return `<span class="tok-fn">${escapeHtml(fn)}</span>`;
+        if (num) return `<span class="tok-num">${escapeHtml(num)}</span>`;
+        return escapeHtml(m);
+      });
+    }
+
+    document.querySelectorAll("pre.sdm-code").forEach(pre => {
+      const lang = pre.dataset.lang || "js";
+      pre.innerHTML = highlightCode(pre.textContent, lang);
+    });
+
+    // =========================================================================
+    // 2. SLIDE DECK PRESENTATION & KEYBOARD NAVIGATION (← / →)
+    // =========================================================================
+    const slides = Array.from(document.querySelectorAll(".sdm-slide"));
+    const weekBtns = document.querySelectorAll("#weekFilters .sdm-chip");
+    const togglePresentBtn = document.getElementById("btnTogglePresent");
+    const prevBtn = document.getElementById("btnPrevSlide");
+    const nextBtn = document.getElementById("btnNextSlide");
+    const indicator = document.getElementById("presentIndicator");
+    const deckFill = document.getElementById("deckFill");
+
+    let activeWeek = "all";
+    let presentMode = true;
+    let presentIdx = 0;
+
+    function getVisibleSlides() {
+      return slides.filter(s => !s.classList.contains("is-hidden"));
+    }
+
+    function applyWeekFilter(week) {
+      activeWeek = week;
+      slides.forEach(s => {
+        const w = s.dataset.week;
+        if (week === "all" || w === week) {
+          s.classList.remove("is-hidden");
+        } else {
+          s.classList.add("is-hidden");
+        }
+      });
+      presentIdx = 0;
+      updatePresentView();
+    }
+
+    function updatePresentView() {
+      slides.forEach(s => s.classList.remove("is-present-active"));
+      const visible = getVisibleSlides();
+      if (!presentMode || visible.length === 0) return;
+
+      if (presentIdx >= visible.length) presentIdx = 0;
+      if (presentIdx < 0) presentIdx = visible.length - 1;
+
+      visible[presentIdx].classList.add("is-present-active");
+      const num = String(presentIdx + 1).padStart(2, "0");
+      const tot = String(visible.length).padStart(2, "0");
+      indicator.textContent = `${num} / ${tot}`;
+      deckFill.style.width = `${Math.round(((presentIdx + 1) / visible.length) * 100)}%`;
+
+      prevBtn.disabled = presentIdx === 0;
+      prevBtn.style.opacity = presentIdx === 0 ? "0.45" : "1";
+    }
+
+    weekBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        weekBtns.forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        applyWeekFilter(btn.dataset.week);
+      });
+    });
+
+    togglePresentBtn.addEventListener("click", () => {
+      presentMode = !presentMode;
+      document.body.classList.toggle("present-mode", presentMode);
+      togglePresentBtn.textContent = presentMode
+        ? "1장씩 보기 (← / →)"
+        : "전체 모아보기";
+      togglePresentBtn.classList.toggle("sdm-btn--ghost", !presentMode);
+      presentIdx = 0;
+      updatePresentView();
+    });
+
+    const fullscreenBtn = document.getElementById("btnFullscreen");
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+    fullscreenBtn.addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", () => {
+      fullscreenBtn.textContent = document.fullscreenElement ? "전체화면 종료 (Esc)" : "전체화면 (F)";
+    });
+
+    function goPrev() {
+      if (presentIdx > 0) {
+        presentIdx--;
+        updatePresentView();
+      }
+    }
+
+    function goNext() {
+      const visible = getVisibleSlides();
+      if (visible.length === 0) return;
+      presentIdx = (presentIdx + 1) % visible.length;
+      updatePresentView();
+    }
+
+    prevBtn.addEventListener("click", goPrev);
+    nextBtn.addEventListener("click", goNext);
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "f" || e.key === "F") {
+        e.preventDefault();
+        toggleFullscreen();
+        return;
+      }
+      if (!presentMode) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        goPrev();
+      }
+    });
+
+    // Init
+    updatePresentView();
+  </script>
+</body>
+</html>

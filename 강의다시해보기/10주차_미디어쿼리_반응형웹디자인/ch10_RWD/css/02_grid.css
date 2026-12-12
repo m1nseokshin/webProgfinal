@@ -1,0 +1,107 @@
+/* 공통 스타일: 모든 단계에서 제공되는 코드 */
+:root {
+  --ink: #1a2540;
+  --muted: #67738a;
+  --accent: #2558c8;
+  --line: #e4eaf2;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: #f6f8fc;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+
+/* 완료 CSS-03: .container의 최대 너비와 가운데 정렬 */
+.container {
+  max-width: 1100px;
+  width: calc(100% - 40px);
+  margin: 0 auto;
+}
+
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+/* 완료 CSS-01: 로고와 메뉴를 가로로 정렬 */
+.header-inner {
+  padding-top: 18px;
+  padding-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 23px; font-weight: 900; letter-spacing: -1.1px; }
+.logo span:first-child { color: var(--accent); }
+.logo-dot { color: #ff8d61; }
+
+/* 완료 CSS-02: 메뉴를 가로로 나열하고 간격 지정 */
+.nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 26px;
+}
+.nav-list a { font-size: 14px; font-weight: 700; color: #47536a; }
+.nav-list a:hover, .nav-list a:focus-visible { color: var(--accent); }
+
+/* 완료 CSS-04: 소개 영역의 배경, 여백, 둥근 모서리 */
+.hero {
+  margin: 32px 0 42px;
+  padding: 54px 56px;
+  border-radius: 22px;
+  background: linear-gradient(110deg, #e6efff, #f0ecff 60%, #fff0e8);
+}
+.eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: 1.3px; }
+.hero h1 { margin: 0 0 14px; font-size: clamp(27px, 3.3vw, 41px); line-height: 1.3; letter-spacing: -1.6px; }
+.hero > p:last-child { margin: 0; font-size: 14px; color: #495b78; }
+.preview { padding: 10px 0 52px; }
+.preview h2 { margin: 0 0 8px; font-size: 21px; }
+.preview p { color: var(--muted); }
+.site-footer { margin-top: auto; padding: 24px 0; color: #78849a; font-size: 12px; border-top: 1px solid var(--line); text-align: center; }
+
+/* 실습 02: CSS Grid와 카드 스타일링 */
+.section-title {
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px;
+}
+.section-title h2 { margin: 0; font-size: 25px; letter-spacing: -0.8px; }
+.section-title > p { margin: 0; color: var(--muted); font-size: 13px; }
+.programs { padding-bottom: 62px; }
+
+/* TODO CSS-05: 3열 그리드를 만들고 카드 사이 간격을 지정 */
+.card-grid {
+  /* TODO CSS-05: display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; */
+
+
+/* TODO CSS-06: 카드 배경, 테두리, 모서리, 넘침 설정 */
+.card {
+  /* TODO CSS-06: background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; */
+
+
+}
+
+/* TODO CSS-07: 모든 이미지의 크기와 표시 비율을 통일 */
+.card__image {
+  /* TODO CSS-07: display:block; width:100%; aspect-ratio:16/10; object-fit:cover; */
+
+
+}
+
+/* TODO CSS-08: 카드 내부 텍스트 여백 지정 */
+.card__body {
+  padding:18px;
+
+}
+.card__category { margin: 0 0 7px; font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.6px; }
+.card__title { margin: 0 0 7px; font-size: 19px; letter-spacing: -0.5px; }
+.card__desc { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }

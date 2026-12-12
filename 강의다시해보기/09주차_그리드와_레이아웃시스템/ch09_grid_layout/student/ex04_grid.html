@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>실습 04 | Grid Gallery</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .txC {
+            text-align: center;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+            background: #f5f7fb;
+            color: #16213b;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .panel {
+            width: min(92%, 1050px);
+            margin: 36px auto;
+            padding: 28px;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 12px 38px #14264b10;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 10px;
+        }
+
+        .lead {
+            color: #5d6b85;
+            margin: 0 0 24px;
+            line-height: 1.65;
+        }
+
+        .box {
+            background: #e0eaff;
+            border: 1px solid #adc5fc;
+            color: #173e83;
+            border-radius: 12px;
+            padding: 24px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .hint {
+            background: #eaf7f4;
+            border-left: 4px solid #22a88a;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #1c5b4e;
+        }
+
+        .gallery {
+            display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px
+
+        }
+
+        .tile {
+            overflow: hidden;
+            border-radius: 15px;
+            background: #f5f6fa;
+        }
+
+        .tile img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+
+        .tile h2 {
+            padding: 0 16px;
+            font-size: 17px;
+        }
+
+        .tile.special {
+            /* TODO 2: grid-column:span 2 */
+
+        }
+
+        .tile.special img {
+            aspect-ratio: 8/3;
+        }
+
+        @media (max-width:680px) {
+
+            /* TODO 3: 갤러리를 1열로, special은 자동 배치로 변경 */
+                        .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .tile.special {
+                grid-column: auto;
+            }
+
+            .tile.special img {
+                aspect-ratio: 4/3;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="panel">
+        <h1>실습 04. 작품 갤러리 Grid</h1>
+        <p class="lead">총 6개의 카드를 3열 Grid로 정렬하고 첫 번째 카드는 2개의 열을 차지하도록 구성한다.</p>
+        <section class="gallery">
+            <article class="tile special"><img src="../image/art01.svg" alt="추상미술 작품">
+                <h2>Featured Artwork</h2>
+            </article>
+            <article class="tile"><img src="../image/art02.svg" alt="미디어아트 작품">
+                <h2>Media</h2>
+            </article>
+            <article class="tile"><img src="../image/art03.svg" alt="디지털 아트 작품">
+                <h2>Digital</h2>
+            </article>
+            <article class="tile"><img src="../image/art04.svg" alt="인터랙티브 작품">
+                <h2>Interactive</h2>
+            </article>
+            <article class="tile"><img src="../image/art05.svg" alt="추상 작품">
+                <h2>New Media</h2>
+            </article>
+            <article class="tile"><img src="../image/art06.svg" alt="조형 작품">
+                <h2>Future Art</h2>
+            </article>
+        </section>
+        <p class="hint">grid-column: span 2는 현재 위치에서 두 열 트랙을 차지한다. 모바일에서는 1열로 전환한다.</p>
+    </main>
+    <p class="txC"><img src="../image/result04.png"></p>
+</body>
+
+</html>

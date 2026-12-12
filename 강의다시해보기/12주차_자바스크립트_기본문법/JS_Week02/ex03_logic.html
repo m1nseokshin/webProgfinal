@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실습03 논리 연산자</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <h1>실습 03 — AND · OR · NOT 조건 판단</h1>
+    <p>age, hasTicket, isVIP, isLogin 값을 변경하여 결과를 확인한다.</p>
+    <p id="result" class="result"></p>
+    <hr>
+    <h2>논리 연산자</h2>
+    <ul>
+      <li>&& : 논리곱, 두조건이 모두 참</li>
+      <li>|| : 논리합, 1개이상 참이면 참</li>
+      <li>! : not, 참은 거짓, 거짓은 참으로 반환</li>
+    </ul>
+  </main>
+  <script>
+    const age = 20;
+    const hasTicket = true;
+    const isVIP = false;
+    const isLogin = false;
+    let message = "";
+
+    // AND: 두 조건이 모두 참(age 18세이상이고, 티켓을 가지면 입장가능)
+
+
+    // OR: 하나 이상이 참(vip이거나 나이가 19세이하)
+
+
+    // NOT: 참·거짓 반전
+
+
+    document.querySelector("#result").textContent = message;
+
+    // 3. 로그인 여부 검사
+
+    if (!isLogin) {
+      console.log("로그인이 필요합니다.");
+    }
+  </script>
+</body>
+
+</html>

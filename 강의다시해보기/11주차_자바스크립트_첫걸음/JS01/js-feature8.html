@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 특징8</title>
+</head>
+
+<body>
+    <h1>웹 애플리케이션 만들기</h1>
+    <p>자바스크립트는 단순한 효과를 넘어 <mark>웹 애플리케이션</mark>을 만드는 데 쓰인다. 할 일 관리, 일정 관리, 계산기, 메모장, 영화 검색, 쇼핑몰 장바구니, 채팅, 관리자 대시보드 등이
+        있다.</p>
+    <p>React, Vue, Svelte 같은 프런트엔드 프레임워크도 모두 자바스크립트를 기반으로 한다. 자바스크립트는 현대 웹 개발의 중심 언어이다.</p>
+
+    <hr>
+    <h2>맛보기 · 할 일 목록 앱</h2>
+    <input type="text" id="todo" placeholder="할 일을 입력하세요">
+    <button onclick="addTodo()">추가</button>
+    <ul id="list"></ul>
+    <p><small>목록의 항목을 클릭하면 완료 표시(줄긋기)가 된다.</small></p>
+
+    <script>
+        function addTodo() {
+            const input = document.getElementById("todo");
+            if (input.value === "") return;                 // 빈칸이면 추가하지 않음
+
+            const li = document.createElement("li");        // 새 목록 항목 만들기
+            li.textContent = input.value;
+            li.addEventListener("click", function () {
+                li.style.textDecoration = li.style.textDecoration ? "" : "line-through";
+            });
+
+            document.getElementById("list").appendChild(li); // 목록에 붙이기
+            input.value = "";                                // 입력칸 비우기
+        }
+    </script>
+
+
+</body>
+
+</html>

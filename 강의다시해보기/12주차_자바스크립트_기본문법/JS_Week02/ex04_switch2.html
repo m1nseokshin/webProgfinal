@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실습 04 - switch 전시관 안내</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* 실습 CSS: switch에서 추가하는 클래스에 따라 배경색 변경 */
+        #result.video {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        #result.sound {
+            background-color: #fce7f3;
+            color: #9d174d;
+        }
+
+        #result.vr {
+            background-color: #ede9fe;
+            color: #5b21b6;
+        }
+
+        #result.ai {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+    </style>
+</head>
+
+<body class="practice">
+    <main>
+        <h1>실습 04 - switch · case · break</h1>
+        <p>전시관을 선택한 뒤 버튼을 클릭하여 안내 메시지와 색상을 바꾸어 보자.</p>
+
+        <label for="zone">체험할 전시관</label>
+
+        <!-- 1. 전시관 선택 메뉴 만들기 -->
+        <select id="zone">
+            <option value="">전시관을 선택하세요</option>
+            <option value="video">🎬 영상 아트</option>
+            <option value="sound">🎵 사운드 아트</option>
+            <option value="vr">🥽 VR 체험</option>
+            <option value="ai">🤖 AI 아트</option>
+        </select>
+        <!-- 2. 전시관 입장 버튼과 결과를 출력할 영역을 만든다. -->
+        <button id="btn">전시관 안내 보기</button>
+
+        <p id="result" class="result">전시관을 선택하여 보세요.</p>
+    </main>
+
+    <script>
+        // 1. HTML 요소 선택
+        const zoneSelect = document.querySelector("#zone");
+        const button = document.querySelector("#btn");
+        const result = document.querySelector("#result");
+
+        // 2. 버튼 클릭 이벤트- button.addEventListener(이벤트, 실행함수)
+        ____________________("click", function () {
+            const zone = zoneSelect.value;
+            let guide;
+
+            // 3. 이전에 적용한 색상 클래스 제거
+
+
+            // 4. 선택한 전시관에 따라 문구와 색상 변경
+
+
+
+
+
+
+
+
+
+            // 5. 안내 문구를 화면에 출력
+            result.textContent = guide;
+        });
+    </script>
+</body>
+
+</html>

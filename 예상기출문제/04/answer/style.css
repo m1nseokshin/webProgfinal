@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 36px 20px;
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  background: #eef2ff; color: #16213b;
+  transition: background-color 0.2s ease;
+}
+.wrap {
+  max-width: 600px; margin: 0 auto; background: #fff;
+  border: 1px solid #e2e8f0; border-radius: 18px; padding: 28px;
+  box-shadow: 0 12px 32px rgba(20, 38, 75, 0.08);
+}
+.theme-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0;
+}
+.theme-bar label { font-size: 13px; font-weight: 700; }
+.theme-controls { display: flex; align-items: center; gap: 8px; }
+input[type="color"] { width: 42px; height: 34px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 2px; background: #fff; cursor: pointer; }
+h1 { margin: 0 0 16px; font-size: 24px; }
+.progress-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; }
+.progress-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+#progressFill { height: 100%; width: 0%; background: linear-gradient(90deg, #6a50ee, #408cfe); transition: width 0.25s ease; }
+.add-row { display: flex; gap: 8px; margin-bottom: 16px; }
+#todoInput { flex: 1; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 14px; }
+button { padding: 9px 14px; border: 0; border-radius: 8px; background: #16213b; color: #fff; font-weight: 700; cursor: pointer; font-size: 13px; }
+button.ghost { background: #fff; color: #475569; border: 1px solid #cbd5e1; }
+.todo-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.todo-list li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0;
+}
+.todo-list li span { flex: 1; font-size: 14px; }
+.todo-list li.done span { text-decoration: line-through; color: #94a3b8; }
+.todo-list li button { padding: 5px 10px; font-size: 12px; background: #fee2e2; color: #b91c1c; }

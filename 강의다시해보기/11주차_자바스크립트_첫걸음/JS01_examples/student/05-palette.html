@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11주차 05 · 랜덤 팔레트</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+            background: #F6F4EE;
+            color: #1C1F26;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 40px 20px;
+            transition: background 0.4s;
+        }
+        .tag { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #8A6100; margin: 0; }
+        h1 { margin: 0; font-size: 40px; text-align: center; transition: color 0.3s; }
+        .card {
+            background: #FFFDF7;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(23, 26, 33, 0.08);
+            text-align: center;
+            min-width: 320px;
+        }
+        button {
+            font: inherit;
+            font-weight: 700;
+            padding: 12px 22px;
+            margin: 4px;
+            border: 0;
+            border-radius: 12px;
+            background: #1E222B;
+            color: #F2C230;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+        }
+        button:hover { background: #3A4150; }
+        button:active { transform: scale(0.95); }
+        footer { font-size: 12px; color: #8C93A3; }
+    </style>
+    <style>
+        .palette { display: flex; width: min(720px, 92vw); height: 300px; border-radius: 20px; overflow: hidden; }
+        .swatch {
+            flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 16px;
+            font-family: "JetBrains Mono", Consolas, monospace; font-weight: 700; cursor: pointer;
+            color: #FFFDF7; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+            transition: flex 0.3s;
+        }
+        .swatch:hover { flex: 1.4; }
+        #msg { min-height: 24px; color: #4A5060; }
+    </style>
+</head>
+
+<body>
+    <p class="tag">11주차 · 05 랜덤 팔레트</p>
+    <h1>오늘의 컬러 팔레트</h1>
+    <div class="palette">
+        <div class="swatch" id="s1" onclick="copyColor('s1')"></div>
+        <div class="swatch" id="s2" onclick="copyColor('s2')"></div>
+        <div class="swatch" id="s3" onclick="copyColor('s3')"></div>
+        <div class="swatch" id="s4" onclick="copyColor('s4')"></div>
+        <div class="swatch" id="s5" onclick="copyColor('s5')"></div>
+    </div>
+    <button onclick="generate()">새 팔레트 (스페이스바)</button>
+    <p id="msg">색을 클릭하면 색상 코드가 복사됩니다.</p>
+    <footer>Copyright(c) AIPICK. Jungsoo Bae</footer>
+
+    <script>
+        // 랜덤 색상 코드를 만들어 돌려주는 함수
+        function randomColor() {
+            ___①___ "#" + Math.floor(Math.random() * 16777216).toString(16).padStart(6, "0").toUpperCase();
+        }
+
+        // 칸 하나를 랜덤 색으로 칠하는 함수
+        function paint(id) {
+            const swatch = document.getElementById(id);
+            const color = randomColor();
+            swatch.style.___②___ = color;
+            swatch.textContent = color;
+        }
+
+        // 다섯 칸 모두 칠하기
+        function generate() {
+            paint("s1");
+            paint("s2");
+            paint("s3");
+            paint("s4");
+            paint("s5");
+        }
+
+        // 색을 클릭하면 클립보드에 복사
+        function copyColor(id) {
+            const color = document.getElementById(id).textContent;
+            navigator.clipboard.___③___(color);
+            document.getElementById("msg").textContent = color + " 복사 완료! 피그마나 CSS에 붙여 넣어 보세요.";
+        }
+
+        // 스페이스바를 눌러도 새 팔레트
+        document.addEventListener("keydown", function (event) {
+            if (event.code === "Space") {
+                event.preventDefault();      // 페이지가 스크롤되지 않게
+                generate();
+            }
+        });
+
+        generate();   // 처음 열었을 때 한 번 실행
+    </script>
+</body>
+
+</html>

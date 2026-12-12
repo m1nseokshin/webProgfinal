@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹프로그래밍 기말고사 대비 — 02 실기 훈련</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <style>
+    :root {
+      --sdm-bg: #FFFFFF;
+      --sdm-bg-lavender: #F1F1FB;
+      --sdm-bg-light: #F8F8F8;
+      --sdm-bg-card: #E7EAF6;
+      --sdm-bg-card-alt: #E6EBFF;
+      --sdm-bg-dark: #000000;
+
+      --sdm-ink: #111111;
+      --sdm-ink-kr: #8C8C8C;
+      --sdm-ink-muted: #999999;
+      --sdm-ink-on-dark: #FFFFFF;
+      --sdm-ink-on-dark-kr: rgba(255, 255, 255, 0.68);
+
+      --sdm-soft-pink: #FFE3F2;
+      --sdm-pink: #FF9CD2;
+      --sdm-purple: #95A2FE;
+      --sdm-blue: #408CFE;
+
+      --ok-ink: #166534;
+      --ok-bg: #ECFDF3;
+      --ok-line: #BBF7D0;
+      --err-ink: #B42318;
+      --err-bg: #FEF3F2;
+      --err-line: #FECDCA;
+
+      --sdm-hairline: #E5E7EB;
+      --sdm-radius-card: 12px;
+      --sdm-font: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --sdm-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sdm-inner-width: 1280px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      font-family: var(--sdm-font);
+      background: var(--sdm-bg);
+      color: var(--sdm-ink);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      width: 100%;
+      overflow-x: clip;
+    }
+
+    .sdm-canvas,
+    .sdm-slide,
+    .sdm-inner,
+    .sdm-header-split > *,
+    .sdm-drill-layout > *,
+    .sdm-cheat-grid > * {
+      min-width: 0;
+    }
+
+    .sdm-canvas { width: 100%; background: var(--sdm-bg); overflow-x: clip; }
+    .sdm-inner { width: 100%; max-width: var(--sdm-inner-width); margin: 0 auto; }
+
+    /* Topbar */
+    .sdm-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sdm-hairline);
+      padding: 14px clamp(16px, 5vw, 72px);
+    }
+    .sdm-topbar-inner {
+      max-width: var(--sdm-inner-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sdm-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--sdm-ink);
+    }
+    .sdm-brand-mark {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      border-bottom: 1.5px solid var(--sdm-ink);
+      padding-bottom: 1px;
+    }
+    .sdm-brand-sub { font-size: 11px; color: var(--sdm-ink-muted); }
+    .sdm-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sdm-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--sdm-ink-kr);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .sdm-nav a:hover { color: var(--sdm-ink); background: var(--sdm-bg-light); }
+    .sdm-nav a.is-active {
+      color: var(--sdm-ink);
+      background: var(--sdm-bg-lavender);
+      border-color: rgba(149, 162, 254, 0.4);
+    }
+
+    /* Slides */
+    .sdm-slide {
+      background: var(--sdm-bg);
+      padding: clamp(44px, 5.5vw, 76px) clamp(16px, 5vw, 72px);
+    }
+    .sdm-slide--lavender { background: var(--sdm-bg-lavender); }
+    .sdm-slide--light { background: var(--sdm-bg-light); }
+    .sdm-slide--dark { background: var(--sdm-bg-dark); color: var(--sdm-ink-on-dark); }
+    .sdm-slide--tight {
+      padding-top: clamp(28px, 3.5vw, 44px);
+      padding-bottom: clamp(28px, 3.5vw, 44px);
+    }
+
+    /* Typography */
+    .sdm-eyebrow { font-size: 12px; font-weight: 500; color: var(--sdm-ink); margin-bottom: 10px; }
+    .sdm-slide--dark .sdm-eyebrow { color: var(--sdm-ink-on-dark); }
+    .sdm-title {
+      font-size: clamp(24px, 2.8vw, 36px);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--sdm-ink);
+    }
+    .sdm-title .accent { color: var(--sdm-purple); }
+    .sdm-slide--dark .sdm-title { color: var(--sdm-ink-on-dark); }
+    .sdm-body-en { font-size: 13px; line-height: 1.58; color: var(--sdm-ink); }
+    .sdm-body-kr { font-size: 11.5px; line-height: 1.65; color: var(--sdm-ink-kr); margin-top: 10px; }
+    .sdm-slide--dark .sdm-body-en { color: var(--sdm-ink-on-dark); }
+    .sdm-slide--dark .sdm-body-kr { color: var(--sdm-ink-on-dark-kr); }
+
+    .sdm-centered { max-width: 660px; margin: 0 auto; text-align: center; }
+    .sdm-wordmark {
+      display: inline-block;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      border-bottom: 1.5px solid var(--sdm-ink);
+      padding-bottom: 2px;
+      margin-bottom: 20px;
+    }
+
+    .sdm-header-split {
+      display: grid;
+      grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+      gap: clamp(20px, 4vw, 48px);
+      align-items: start;
+      margin-bottom: 32px;
+    }
+
+    /* Buttons */
+    .sdm-btn {
+      appearance: none;
+      border: 1px solid var(--sdm-ink);
+      background: var(--sdm-ink);
+      color: #FFFFFF;
+      font-family: var(--sdm-font);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .sdm-btn:hover { opacity: 0.86; }
+    .sdm-btn--ghost {
+      background: #FFFFFF;
+      color: var(--sdm-ink);
+      border-color: var(--sdm-hairline);
+    }
+    .sdm-btn--ghost:hover { border-color: var(--sdm-ink); opacity: 1; }
+
+    /* Practical Workspace Layout */
+    .sdm-drill-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+      gap: clamp(20px, 3vw, 40px);
+      align-items: start;
+    }
+
+    /* Mission Sidebar */
+    .sdm-mission-list {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sdm-progress-card {
+      background: #FFFFFF;
+      border: 1px solid var(--sdm-hairline);
+      border-radius: var(--sdm-radius-card);
+      padding: 18px;
+      margin-bottom: 6px;
+    }
+    .sdm-progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .sdm-progress-label { font-size: 11px; font-weight: 600; color: var(--sdm-ink-muted); text-transform: uppercase; }
+    .sdm-progress-pct { font-size: 22px; font-weight: 300; letter-spacing: -0.03em; }
+    .sdm-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--sdm-bg-lavender);
+      overflow: hidden;
+    }
+    .sdm-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sdm-purple), var(--sdm-blue));
+      transition: width 0.25s ease;
+    }
+
+    .sdm-mission-tab {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 1px solid var(--sdm-hairline);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.16s ease;
+    }
+    .sdm-mission-tab:hover { border-color: var(--sdm-ink); }
+    .sdm-mission-tab.is-active {
+      background: var(--sdm-ink);
+      border-color: var(--sdm-ink);
+      color: #FFFFFF;
+    }
+    .sdm-mission-tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--sdm-ink-muted);
+    }
+    .sdm-mission-tab.is-active .sdm-mission-tab-top { color: rgba(255, 255, 255, 0.65); }
+    .sdm-mission-tab-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .sdm-mission-tab-sub {
+      font-size: 11px;
+      color: var(--sdm-ink-kr);
+    }
+    .sdm-mission-tab.is-active .sdm-mission-tab-sub { color: rgba(255, 255, 255, 0.68); }
+    .sdm-tab-badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--sdm-bg-light);
+      color: var(--sdm-ink-kr);
+      font-variant-numeric: tabular-nums;
+    }
+    .sdm-mission-tab.is-done .sdm-tab-badge {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+    .sdm-mission-tab.is-active .sdm-tab-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    /* Mission Stage */
+    .sdm-mission-stage {
+      background: #FFFFFF;
+      border: 1px solid var(--sdm-hairline);
+      border-radius: var(--sdm-radius-card);
+      padding: clamp(22px, 3vw, 38px);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .sdm-mission-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--sdm-hairline);
+    }
+    .sdm-mission-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sdm-mission-note {
+      background: var(--sdm-bg-lavender);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--sdm-ink);
+    }
+
+    /* Step Block */
+    .sdm-step-card {
+      border: 1px solid var(--sdm-hairline);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .sdm-step-head {
+      background: var(--sdm-bg-light);
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--sdm-hairline);
+    }
+    .sdm-step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sdm-ink);
+    }
+    .sdm-step-file {
+      font-family: var(--sdm-mono);
+      font-size: 11px;
+      color: var(--sdm-ink-muted);
+    }
+    .sdm-step-desc {
+      padding: 12px 18px;
+      font-size: 12.5px;
+      color: #444444;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--sdm-hairline);
+    }
+
+    /* Interactive Code Editor Stage */
+    .sdm-code-editor {
+      background: #111111;
+      color: #EAECEF;
+      font-family: var(--sdm-mono);
+      font-size: 12.5px;
+      line-height: 2.15;
+      padding: 18px 20px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .sdm-code-comment { color: #7C8596; }
+
+    .sdm-blank-input {
+      font-family: var(--sdm-mono);
+      font-size: 12.5px;
+      color: #FFFFFF;
+      background: rgba(149, 162, 254, 0.16);
+      border: 1px solid rgba(149, 162, 254, 0.55);
+      border-radius: 6px;
+      padding: 3px 8px;
+      outline: none;
+      vertical-align: baseline;
+      transition: all 0.15s ease;
+    }
+    .sdm-blank-input:focus {
+      background: rgba(149, 162, 254, 0.28);
+      border-color: var(--sdm-purple);
+    }
+    .sdm-blank-input.is-ok {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: #4ADE80;
+      color: #DCFCE7;
+    }
+    .sdm-blank-input.is-err {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: #F87171;
+      color: #FEE2E2;
+    }
+
+    .sdm-step-foot {
+      padding: 12px 18px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--sdm-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .sdm-step-hint { color: var(--sdm-ink-kr); }
+    .sdm-step-status { font-weight: 600; font-size: 12px; }
+    .sdm-step-status.is-ok { color: var(--ok-ink); }
+    .sdm-step-status.is-err { color: var(--err-ink); }
+
+    /* Cheat Sheet Grid */
+    .sdm-cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .sdm-cheat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--sdm-hairline);
+      border-radius: var(--sdm-radius-card);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sdm-cheat-pre {
+      background: var(--sdm-bg-light);
+      border: 1px solid var(--sdm-hairline);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: var(--sdm-mono);
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--sdm-ink);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Footer */
+    .sdm-outro {
+      text-align: center;
+      padding: 64px 24px 56px;
+      border-top: 1px solid var(--sdm-hairline);
+    }
+    .sdm-outro-thanks { font-size: 13px; color: #555555; margin-bottom: 10px; }
+    .sdm-outro-credits { font-size: 11.5px; color: var(--sdm-ink-muted); line-height: 1.8; }
+
+    @media (max-width: 960px) {
+      .sdm-header-split,
+      .sdm-drill-layout,
+      .sdm-cheat-grid {
+        grid-template-columns: 1fr;
+      }
+      .sdm-mission-list { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sdm-topbar">
+    <div class="sdm-topbar-inner">
+      <a class="sdm-brand" href="#top">
+        <span class="sdm-brand-mark">웹프로그래밍 기말</span>
+        <span class="sdm-brand-sub">부산대 · 9~14주차 · 12월 15일 시험</span>
+      </a>
+      <nav class="sdm-nav" aria-label="학습 메뉴">
+        <a href="final_quiz.html">01 필기 퀴즈</a>
+        <a href="final_practical.html" class="is-active">02 실기 훈련</a>
+        <a href="final_slides.html">03 주차별 강의자료</a>
+        <a href="#cheat-sheet">04 핵심 코드 암기표</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="sdm-canvas">
+
+    <!-- 01. Centered Intro Band -->
+    <section class="sdm-slide sdm-slide--lavender sdm-slide--tight">
+      <div class="sdm-inner">
+        <div class="sdm-centered">
+          <span class="sdm-wordmark">실기 훈련</span>
+          <p class="sdm-body-en">
+            9주차부터 14주차 실습 교안과 중간고사 실기 출제 형식을 그대로 반영한 단계별 핵심 로직 빈칸 채우기 훈련실입니다. 주요 CSS와 자바스크립트 코드를 직접 입력하며 손에 익힐 수 있습니다.
+          </p>
+          <p class="sdm-body-kr">
+            실기시험 공지("주요 핵심 코드는 직접 작성하고 외우기를 바랍니다")에 맞춰 7가지 종합실습의 핵심 빈칸을 1단계부터 차례로 반복 훈련합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Interactive Practical Workspace -->
+    <section class="sdm-slide sdm-slide--light">
+      <div class="sdm-inner">
+        <div class="sdm-header-split">
+          <div>
+            <div class="sdm-eyebrow">단계별 빈칸 코딩</div>
+            <h1 class="sdm-title"><span class="accent">핵심 로직</span>을 직접 입력하며<br />손으로 익힙니다.</h1>
+          </div>
+          <div>
+            <p class="sdm-body-en">
+              시험장 환경과 똑같이 주어진 뼈대 코드의 핵심 빈칸을 직접 채워 넣으세요. 공백, 세미콜론, 작은따옴표와 큰따옴표 차이는 자동으로 유연하게 채점합니다.
+            </p>
+            <p class="sdm-body-kr">
+              각 과제의 빈칸을 입력한 뒤 <strong>현재 과제 채점</strong> 버튼을 누르거나 엔터 키로 바로 정답 여부를 확인할 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="sdm-drill-layout">
+          <aside class="sdm-mission-list">
+            <div class="sdm-progress-card">
+              <div class="sdm-progress-row">
+                <span class="sdm-progress-label">전체 숙련도</span>
+                <span class="sdm-progress-pct" id="totalMasteryPct">0%</span>
+              </div>
+              <div class="sdm-track"><div class="sdm-fill" id="totalMasteryFill"></div></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px;">
+                <p class="sdm-body-kr" id="totalMasteryText" style="margin-top:0;">0 / 0 빈칸 완료</p>
+                <button class="sdm-btn sdm-btn--ghost" id="btnResetAllDrill" style="padding:4px 10px; font-size:11px;">전체 초기화</button>
+              </div>
+            </div>
+            <div id="missionTabs" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </aside>
+
+          <div class="sdm-mission-stage" id="missionStage">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Dark Divider -->
+    <section class="sdm-slide sdm-slide--dark sdm-slide--tight">
+      <div class="sdm-inner">
+        <div class="sdm-centered">
+          <div class="sdm-eyebrow">기말고사 핵심 코드 암기표</div>
+          <h2 class="sdm-title">시험 직전 반드시 외울 6가지 패턴</h2>
+          <p class="sdm-body-en" style="margin-top: 14px;">
+            그리드와 미디어 쿼리, 위치 지정과 플렉스박스, 조건문과 클래스 조작, 반복문과 실시간 검색, 진행률·저장소·JSON, Fetch API까지 최빈출 코드 6선을 모았습니다.
+          </p>
+          <p class="sdm-body-kr">
+            시험 직전 5분 동안 눈으로 훑고 손으로 한 번씩 써 보세요. (주의: <code style="color:#FFE3F2;">display: flexbox</code>가 아니라 <code style="color:#95A2FE;">display: flex</code>!)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Must-Memorize Cheat Sheet -->
+    <section id="cheat-sheet" class="sdm-slide">
+      <div class="sdm-inner">
+        <div class="sdm-cheat-grid">
+          <div class="sdm-cheat-card">
+            <div class="sdm-eyebrow" style="margin:0;">01 · CSS Grid와 데스크톱 우선 미디어 쿼리</div>
+            <pre class="sdm-cheat-pre">.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.art-card--featured { grid-column: span 2; }
+
+/* 큰 기준(900px) → 작은 기준(600px) 순서 필수! */
+@media (max-width: 900px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .card { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+  .card__image { height: 100%; aspect-ratio: auto; object-fit: cover; }
+}</pre>
+          </div>
+
+          <div class="sdm-cheat-card">
+            <div class="sdm-eyebrow" style="margin:0;">02 · position 고정 배치와 Flexbox 정렬</div>
+            <pre class="sdm-cheat-pre">.site-header { position: sticky; top: 0; z-index: 30; }
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+/* 카드 위 배지 */
+.hero-visual { position: relative; }
+.hero-stamp  { position: absolute; top: 16px; right: 16px; }
+/* 화면 고정 버튼 */
+.back-top    { position: fixed; right: 25px; bottom: 25px; }
+/* Float 부모 높이 복구 */
+.fixed-parent { display: flow-root; }</pre>
+          </div>
+
+          <div class="sdm-cheat-card">
+            <div class="sdm-eyebrow" style="margin:0;">03 · 입력값 검사, switch &amp; classList</div>
+            <pre class="sdm-cheat-pre">const name = nameInput.value.trim();
+const raw = ageInput.value;
+if (name === "" || raw === "") {
+  result.textContent = "입력하세요.";
+  return; // 빈 값 먼저 검사! Number("") === 0 주의
+}
+const age = Number(raw);
+
+result.classList.remove("ok", "no");
+result.classList.add(allowed ? "ok" : "no");
+
+// 다크모드 토글
+document.body.classList.toggle("dark");
+if (document.body.classList.contains("dark")) { ... }</pre>
+          </div>
+
+          <div class="sdm-cheat-card">
+            <div class="sdm-eyebrow" style="margin:0;">04 · 반복문, DOM 생성 &amp; 실시간 검색</div>
+            <pre class="sdm-cheat-pre">function render() {
+  const keyword = searchInput.value.trim();
+  artList.innerHTML = ""; // 이전 결과 비우기!
+  let found = 0;
+
+  for (const art of arts) {
+    if (art.includes(keyword)) {
+      const li = document.createElement("li");
+      li.textContent = art;
+      artList.appendChild(li);
+      found++;
+    }
+  }
+  countText.textContent = `전체 ${arts.length}개 중 ${found}개 표시`;
+}
+searchInput.addEventListener("input", render); // 괄호 금지!</pre>
+          </div>
+
+          <div class="sdm-cheat-card">
+            <div class="sdm-eyebrow" style="margin:0;">05 · 할 일 진행률과 localStorage · JSON</div>
+            <pre class="sdm-cheat-pre">// 진행률 (0 나눗셈 방지)
+const total = todoList.children.length;
+const done  = todoList.querySelectorAll("input:checked").length;
+let percent = 0;
+if (total > 0) percent = Math.round((done / total) * 100);
+progressFill.style.width = `${percent}%`;
+
+// localStorage (미존재 시 null)
+let color = localStorage.getItem("myColor");
+if (color === null) color = defaultColor;
+localStorage.setItem("myColor", colorInput.value);
+localStorage.removeItem("myColor");
+
+// JSON 변환 &amp; 복원
+const jsonData = JSON.stringify(artwork);
+const restored = JSON.parse(jsonData);</pre>
+          </div>
+
+          <div class="sdm-cheat-card">
+            <div class="sdm-eyebrow" style="margin:0;">06 · Fetch API 비동기 요청 (async / await)</div>
+            <pre class="sdm-cheat-pre">async function getWeather() {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      result.textContent = "가져오지 못하였습니다.";
+      return;
+    }
+    const data = await response.json();
+    temp.textContent = `${data.current.temperature_2m}°C`;
+    humidity.textContent = `습도: ${data.current.relative_humidity_2m}%`;
+  } catch (error) {
+    result.textContent = "네트워크 오류가 발생했습니다.";
+  }
+}
+weatherBtn.addEventListener("click", getWeather);</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sdm-slide sdm-outro">
+      <div class="sdm-outro-thanks">웹프로그래밍 기말고사 대비 학습실</div>
+      <div class="sdm-outro-credits">
+        부산대학교 아트테크놀러지디자인전공 · 실기 핵심 로직 훈련<br />
+        <a href="final_quiz.html" style="color:var(--sdm-blue); text-decoration:none;">← 01 필기 퀴즈로 돌아가기</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 7 PRACTICAL MISSIONS (STEP 01 ~ STEP N)
+    // =========================================================================
+    const MISSIONS = [
+      {
+        id: "m1",
+        num: "과제 01",
+        week: "9~10주차",
+        title: "ARTWAVE · ART PICK 반응형 레이아웃",
+        subtitle: "상단 고정 헤더 · Flexbox · 3열 Grid · 900px·600px 미디어 쿼리",
+        note: "9~10주차 핵심 종합실습입니다. 특히 Desktop-first(@media max-width) 작성 순서(900px → 600px)와 모바일에서 카드 내부를 112px 2열 Grid로 바꾸는 패턴을 정확히 외우세요.",
+        steps: [
+          {
+            title: "1단계 · 고정 헤더와 Flexbox 내비게이션",
+            file: "capstone.css / 01_layout.css",
+            desc: "헤더를 스크롤 시 상단에 고정(sticky)하고, 로고와 메뉴를 Flexbox로 양 끝 정렬(space-between) 및 교차축 가운데 정렬합니다.",
+            hint: "position: sticky; / display: flex; / justify-content: space-between;",
+            lines: [
+              { text: ".site-header {" },
+              { text: "  position: ", blank: { id: "m1_1", width: 10, answer: ["sticky"], placeholder: "상단 고정" }, tail: "; top: 0; z-index: 30;" },
+              { text: "}" },
+              { text: ".header-inner {" },
+              { text: "  display: ", blank: { id: "m1_2", width: 8, answer: ["flex"], placeholder: "플렉스 배치" }, tail: ";" },
+              { text: "  justify-content: ", blank: { id: "m1_3", width: 16, answer: ["space-between"], placeholder: "양끝 정렬" }, tail: ";" },
+              { text: "  align-items: center;" },
+              { text: "}" }
+            ]
+          },
+          {
+            title: "2단계 · 3열 균등 Grid와 대표 카드 2열 확장",
+            file: "02_grid.css / capstone.css",
+            desc: "카드를 3열 균등 그리드로 만들고, 첫 번째 대표 카드(.featured)가 2개 열을 차지하도록 확장합니다.",
+            hint: "display: grid; / repeat(3, minmax(0, 1fr)) 또는 repeat(3, 1fr) / span 2",
+            lines: [
+              { text: ".card-grid {" },
+              { text: "  display: ", blank: { id: "m1_4", width: 8, answer: ["grid"], placeholder: "그리드 배치" }, tail: ";" },
+              { text: "  grid-template-columns: ", blank: { id: "m1_5", width: 28, answer: ["repeat(3, minmax(0, 1fr))", "repeat(3, 1fr)"], placeholder: "3열 균등 그리드" }, tail: ";" },
+              { text: "  gap: 20px;" },
+              { text: "}" },
+              { text: ".art-card--featured {" },
+              { text: "  grid-column: ", blank: { id: "m1_6", width: 10, answer: ["span 2", "1 / 3"], placeholder: "2열 확장" }, tail: ";" },
+              { text: "}" }
+            ]
+          },
+          {
+            title: "3단계 · 데스크톱 우선 미디어 쿼리 (900px 2열 → 600px 모바일 리스트)",
+            file: "03_media.css",
+            desc: "900px 이하에서는 2열, 600px 이하에서는 목록 1열 + 카드 내부를 112px 이미지와 나머지 텍스트 2열 Grid로 전환합니다.",
+            hint: "max-width: 900px / 112px minmax(0, 1fr) / object-fit: cover",
+            lines: [
+              { text: "@media (", blank: { id: "m1_7", width: 16, answer: ["max-width: 900px"], placeholder: "900px 이하 조건" }, tail: ") {" },
+              { text: "  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }" },
+              { text: "}" },
+              { text: "@media (max-width: 600px) {" },
+              { text: "  .card-grid { grid-template-columns: 1fr; }" },
+              { text: "  .card {" },
+              { text: "    display: grid;" },
+              { text: "    grid-template-columns: ", blank: { id: "m1_8", width: 24, answer: ["112px minmax(0, 1fr)", "112px 1fr"], placeholder: "112px + 나머지 열" }, tail: ";" },
+              { text: "  }" },
+              { text: "  .card__image { height: 100%; aspect-ratio: auto; object-fit: ", blank: { id: "m1_9", width: 8, answer: ["cover"], placeholder: "비율 유지 채우기" }, tail: "; }" },
+              { text: "}" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "m2",
+        num: "과제 02",
+        week: "12주차",
+        title: "디지털 아트 페스티벌 입장 확인",
+        subtitle: "입력값 공백 제거·숫자 변환 · if·else if · switch · classList",
+        note: "12주차 종합실습 festival.html 핵심 로직입니다. 빈 값 검사를 Number() 변환보다 먼저(또는 원본 문자열로) 검사하고, classList.remove 후 add하는 흐름을 익히세요.",
+        steps: [
+          {
+            title: "1단계 · 입력값 읽기 및 조건 분기 (빈 값 · 연령 · 예약 체크)",
+            file: "festival.html",
+            desc: "이름은 앞뒤 공백을 제거(trim)하고, 나이는 숫자 변환(Number)합니다. 체크박스 미체크는 !ticket.checked로 검사합니다.",
+            hint: "trim() / Number(ageText) / !ticket.checked",
+            lines: [
+              { text: "button.addEventListener(\"click\", function () {" },
+              { text: "  const name = nameInput.value.", blank: { id: "m2_1", width: 8, answer: ["trim()"], placeholder: "공백 제거()" }, tail: ";" },
+              { text: "  const ageText = ageInput.value;" },
+              { text: "  const age = ", blank: { id: "m2_2", width: 16, answer: ["Number(ageText)"], placeholder: "숫자 변환" }, tail: ";" },
+              { text: "  let message; let allowed = false;" },
+              { text: "  if (name === \"\" ", blank: { id: "m2_3", width: 4, answer: ["||"], placeholder: "또는" }, tail: " ageText === \"\") {" },
+              { text: "    message = \"이름과 나이를 입력하세요.\";" },
+              { text: "  } else if (age < 18) {" },
+              { text: "    message = \"18세 이상만 입장 가능합니다.\";" },
+              { text: "  } else if (", blank: { id: "m2_4", width: 16, answer: ["!ticket.checked", "ticket.checked === false"], placeholder: "예약 미체크" }, tail: ") {" },
+              { text: "    message = \"사전예약을 확인하세요.\";" },
+              { text: "  } else { allowed = true; }" },
+              { text: "});" }
+            ]
+          },
+          {
+            title: "2단계 · switch 전시관 분기 및 classList 결과 색상 변경",
+            file: "festival.html",
+            desc: "선택된 zone.value를 switch로 분기하고(각 case 끝에 break 필수), 기존 ok/no 클래스를 지운 뒤 결과에 따라 클래스를 추가합니다.",
+            hint: "switch (zone.value) / break; / default: / classList.remove(\"ok\", \"no\")",
+            lines: [
+              { text: "", blank: { id: "m2_5", width: 19, answer: ["switch (zone.value)", "switch(zone.value)"], placeholder: "분기문 시작" }, tail: " {" },
+              { text: "  case \"video\": guide = \"영상 아트 전시관\"; ", blank: { id: "m2_6", width: 7, answer: ["break", "break;"], placeholder: "분기 종료" }, tail: ";" },
+              { text: "  case \"sound\": guide = \"사운드 아트 전시관\"; break;" },
+              { text: "  ", blank: { id: "m2_7", width: 9, answer: ["default", "default:"], placeholder: "기본 분기" }, tail: ": guide = \"선택한 전시관\";" },
+              { text: "}" },
+              { text: "result.textContent = message;" },
+              { text: "result.classList.", blank: { id: "m2_8", width: 18, answer: ["remove(\"ok\", \"no\")", "remove('ok', 'no')"], placeholder: "클래스 제거" }, tail: ";" },
+              { text: "if (allowed) { result.classList.add(\"ok\"); }" },
+              { text: "else { result.classList.add(\"no\"); }" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "m3",
+        num: "과제 03",
+        week: "11~12주차",
+        title: "다크모드 전환 및 랜덤 뽑기",
+        subtitle: "classList 토글·포함 확인 · Math.floor(Math.random())",
+        note: "다크모드(ex06_style)와 랜덤 뽑기(03-random-color, ex07_lucky)는 시험 단골 미니 기능입니다. 0~N-1 인덱스와 1~N 정수 공식의 차이를 정확히 구분하세요.",
+        steps: [
+          {
+            title: "1단계 · 다크모드 전환 및 버튼 문구 바꾸기",
+            file: "ex06_style.html",
+            desc: "버튼 클릭 시 document.body의 dark 클래스를 토글하고, dark 클래스 포함 여부에 따라 버튼 글자를 바꿉니다.",
+            hint: "toggle(\"dark\") / contains(\"dark\") / textContent",
+            lines: [
+              { text: "themeBtn.addEventListener(\"click\", function () {" },
+              { text: "  document.body.classList.", blank: { id: "m3_1", width: 14, answer: ["toggle(\"dark\")", "toggle('dark')"], placeholder: "클래스 토글" }, tail: ";" },
+              { text: "  if (document.body.classList.", blank: { id: "m3_2", width: 16, answer: ["contains(\"dark\")", "contains('dark')"], placeholder: "클래스 포함 여부" }, tail: ") {" },
+              { text: "    themeBtn.", blank: { id: "m3_3", width: 12, answer: ["textContent"], placeholder: "텍스트 속성" }, tail: " = \"라이트모드\";" },
+              { text: "  } else {" },
+              { text: "    themeBtn.textContent = \"다크모드\";" },
+              { text: "  }" },
+              { text: "});" }
+            ]
+          },
+          {
+            title: "2단계 · 배열 랜덤 색상(0~N-1) 및 1~4 랜덤 번호 뽑기",
+            file: "03-random-color.html / ex07_lucky.html",
+            desc: "colors 배열에서 무작위 인덱스(0~length-1)를 뽑아 배경색을 바꾸고, 1~4 사이의 랜덤 정수를 생성합니다.",
+            hint: "Math.floor(Math.random() * colors.length) / backgroundColor / + 1",
+            lines: [
+              { text: "const colors = [\"#F2C230\", \"#E4572E\", \"#3A6EA5\", \"#3E8E7E\"];" },
+              { text: "const idx = ", blank: { id: "m3_4", width: 36, answer: ["Math.floor(Math.random() * colors.length)"], placeholder: "0 ~ 배열끝-1 랜덤" }, tail: ";" },
+              { text: "document.body.style.", blank: { id: "m3_5", width: 16, answer: ["backgroundColor", "background"], placeholder: "배경색 속성" }, tail: " = colors[idx];" },
+              { text: "// 1~4 사이의 랜덤 정수 생성" },
+              { text: "const number = Math.floor(Math.random() * 4) ", blank: { id: "m3_6", width: 6, answer: ["+ 1", "+1"], placeholder: "1부터 시작 보정" }, tail: ";" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "m4",
+        num: "과제 04",
+        week: "13주차",
+        title: "반복문 놀이터 및 졸업전시 작품 검색",
+        subtitle: "요소 생성·추가 · for...of · includes · 실시간 input 이벤트",
+        note: "13주차 핵심 패턴입니다. 이전 목록 비우기(innerHTML = \"\"), for...of와 includes() 조합, 결과 0건 처리, 실시간 input 이벤트 연결 순서를 통째로 익히세요.",
+        steps: [
+          {
+            title: "1단계 · for문으로 구구단 및 별 계단 DOM 생성",
+            file: "ex01_loop/script.js",
+            desc: "이전 구구단을 비우고 1~9까지 li를 생성·추가하며, 별 계단은 \"★\".repeat(i)로 5줄 출력합니다.",
+            hint: "innerHTML = \"\" / createElement(\"li\") / appendChild(li) / repeat(i)",
+            lines: [
+              { text: "danList.", blank: { id: "m4_1", width: 14, answer: ["innerHTML = \"\"", "innerHTML = ''"], placeholder: "목록 비우기" }, tail: "; // 이전 결과 지우기" },
+              { text: "if (dan < 2 || dan > 9) { alert(\"2~9 입력\"); return; }" },
+              { text: "for (let i = 1; i <= 9; i++) {" },
+              { text: "  const li = document.", blank: { id: "m4_2", width: 18, answer: ["createElement(\"li\")", "createElement('li')"], placeholder: "li 요소 생성" }, tail: ";" },
+              { text: "  li.textContent = `${dan} × ${i} = ${dan * i}`;" },
+              { text: "  danList.", blank: { id: "m4_3", width: 16, answer: ["appendChild(li)"], placeholder: "자식 요소 추가" }, tail: ";" },
+              { text: "}" },
+              { text: "// 별 계단 5줄" },
+              { text: "for (let i = 1; i <= 5; i++) {" },
+              { text: "  const p = document.createElement(\"p\");" },
+              { text: "  p.textContent = \"★\".", blank: { id: "m4_4", width: 10, answer: ["repeat(i)"], placeholder: "i번 반복()" }, tail: ";" },
+              { text: "  starBox.appendChild(p);" },
+              { text: "}" }
+            ]
+          },
+          {
+            title: "2단계 · 졸업전시 실시간 작품 검색 (for...of + includes)",
+            file: "ex02_gallery/script.js",
+            desc: "arts 배열을 for...of로 순회하며 검색어가 포함된 작품만 li로 추가하고, 입력할 때마다 render()가 실행되게 연결합니다.",
+            hint: "const art of arts / art.includes(keyword) / found === 0 / \"input\", render",
+            lines: [
+              { text: "function render() {" },
+              { text: "  const keyword = searchInput.value.trim();" },
+              { text: "  artList.innerHTML = \"\";" },
+              { text: "  let found = 0;" },
+              { text: "  for (", blank: { id: "m4_5", width: 18, answer: ["const art of arts", "let art of arts"], placeholder: "배열 순회" }, tail: ") {" },
+              { text: "    if (", blank: { id: "m4_6", width: 20, answer: ["art.includes(keyword)"], placeholder: "검색어 포함 조건" }, tail: ") {" },
+              { text: "      const li = document.createElement(\"li\");" },
+              { text: "      li.textContent = art;" },
+              { text: "      artList.appendChild(li);" },
+              { text: "      found++;" },
+              { text: "    }" },
+              { text: "  }" },
+              { text: "  if (", blank: { id: "m4_7", width: 12, answer: ["found === 0"], placeholder: "0건 조건" }, tail: ") { /* 검색 결과 없음 출력 */ }" },
+              { text: "  countText.textContent = `전체 ${arts.length}개 중 ${found}개 표시`;" },
+              { text: "}" },
+              { text: "searchInput.addEventListener(", blank: { id: "m4_8", width: 16, answer: ["\"input\", render", "'input', render"], placeholder: "이벤트명, 함수" }, tail: ");" },
+              { text: "render();" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "m5",
+        num: "과제 05",
+        week: "13~14주차",
+        title: "할 일 목록 및 진행률 막대",
+        subtitle: "children.length · input:checked · Math.round · style.width · remove()",
+        note: "13주차와 14주차에 걸쳐 완성한 가장 중요한 종합 예제입니다. 전체/완료 개수 계산, 0 나눗셈 방지, 진행률 막대 width 변경, 체크박스 change & 삭제 버튼 remove()를 확인하세요.",
+        steps: [
+          {
+            title: "1단계 · updateProgress() — 전체·완료 개수 및 백분율 계산",
+            file: "01_todo/script.js",
+            desc: "todoList의 직접 자식 수(total)와 체크된 input 수(done)를 구하고, total > 0일 때 반올림 백분율을 계산해 막대 너비를 변경합니다.",
+            hint: "todoList.children.length / querySelectorAll(\"input:checked\").length / Math.round((done / total) * 100) / style.width",
+            lines: [
+              { text: "function updateProgress() {" },
+              { text: "  const total = ", blank: { id: "m5_1", width: 24, answer: ["todoList.children.length"], placeholder: "직접 자식 개수" }, tail: ";" },
+              { text: "  const done = todoList.", blank: { id: "m5_2", width: 32, answer: ["querySelectorAll(\"input:checked\").length", "querySelectorAll('input:checked').length"], placeholder: "체크된 input 개수" }, tail: ";" },
+              { text: "  let percent = 0;" },
+              { text: "  if (total > 0) {" },
+              { text: "    percent = ", blank: { id: "m5_3", width: 28, answer: ["Math.round((done / total) * 100)", "Math.round(done / total * 100)"], placeholder: "반올림 백분율" }, tail: ";" },
+              { text: "  }" },
+              { text: "  countText.textContent = `${done} / ${total} 완료`;" },
+              { text: "  progressText.textContent = `${percent}%`;" },
+              { text: "  progressFill.", blank: { id: "m5_4", width: 12, answer: ["style.width"], placeholder: "스타일 너비" }, tail: " = `${percent}%`;" },
+              { text: "}" }
+            ]
+          },
+          {
+            title: "2단계 · 체크박스 완료 전환 및 삭제 버튼 이벤트",
+            file: "01_todo/script.js",
+            desc: "체크박스 change 시 done 클래스를 토글하고, 삭제 버튼 클릭 시 li를 제거한 뒤 매번 updateProgress()를 호출합니다.",
+            hint: "\"change\" / li.classList.toggle(\"done\", check.checked) / li.remove()",
+            lines: [
+              { text: "check.addEventListener(", blank: { id: "m5_5", width: 10, answer: ["\"change\"", "'change'"], placeholder: "변경 이벤트" }, tail: ", function () {" },
+              { text: "  li.classList.toggle(\"done\", ", blank: { id: "m5_6", width: 14, answer: ["check.checked"], placeholder: "체크 상태" }, tail: ");" },
+              { text: "  updateProgress();" },
+              { text: "});" },
+              { text: "del.addEventListener(\"click\", function () {" },
+              { text: "  ", blank: { id: "m5_7", width: 12, answer: ["li.remove()"], placeholder: "요소 삭제()" }, tail: ";" },
+              { text: "  updateProgress();" },
+              { text: "});" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "m6",
+        num: "과제 06",
+        week: "14주차",
+        title: "localStorage 색상 저장 및 JSON 변환·복원",
+        subtitle: "getItem · setItem · removeItem · JSON.stringify · JSON.parse",
+        note: "시험 범위 목록에 명시된 'localStorage, JSON' 및 출제 예고된 <input type>·<label for> 핵심 코드입니다. text(txt 아님!), color, number, checkbox 타입과 label for ↔ id 연결, 저장된 키가 없을 때 null 조건문, stringify ↔ parse 방향을 정확히 외우세요!",
+        steps: [
+          {
+            title: "0단계 · HTML 입력창(<input type>)과 <label for> 연결 (출제 예고)",
+            file: "02_storage/index.html · 03_json/index.html",
+            desc: "레이블 글자를 클릭해도 색상 선택창이 열리도록 for와 id를 연결하고, 색상·텍스트·숫자 입력창의 type 속성을 정확히 작성합니다.",
+            hint: "for=\"colorInput\" / type=\"color\" / type=\"text\" (txt 아님!) / type=\"number\"",
+            lines: [
+              { text: "<label ", blank: { id: "m6_0a", width: 17, answer: ["for=\"colorInput\"", "for='colorInput'"], placeholder: "id 연결 속성" }, tail: ">테마 컬러</label>" },
+              { text: "<input type=\"", blank: { id: "m6_0b", width: 7, answer: ["color"], placeholder: "색상 타입" }, tail: "\" id=\"colorInput\" value=\"#e8f0fe\">" },
+              { text: "<input id=\"titleInput\" type=\"", blank: { id: "m6_0c", width: 6, answer: ["text"], placeholder: "텍스트 타입" }, tail: "\">" },
+              { text: "<input id=\"yearInput\" type=\"", blank: { id: "m6_0d", width: 8, answer: ["number"], placeholder: "숫자 타입" }, tail: "\">" }
+            ]
+          },
+          {
+            title: "1단계 · localStorage 불러오기 · 저장 · 삭제",
+            file: "02_storage/index.html",
+            desc: "myColor 키에서 색상을 불러와 null이면 기본값을 쓰고, 저장 버튼에는 setItem, 초기화 버튼에는 removeItem을 연결합니다.",
+            hint: "localStorage.getItem(\"myColor\") / color === null / setItem / removeItem",
+            lines: [
+              { text: "function showColor() {" },
+              { text: "  let color = ", blank: { id: "m6_1", width: 28, answer: ["localStorage.getItem(\"myColor\")", "localStorage.getItem('myColor')"], placeholder: "저장된 값 읽기" }, tail: ";" },
+              { text: "  if (", blank: { id: "m6_2", width: 14, answer: ["color === null", "!color"], placeholder: "미저장(null) 조건" }, tail: ") { color = defaultColor; }" },
+              { text: "  document.body.style.backgroundColor = color;" },
+              { text: "  colorInput.value = color;" },
+              { text: "  result.textContent = `현재 색상: ${color}`;" },
+              { text: "}" },
+              { text: "saveBtn.addEventListener(\"click\", function () {" },
+              { text: "  localStorage.", blank: { id: "m6_3", width: 32, answer: ["setItem(\"myColor\", colorInput.value)", "setItem('myColor', colorInput.value)"], placeholder: "키·값 저장()" }, tail: ";" },
+              { text: "  showColor();" },
+              { text: "});" },
+              { text: "delBtn.addEventListener(\"click\", function () {" },
+              { text: "  localStorage.", blank: { id: "m6_4", width: 20, answer: ["removeItem(\"myColor\")", "removeItem('myColor')"], placeholder: "키 삭제()" }, tail: ";" },
+              { text: "  showColor();" },
+              { text: "});" }
+            ]
+          },
+          {
+            title: "2단계 · 객체 생성 → JSON.stringify() → JSON.parse()",
+            file: "03_json/index.html",
+            desc: "작품 객체를 만들어 JSON 문자열로 변환하고, 복원 버튼 클릭 시 JSON 문자열을 다시 객체로 파싱해 속성을 출력합니다.",
+            hint: "Number(yearInput.value) / JSON.stringify(artwork) / JSON.parse(jsonData)",
+            lines: [
+              { text: "function convertToJSON() {" },
+              { text: "  const artwork = {" },
+              { text: "    title: titleInput.value," },
+              { text: "    artist: artistInput.value," },
+              { text: "    year: ", blank: { id: "m6_5", width: 22, answer: ["Number(yearInput.value)"], placeholder: "연도 숫자 변환" }, tail: "" },
+              { text: "  };" },
+              { text: "  jsonData = ", blank: { id: "m6_6", width: 22, answer: ["JSON.stringify(artwork)"], placeholder: "JSON 문자열 변환" }, tail: ";" },
+              { text: "  jsonResult.textContent = jsonData;" },
+              { text: "}" },
+              { text: "function convertToObject() {" },
+              { text: "  if (jsonData === \"\") return;" },
+              { text: "  const artwork = ", blank: { id: "m6_7", width: 20, answer: ["JSON.parse(jsonData)"], placeholder: "JS 객체 복원" }, tail: ";" },
+              { text: "  objectResult.textContent = `${artwork.title} / ${artwork.artist} / ${artwork.year}`;" },
+              { text: "}" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "m7",
+        num: "과제 07",
+        week: "14주차",
+        title: "Fetch API — 부산 날씨 비동기 조회",
+        subtitle: "async · await · fetch(url) · response.ok · response.json() · try-catch",
+        note: "14주차 마지막 핵심 주제인 Fetch API입니다. async 함수 선언, await fetch(url), response.ok 검사, await response.json(), 중첩 객체 접근(data.current.temperature_2m), 그리고 이벤트 등록 시 함수 괄호 생략까지 완벽히 암기하세요!",
+        steps: [
+          {
+            title: "1단계 · 비동기 요청(fetch) → 상태 검사 → JSON 파싱 → 화면 출력",
+            file: "04_fetch/index.html",
+            desc: "Open-Meteo API에 날씨 데이터를 요청하고, JSON으로 변환한 뒤 기온과 습도를 화면에 출력합니다.",
+            hint: "async / await fetch(url) / !response.ok / await response.json() / data.current.temperature_2m / getWeather",
+            lines: [
+              { text: "", blank: { id: "m7_1", width: 8, answer: ["async"], placeholder: "비동기 선언" }, tail: " function getWeather() {" },
+              { text: "  result.textContent = \"날씨 정보를 가져오는 중입니다.\";" },
+              { text: "  try {" },
+              { text: "    // TODO 01. 외부 서버에 데이터 요청하기" },
+              { text: "    const response = ", blank: { id: "m7_2", width: 18, answer: ["await fetch(url)"], placeholder: "응답 대기 요청" }, tail: ";" },
+              { text: "    if (", blank: { id: "m7_3", width: 14, answer: ["!response.ok", "response.ok === false"], placeholder: "응답 실패 조건" }, tail: ") {" },
+              { text: "      result.textContent = \"가져오지 못하였습니다.\";" },
+              { text: "      return;" },
+              { text: "    }" },
+              { text: "    // TODO 02. JSON 데이터 변환하기" },
+              { text: "    const data = ", blank: { id: "m7_4", width: 22, answer: ["await response.json()"], placeholder: "JSON 파싱 대기" }, tail: ";" },
+              { text: "    // TODO 03. 필요한 데이터를 화면에 출력하기" },
+              { text: "    temp.textContent = `${", blank: { id: "m7_5", width: 26, answer: ["data.current.temperature_2m"], placeholder: "기온 속성 경로" }, tail: "}°C`;" },
+              { text: "    humidity.textContent = `습도: ${", blank: { id: "m7_6", width: 32, answer: ["data.current.relative_humidity_2m"], placeholder: "상대습도 속성 경로" }, tail: "}%`;" },
+              { text: "    result.textContent = \"날씨 정보를 가져왔습니다.\";" },
+              { text: "  } catch (error) {" },
+              { text: "    result.textContent = \"데이터를 가져오지 못하였습니다.\";" },
+              { text: "  }" },
+              { text: "}" },
+              { text: "// STEP 04. 이벤트 연결 (함수 뒤에 괄호 생략!)" },
+              { text: "weatherBtn.addEventListener(\"click\", ", blank: { id: "m7_7", width: 12, answer: ["getWeather"], placeholder: "실행할 함수명" }, tail: ");" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE & NORMALIZATION
+    // =========================================================================
+    const DRILL_KEY = "webprog_final_practical_v1";
+    let drillSaved = { values: {}, ok: {} };
+    try {
+      const raw = localStorage.getItem(DRILL_KEY);
+      if (raw) drillSaved = JSON.parse(raw);
+    } catch (e) {}
+
+    let activeMissionIdx = 0;
+
+    function saveDrill() {
+      try { localStorage.setItem(DRILL_KEY, JSON.stringify(drillSaved)); } catch (e) {}
+    }
+
+    function normalizeCode(str) {
+      return String(str || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .replace(/\s*([():,;])\s*/g, "$1")
+        .replace(/'/g, "\"")
+        .replace(/;$/, "");
+    }
+
+    function isBlankMatch(blank, userVal) {
+      const u = normalizeCode(userVal);
+      if (!u) return false;
+      return blank.answer.some(ans => normalizeCode(ans) === u);
+    }
+
+    function getMissionBlanks(mission) {
+      const list = [];
+      mission.steps.forEach(s => {
+        s.lines.forEach(l => {
+          if (l.blank) list.push(l.blank);
+        });
+      });
+      return list;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // RENDER SIDEBAR & MASTERY
+    // =========================================================================
+    function renderSidebar() {
+      let totalBlanks = 0;
+      let totalOk = 0;
+
+      const tabsWrap = document.getElementById("missionTabs");
+      tabsWrap.innerHTML = "";
+
+      MISSIONS.forEach((m, idx) => {
+        const blanks = getMissionBlanks(m);
+        const okCount = blanks.filter(b => drillSaved.ok[b.id] === true).length;
+        totalBlanks += blanks.length;
+        totalOk += okCount;
+
+        const btn = document.createElement("button");
+        btn.className = "sdm-mission-tab";
+        if (idx === activeMissionIdx) btn.classList.add("is-active");
+        if (okCount === blanks.length && blanks.length > 0) btn.classList.add("is-done");
+
+        btn.innerHTML = `
+          <div class="sdm-mission-tab-top">
+            <span>${m.num} · ${m.week}</span>
+            <span class="sdm-tab-badge">${okCount}/${blanks.length}</span>
+          </div>
+          <div class="sdm-mission-tab-title">${m.title}</div>
+          <div class="sdm-mission-tab-sub">${m.subtitle}</div>
+        `;
+        btn.addEventListener("click", () => {
+          activeMissionIdx = idx;
+          renderSidebar();
+          renderMission();
+        });
+        tabsWrap.appendChild(btn);
+      });
+
+      const pct = totalBlanks > 0 ? Math.round((totalOk / totalBlanks) * 100) : 0;
+      document.getElementById("totalMasteryPct").textContent = `${pct}%`;
+      document.getElementById("totalMasteryFill").style.width = `${pct}%`;
+      document.getElementById("totalMasteryText").textContent = `${totalOk} / ${totalBlanks} 핵심 빈칸 통과`;
+    }
+
+    // =========================================================================
+    // RENDER ACTIVE MISSION
+    // =========================================================================
+    function renderMission() {
+      const m = MISSIONS[activeMissionIdx];
+      const stage = document.getElementById("missionStage");
+
+      let html = `
+        <div class="sdm-mission-head">
+          <div>
+            <div class="sdm-eyebrow">${m.num} · ${m.week}</div>
+            <h2 class="sdm-title" style="font-size:clamp(20px,2.4vw,28px);">${m.title}</h2>
+            <p class="sdm-body-kr" style="margin-top:6px;">${m.subtitle}</p>
+          </div>
+          <div class="sdm-mission-actions">
+            <button class="sdm-btn" id="btnCheckMission">현재 과제 채점</button>
+            <button class="sdm-btn sdm-btn--ghost" id="btnFillMission">정답 채우기</button>
+            <button class="sdm-btn sdm-btn--ghost" id="btnClearMission">다시 풀기</button>
+          </div>
+        </div>
+
+        <div class="sdm-mission-note">${m.note}</div>
+      `;
+
+      m.steps.forEach((step, sIdx) => {
+        let codeHtml = "";
+        step.lines.forEach(line => {
+          const isComment = !line.blank && line.text.trim().startsWith("//");
+          if (isComment) {
+            codeHtml += `<span class="sdm-code-comment">${escapeHtml(line.text)}</span>\n`;
+          } else if (line.blank) {
+            const b = line.blank;
+            const val = drillSaved.values[b.id] || "";
+            let cls = "sdm-blank-input";
+            if (drillSaved.ok[b.id] === true) cls += " is-ok";
+            else if (drillSaved.ok[b.id] === false) cls += " is-err";
+
+            codeHtml += `${escapeHtml(line.text)}<input type="text" class="${cls}" data-blank="${b.id}" style="width:${Math.max(12, b.width)}ch" placeholder="${escapeHtml(b.placeholder)}" value="${escapeHtml(val)}" autocomplete="off" spellcheck="false" />${escapeHtml(line.tail || "")}\n`;
+          } else {
+            codeHtml += `${escapeHtml(line.text)}\n`;
+          }
+        });
+
+        const stepBlanks = step.lines.filter(l => l.blank).map(l => l.blank);
+        const stepOkCount = stepBlanks.filter(b => drillSaved.ok[b.id] === true).length;
+        const stepJudged = stepBlanks.some(b => drillSaved.ok[b.id] !== undefined);
+        let statusHtml = "";
+        if (stepJudged) {
+          if (stepOkCount === stepBlanks.length) {
+            statusHtml = `<span class="sdm-step-status is-ok">✓ ${stepOkCount}/${stepBlanks.length} 통과</span>`;
+          } else {
+            statusHtml = `<span class="sdm-step-status is-err">${stepOkCount}/${stepBlanks.length} 정답 · 빨간 빈칸을 수정하세요</span>`;
+          }
+        }
+
+        html += `
+          <div class="sdm-step-card">
+            <div class="sdm-step-head">
+              <span class="sdm-step-title">${step.title}</span>
+              <span class="sdm-step-file">${step.file}</span>
+            </div>
+            <div class="sdm-step-desc">${step.desc}</div>
+            <div class="sdm-code-editor">${codeHtml}</div>
+            <div class="sdm-step-foot">
+              <span class="sdm-step-hint" id="hint-${sIdx}" style="display:none;">힌트: <code>${escapeHtml(step.hint)}</code></span>
+              <div style="display:flex; gap:10px; align-items:center; margin-left:auto;">
+                ${statusHtml}
+                <button class="sdm-btn sdm-btn--ghost" style="padding:5px 11px; font-size:11px;" data-toggle-hint="${sIdx}">힌트 보기</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Next/Prev Mission Navigation
+      html += `
+        <div style="display:flex; justify-content:space-between; gap:12px; padding-top:8px;">
+          <button class="sdm-btn sdm-btn--ghost" id="btnPrevMission" ${activeMissionIdx === 0 ? "disabled style='opacity:0.4;cursor:default;'" : ""}>← 이전 과제</button>
+          <button class="sdm-btn" id="btnNextMission">${activeMissionIdx === MISSIONS.length - 1 ? "첫 과제로" : "다음 과제 →"}</button>
+        </div>
+      `;
+
+      stage.innerHTML = html;
+
+      // Bind inputs
+      const allBlanks = getMissionBlanks(m);
+      const blankMap = Object.fromEntries(allBlanks.map(b => [b.id, b]));
+
+      stage.querySelectorAll(".sdm-blank-input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const id = inp.dataset.blank;
+          drillSaved.values[id] = inp.value;
+          if (isBlankMatch(blankMap[id], inp.value)) {
+            drillSaved.ok[id] = true;
+            inp.classList.remove("is-err");
+            inp.classList.add("is-ok");
+            saveDrill();
+            renderSidebar();
+          } else {
+            delete drillSaved.ok[id];
+            inp.classList.remove("is-ok", "is-err");
+            saveDrill();
+          }
+        });
+        inp.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            checkCurrentMission();
+          }
+        });
+      });
+
+      // Hint toggles
+      stage.querySelectorAll("[data-toggle-hint]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById(`hint-${btn.dataset.toggleHint}`);
+          const showing = el.style.display !== "none";
+          el.style.display = showing ? "none" : "inline";
+          btn.textContent = showing ? "힌트 보기" : "힌트 숨기기";
+        });
+      });
+
+      function checkCurrentMission() {
+        allBlanks.forEach(b => {
+          const val = drillSaved.values[b.id] || "";
+          drillSaved.ok[b.id] = isBlankMatch(b, val);
+        });
+        saveDrill();
+        renderSidebar();
+        renderMission();
+      }
+
+      document.getElementById("btnCheckMission").addEventListener("click", checkCurrentMission);
+
+      document.getElementById("btnFillMission").addEventListener("click", () => {
+        allBlanks.forEach(b => {
+          drillSaved.values[b.id] = b.answer[0];
+          drillSaved.ok[b.id] = true;
+        });
+        saveDrill();
+        renderSidebar();
+        renderMission();
+      });
+
+      document.getElementById("btnClearMission").addEventListener("click", () => {
+        allBlanks.forEach(b => {
+          delete drillSaved.values[b.id];
+          delete drillSaved.ok[b.id];
+        });
+        saveDrill();
+        renderSidebar();
+        renderMission();
+      });
+
+      const prevBtn = document.getElementById("btnPrevMission");
+      if (prevBtn && activeMissionIdx > 0) {
+        prevBtn.addEventListener("click", () => {
+          activeMissionIdx--;
+          renderSidebar();
+          renderMission();
+          window.scrollTo({ top: 140, behavior: "smooth" });
+        });
+      }
+      document.getElementById("btnNextMission").addEventListener("click", () => {
+        activeMissionIdx = (activeMissionIdx + 1) % MISSIONS.length;
+        renderSidebar();
+        renderMission();
+        window.scrollTo({ top: 140, behavior: "smooth" });
+      });
+    }
+
+    // Global Reset All Drill
+    (() => {
+      const btn = document.getElementById("btnResetAllDrill");
+      if (!btn) return;
+      let armed = false;
+      let timer = null;
+      const def = btn.textContent;
+      btn.addEventListener("click", () => {
+        if (!armed) {
+          armed = true;
+          btn.textContent = "한 번 더 클릭";
+          btn.style.borderColor = "#B42318";
+          btn.style.color = "#B42318";
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            armed = false;
+            btn.textContent = def;
+            btn.style.borderColor = "";
+            btn.style.color = "";
+          }, 3000);
+          return;
+        }
+        clearTimeout(timer);
+        armed = false;
+        btn.textContent = "초기화됨!";
+        btn.style.borderColor = "";
+        btn.style.color = "";
+        setTimeout(() => { btn.textContent = def; }, 1200);
+        drillSaved = { values: {}, ok: {} };
+        saveDrill();
+        renderSidebar();
+        renderMission();
+      });
+    })();
+
+    // Boot
+    renderSidebar();
+    renderMission();
+  </script>
+</body>
+</html>

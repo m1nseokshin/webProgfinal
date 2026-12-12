@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 기본 문법</title>
+</head>
+
+<body>
+    <h1>자바스크립트 기본문법</h1>
+    <div id="box1"></div>
+    <div id="box2"></div>
+    <div id="box3"></div>
+<!--  -->
+    <hr>
+    <h2>식별자</h2>
+    <p>식별자(identifier)는 변수에 붙이는 이름이다. </p>
+    <p>자바스크립트 식별자 규칙은 다음과 같다.</p>
+    <ul>
+        <li>첫째, 문자, 밑줄(_), 달러 기호($)로 시작할 수 있다.</li>
+        <li>둘째, 첫 글자 뒤에는 숫자를 포함할 수 있다.</li>
+        <li>셋째, let, const, if와 같은 예약어를 식별자로 사용할 수 없다.</li>
+        <li>넷째, 대소문자를 구분한다.</li>
+    </ul>
+    <pre>let name;
+let userName;
+let _count;
+let $price;
+let score1;
+</pre>
+    <pre>
+let 1score;      // 숫자로 시작
+let user-name;   // 하이픈 사용,자바스크립트에서 하이픈은 뺄셈 연산자로 사용
+let let;         // 예약어 사용
+</pre>
+    <hr>
+    <h2> 가격표 출력</h2>
+    <p id="result"></p>
+
+    <script>
+
+        let x = 5
+        let y = 3
+        let z = x + y
+
+        const boxText1 = document.getElementById('box1')
+        const boxText2 = document.getElementById('box2')
+        const boxText3 = document.getElementById('box3')
+
+        //1. 문자열(string)은 글자 데이터를 의미한다. 문자열은 큰따옴표(" ") 또는 작은따옴표(' ') 안에 작성한다.
+        boxText1.textContent = 'hi'
+        //2. 자바스크립트에서는 숫자를 따옴표 없이 작성한다.
+        boxText2.textContent = 10
+        //3. 변수명은 그대로 작성
+        boxText3.textContent = x
+
+        //4. 변수 만들기(let은 값을 변경할 수 있는 변수를 만들 때 사용한다.)
+        let score = 0;
+        //5. 변수 만들기(let은 값을 변경할 수 있는 변수를 만들 때 사용한다.)
+        const title = "JavaScript"
+
+        boxText3.innerHTML = title
+
+        let price = 10000;
+        let count = 3
+        let total = price * count;
+
+        //6. 변수는 프로그램 안에서 값을 기억하고 다시 사용할 수 있게 해 준다.
+        console.log(total);
+
+        //7. 기본 연산자
+        console.log(x + y)
+        console.log(x - y)
+        console.log(x * y)
+        console.log(x / y)
+        console.log(x % y)
+        console.log(x ** y)
+
+        //8. 표현식
+        let lastName = "홍";
+        let firstName = "길동";
+        console.log(lastName + firstName)
+
+        //9. 가격표 출력: 변수를 만들고, 결과를 출력 해 보자.
+        let menu = "국밥"
+        let menuPrice = 12000
+        let order = 3
+        let totalPrice = menuPrice * order
+
+        //템플릿 리터럴
+        const Newresult = document.getElementById('result')
+        Newresult.textContent = "총금액은" + totalPrice + "원이다";
+        // Newresult.innerHTML = `${menu}을 ${order}개 주문하여 청구액은 ${totalPrice}원다.`
+
+        // 논리연산자
+        let age = 20;
+        let height = 170;
+
+        console.log(age >= 12 && height >= 140); // true
+        console.log(age < 12 || height < 140);    // false
+        console.log(!(age >= 12));                // false
+
+
+
+    </script>
+</body>
+
+</html>

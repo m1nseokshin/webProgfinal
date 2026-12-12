@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 특징3</title>
+</head>
+
+<body>
+    <h1>입력값 검사하기</h1>
+    <p>자바스크립트는 사용자가 입력한 값을 확인할 수 있다. 이를 <mark>입력값 검사(유효성 검사)</mark>라고 한다.</p>
+    <p>회원가입이나 로그인 화면에서 입력칸이 비어 있는지, 글자 수가 맞는지, 이메일 형식이 맞는지 등을 검사한다. 입력값을 가져와 조건문으로 검사한 뒤 결과를 화면에 보여 준다.</p>
+
+    <hr>
+    <h2>맛보기</h2>
+    <!-- TODO1. 입력창 생성 
+    <input type="text" id="username" placeholder="이름을 입력하세요"> -->
+    <input type="text" id="username" placeholder="이름을 입력하세요">
+    <button onclick="checkName()">확인</button>
+
+    <!-- TODO2.조건 검사 뒤 결과를 화면에 보여주는 영역 -->
+    <p id="result"></p>
+
+    <!-- TODO3. checkName() 함수로 값을 검사 -->
+    <script>
+        function checkName() {
+            const name = document.getElementById("username").value;
+
+            if (name === "") {
+                document.getElementById("result").textContent = "이름을 입력해야 합니다.";
+            } else {
+                document.getElementById("result").textContent = name + "님, 환영합니다.";
+            }
+        }
+    </script>
+
+
+</body>
+
+</html>

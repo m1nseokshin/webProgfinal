@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>예상문제 05 — JSON &amp; Fetch API 대시보드</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="grid-wrap">
+    <!-- 패널 1: 작품 JSON 변환/복원 -->
+    <section class="panel">
+      <p class="eyebrow">PART 01 · OBJECT &amp; JSON</p>
+      <h2>작품 정보 JSON 변환기</h2>
+      <div class="field">
+        <label for="titleInput">작품명</label>
+        <input id="titleInput" type="text" value="Digital Garden" />
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="artistInput">작가명</label>
+          <input id="artistInput" type="text" value="김아트" />
+        </div>
+        <div class="field">
+          <label for="yearInput">제작연도</label>
+          <input id="yearInput" type="number" value="2026" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="jsonBtn" type="button">JSON으로 변환</button>
+        <button id="objectBtn" type="button" class="ghost">객체로 복원</button>
+      </div>
+      <p class="label-sm">JSON 문자열</p>
+      <p id="jsonResult" class="box">변환 결과</p>
+      <p class="label-sm">복원한 작품 정보</p>
+      <p id="objectResult" class="box">복원 결과</p>
+    </section>
+
+    <!-- 패널 2: 부산 날씨 Fetch API + 랜덤 추천 -->
+    <section class="panel">
+      <p class="eyebrow">PART 02 · FETCH API &amp; RANDOM</p>
+      <h2>부산 전시관 실시간 날씨</h2>
+      <div class="weather-card">
+        <div id="temp" class="temp">-- °C</div>
+        <div id="humidity" class="hum">습도: -- %</div>
+      </div>
+      <button id="weatherBtn" type="button">부산 날씨 가져오기</button>
+      <p id="weatherResult" class="box">버튼을 클릭하여 주세요.</p>
+
+      <hr class="sep" />
+      <h3>오늘의 관람 추천</h3>
+      <button id="recBtn" type="button" class="ghost">랜덤 코스 뽑기</button>
+      <p id="recResult" class="box">추천 코스를 뽑아 보세요.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

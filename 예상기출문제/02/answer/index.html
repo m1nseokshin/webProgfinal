@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>예상문제 02 완성본 — 페스티벌 입장 확인</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">DIGITAL ART FESTIVAL 2026</p>
+    <h1>페스티벌 사전예약 &amp; 입장 확인</h1>
+    <p class="sub">18세 이상이며 사전예약을 완료한 방문객만 입장할 수 있습니다.</p>
+
+    <div class="field">
+      <label for="name">이름</label>
+      <input id="name" type="text" placeholder="이름 입력" />
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="age">나이</label>
+        <input id="age" type="number" placeholder="나이 입력" />
+      </div>
+      <div class="field">
+        <label for="email">이메일</label>
+        <input id="email" type="email" placeholder="art@pusan.ac.kr" />
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="zone">전시관</label>
+        <select id="zone">
+          <option value="video">영상 아트</option>
+          <option value="sound">사운드 아트</option>
+          <option value="vr">VR 체험</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="themeColor">배경 테마 컬러</label>
+        <input id="themeColor" type="color" value="#f3f5fb" />
+      </div>
+    </div>
+
+    <label class="check-row">
+      <input id="ticket" type="checkbox" /> 사전예약 완료
+    </label>
+
+    <button id="checkBtn" type="button">입장 확인</button>
+    <p id="result" class="result">입장 정보를 입력하여 주세요.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

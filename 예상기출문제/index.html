@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹프로그래밍 기말고사 — 실기 예상기출문제 01~05</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --sdm-bg: #FFFFFF;
+      --sdm-bg-lavender: #F1F1FB;
+      --sdm-bg-light: #F8F8F8;
+      --sdm-ink: #111111;
+      --sdm-ink-kr: #8C8C8C;
+      --sdm-purple: #95A2FE;
+      --sdm-hairline: #E5E7EB;
+      --sdm-font: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sdm-font);
+      background: var(--sdm-bg);
+      color: var(--sdm-ink);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--sdm-hairline);
+      padding: 12px clamp(16px, 5vw, 72px);
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-size: 15px; font-weight: 600; text-decoration: none; color: var(--sdm-ink); border-bottom: 1.5px solid var(--sdm-ink); }
+    .nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav a {
+      text-decoration: none; font-size: 12px; font-weight: 500; padding: 6px 13px; border-radius: 999px;
+      color: var(--sdm-ink-kr);
+    }
+    .nav a.is-active { background: var(--sdm-bg-lavender); color: var(--sdm-ink); }
+    .band { padding: clamp(36px, 5vw, 64px) clamp(16px, 5vw, 72px); }
+    .band--lavender { background: var(--sdm-bg-lavender); }
+    .band--light { background: var(--sdm-bg-light); }
+    .inner { max-width: 1240px; margin: 0 auto; }
+    .centered { max-width: 640px; margin: 0 auto; text-align: center; }
+    .title { font-size: clamp(24px, 2.8vw, 34px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 12px; }
+    .title span { color: var(--sdm-purple); }
+    .sub { font-size: 12.5px; color: var(--sdm-ink-kr); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: #fff; border: 1px solid var(--sdm-hairline); border-radius: 12px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .idx { font-size: 11px; color: var(--sdm-ink-kr); font-weight: 600; }
+    .card h2 { font-size: 18px; font-weight: 600; margin: 6px 0 8px; }
+    .card p { font-size: 12.5px; color: #4b5563; }
+    .links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      text-decoration: none; font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 8px;
+      background: #111; color: #fff; border: 1px solid #111;
+    }
+    .btn--ghost { background: #fff; color: #111; border-color: var(--sdm-hairline); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../final_slides.html">웹프로그래밍 기말</a>
+      <nav class="nav">
+        <a href="../final_quiz.html">01 필기 퀴즈</a>
+        <a href="../final_practical.html">02 실기 훈련</a>
+        <a href="../final_slides.html">03 강의자료</a>
+        <a href="index.html" class="is-active">04 예상기출문제 (01~05)</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="band band--lavender">
+    <div class="inner centered">
+      <h1 class="title">클론코딩 <span>예상기출문제</span> 01 ~ 05</h1>
+      <p class="sub">
+        완성본(answer)을 먼저 열어 화면과 동작을 확인한 뒤, VS Code에서 student 폴더의 TODO 빈칸을 직접 채워 똑같이 구현해 보세요.
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--light">
+    <div class="inner">
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="idx">예상문제 01 · 9~10주차 종합</div>
+            <h2>ART PICK 반응형 전시 큐레이션</h2>
+            <p>Sticky 헤더, Flexbox 양끝 정렬, 3열 Grid + featured span 2, 900px 2열 → 600px 112px 가로 리스트 전환</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="01/answer/index.html" target="_blank">완성본 보기</a>
+            <a class="btn btn--ghost" href="01/student/index.html" target="_blank">학생용(빈칸) 보기</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="idx">예상문제 02 · Form 출제예고 + 12주차</div>
+            <h2>페스티벌 사전예약 &amp; 입장 판정기</h2>
+            <p>&lt;label for&gt; 연결, &lt;input type&gt;(text/number/email/color/checkbox), Number("")===0 방지, switch, classList</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="02/answer/index.html" target="_blank">완성본 보기</a>
+            <a class="btn btn--ghost" href="02/student/index.html" target="_blank">학생용(빈칸) 보기</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="idx">예상문제 03 · 10 + 12 + 13주차</div>
+            <h2>졸업전시 실시간 검색 &amp; 다크모드</h2>
+            <p>classList.toggle/contains 다크모드, for...of + includes() 검색, innerHTML="" 초기화, input 실시간 이벤트</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="03/answer/index.html" target="_blank">완성본 보기</a>
+            <a class="btn btn--ghost" href="03/student/index.html" target="_blank">학생용(빈칸) 보기</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="idx">예상문제 04 · 13~14주차</div>
+            <h2>작업실 To-Do 진행률 &amp; 테마 저장</h2>
+            <p>동적 DOM 생성·삭제, children.length &amp; input:checked, 0 나눗셈 방지, localStorage get/set/removeItem</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="04/answer/index.html" target="_blank">완성본 보기</a>
+            <a class="btn btn--ghost" href="04/student/index.html" target="_blank">학생용(빈칸) 보기</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="idx">예상문제 05 · 11 + 14주차</div>
+            <h2>작품 JSON 변환 &amp; 부산 날씨 Fetch</h2>
+            <p>JSON.stringify/parse, async/await fetch(url), response.ok, response.json(), try-catch, Math.random 추천</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="05/answer/index.html" target="_blank">완성본 보기</a>
+            <a class="btn btn--ghost" href="05/student/index.html" target="_blank">학생용(빈칸) 보기</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

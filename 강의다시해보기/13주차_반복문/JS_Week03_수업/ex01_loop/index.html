@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실습 01 · 반복문 놀이터</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="wrap">
+    <h1>반복문 놀이터</h1>
+    <p class="sub">for문으로 같은 일을 여러 번 시켜 보자.</p>
+
+    <h2>① 숫자 1~10 만들기</h2>
+    <div id="numBox" class="num-box"></div>
+
+    <h2>② 구구단</h2>
+    <input id="danInput" type="number" min="2" max="9" value="7">
+    <button id="danBtn" type="button">단 출력</button>
+    <ul id="danList" class="dan-list"></ul>
+
+    <h2>③ 별 계단</h2>
+    <div id="starBox" class="star-box"></div>
+  </main>
+  <script>
+    // 실습 01 · 반복문 놀이터
+    //숫자가 출력될 영역
+    const numBox = document.getElementById("numBox");
+    //dan 입력 #danInput영역
+    const danInput = document.getElementById("danInput");
+    //단출력 #danBtn
+    const danBtn = document.getElementById("danBtn");
+    //구구단 출력 영역 - #danList
+    const danList = document.getElementById("danList");
+    //별 출력 영역 - #starBox
+    const starBox = document.getElementById("starBox");
+
+    // TODO 1: for문으로 1부터 10까지 숫자 동그라미 만들기
+
+    // 구구단 출력 함수
+    function showDan() {
+      const dan = Number(danInput.value);
+      danList.innerHTML = "";   // 이전 결과 지우기
+
+      // TODO 2: 입력값이 2~9가 아니면 경고 후 종료 (지난 시간 조건문 복습)
+
+
+      // TODO 3: for문으로 dan × 1 ~ dan × 9 출력
+
+    }
+
+    // TODO 4: 버튼 클릭 시 showDan 실행, 처음에도 한 번 실행
+
+
+    // TODO 5: 별 계단 5줄 만들기 ("★".repeat(i)는 ★를 i번 반복한 문자열)
+
+
+  </script>
+</body>
+
+</html>

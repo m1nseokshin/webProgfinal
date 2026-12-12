@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>실습05 DOM과 이벤트</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main>
+      <h1>실습 05 — 버튼을 누르면 점수를 판정한다</h1>
+      <h2>DOM과 이벤트란?</h2>
+      <ul>
+        <li>
+          DOM(Document Object Model):자바스크립트가 HTML 요소에 접근하고 내용을
+          변경할 수 있도록 하는 객체 구조이다.
+        </li>
+        <li>
+          이벤트(Event): 버튼 클릭, 키보드 입력 등 웹페이지에서 발생하는
+          동작이다.
+        </li>
+        <li>
+          이벤트 처리: 특정 이벤트가 발생하면 지정한 함수를 실행하는 것이다.
+        </li>
+      </ul>
+      <hr />
+      <p>
+        <mark>중요</mark>: input.value는 숫자 입력창에서도 문자열로 반환되므로,
+        숫자 판정 전에 Number()로 변환한다. 또한 빈 값은 먼저 검사하여야 한다.
+      </p>
+      <hr />
+
+      <!-- 실습 05 — 합격·불합격 판정기 만들기     -->
+      <h2>합격 판정기</h2>
+
+      <label for="score">점수 입력 (0~100)</label>
+      <input id="score" type="number" />
+      <button id="checkBtn">결과 확인</button>
+      <p id="result"></p>
+    </main>
+
+    <script>
+      // 01. HTML 요소 선택
+      document.querySelector("#score"); //입력박스
+      document.querySelector("#checkbtn");
+      document.querySelector("result"); //결과
+
+      // 02. 클릭 이벤트 등록
+      document.addEventListener("click", function () {
+        // 3. 입력값 가져오기const raw = input.value;
+        _________작성_________;
+
+        // 4. 빈 값 검사
+        _________작성_________;
+
+        // 5. 숫자로 변환
+        _________작성_________;
+        // 6. 조건문 실행
+      });
+
+      ael;
+    </script>
+  </body>
+</html>

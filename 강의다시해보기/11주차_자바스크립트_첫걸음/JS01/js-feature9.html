@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 맛보기</title>
+    <style>
+        .lightball {
+            width: 200px;
+        }
+
+        .lightball>img {
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>What Can JavaScript Do?</h1>
+    <p>자바스크립트는 글자뿐 아니라 HTML의 <mark>속성(attribute) 값</mark>도 바꿀 수 있다.</p>
+    <p>아래 예제는 이미지의 <code>src</code> 속성을 바꿔서 전구를 켜고 끈다. 같은 방법으로 <code>href</code>, <code>class</code>,
+        <code>style</code>도 바꿀 수 있다.
+    </p>
+
+    <hr>
+    <h2>맛보기 · 전구 켜고 끄기</h2>
+    <!-- TODO1. Turn on 버튼 만들기 -->
+    <!-- <button onclick="document.getElementById('myImage').src='pic_bulbon.png'">Turn on the light</button> -->
+    <button onclick="document.getElementById('myImage').src='pic_bulbon.png'">Turn on the light</button>
+    <!-- TODO2. Turn off 버튼 만들기 -->
+    <!-- <button onclick="document.getElementById('myImage').src='pic_bulboff.png'">Turn off the light</button> -->
+    <button onclick="document.getElementById('myImage').src='pic_bulboff.png'">Turn off the light</button>
+
+    <!-- TOD03. 전구이미지 -->
+    <!-- <p class="lightball"><img id="myImage" src="pic_bulboff.png"></p> -->
+    <p><img id="myImage" src="pic_bulboff.png"></p>
+
+    <footer><small>Copyright(c) AIPICK. Jungsoo Bae</small></footer>
+</body>
+
+</html>

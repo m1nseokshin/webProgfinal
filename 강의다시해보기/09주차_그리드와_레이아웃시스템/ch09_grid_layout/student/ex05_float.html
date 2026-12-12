@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 07 - Float와 Clear (학생용)</title>
+    <style>
+        /* 비교 실습을 위한 최소한의 스타일 */
+        body {
+            max-width: 720px;
+            margin: 30px auto;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        .sample {
+            display: flow-root;
+            margin-bottom: 18px;
+        }
+
+        .photo {
+            width: 150px;
+            height: 110px;
+            background: lightblue;
+        }
+
+        .parent {
+            border: 2px solid gray;
+        }
+
+        .float-box {
+            float: left;
+            width: 150px;
+            height: 90px;
+            background: lightblue;
+        }
+
+        /* 아래 속성을 직접 작성하고 배치 결과를 확인한다. */
+        .left {
+            /* TODO 1: float: left; margin-right: 16px; */
+
+        }
+
+        .right {
+            /* TODO 2: float: right; margin-left: 16px; */
+
+        }
+
+        .next {
+            /* TODO 3: clear: both; */
+
+        }
+
+        .fixed-parent {
+            /* TODO 4: display: flow-root; */
+
+        }
+
+        .flex-area {
+            /* TODO 5: display: flex; gap: 16px; */
+
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Section 07. Float와 Clear</h1>
+
+    <section>
+        <h2>실습 01. float: left / right</h2>
+        <h3>① float: none (기본값)</h3>
+        <div class="sample">
+            <div class="photo">이미지</div>
+            <p>이미지와 문단이 일반적인 문서 흐름에 따라 위아래로 배치된다.</p>
+        </div>
+
+        <h3>② float: left</h3>
+        <div class="sample">
+            <div class="photo left">이미지</div>
+            <p>디지털 아트는 기술과 예술을 결합한 창작 분야이다. 이미지에 Float를 적용하면 텍스트가 이미지의 옆으로 흐른다. 텍스트가 충분히 길다면 이미지 아래쪽까지 이어질 수 있다. 같은
+                문단이라도 이미지의 배치에 따라 표시되는 위치가 달라진다.</p>
+        </div>
+
+        <h3>③ float: right</h3>
+        <div class="sample">
+            <div class="photo right">이미지</div>
+            <p>미디어 아트는 빛과 소리, 움직임을 활용한다. 이미지를 오른쪽으로 배치하면 텍스트가 왼쪽 공간으로 흐른다. margin을 사용하여 이미지와 텍스트 사이의 간격을 조절할 수 있다.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>실습 02. clear: both</h2>
+        <p>다음 제목이 이미지 아래에서 시작하도록 한다.</p>
+        <div class="sample">
+            <div class="photo left">이미지</div>
+            <p>디지털 아트 전시를 소개한다.</p>
+            <h3 class="next">다음 전시 프로그램</h3>
+        </div>
+    </section>
+
+    <section>
+        <h2>실습 03. 부모 높이와 flow-root</h2>
+        <p>Float 자식만 있을 때 부모의 테두리가 자식을 감싸는지 비교한다.</p>
+        <h3>① flow-root 미적용</h3>
+        <div class="sample">
+            <div class="parent">
+                <div class="float-box">Float 자식</div>
+            </div>
+        </div>
+        <h3>② flow-root 적용</h3>
+        <div class="sample">
+            <div class="parent fixed-parent">
+                <div class="float-box">Float 자식</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>실습 04. Float와 Flexbox 비교</h2>
+        <p>두 요소를 나란히 배치하되, Flexbox에서는 텍스트가 이미지 아래로 감싸지지 않는 점을 확인한다.</p>
+        <div class="flex-area">
+            <div class="photo">이미지</div>
+            <p>Flexbox는 이미지와 문단을 별도의 아이템으로 배치한다. gap으로 간격을 지정하고 결과를 Float와 비교한다.</p>
+        </div>
+    </section>
+</body>
+
+</html>

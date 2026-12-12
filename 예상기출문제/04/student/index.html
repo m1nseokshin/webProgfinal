@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>예상문제 04 — 작업실 To-Do &amp; 테마 저장</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="theme-bar">
+      <label for="colorInput">작업실 배경 테마</label>
+      <div class="theme-controls">
+        <input id="colorInput" type="color" value="#eef2ff" />
+        <button id="saveBtn" type="button">테마 저장</button>
+        <button id="delBtn" type="button" class="ghost">초기화</button>
+      </div>
+    </section>
+
+    <h1>전시 준비 To-Do List</h1>
+    <div class="progress-box">
+      <div class="progress-head">
+        <span id="countText">0 / 0 완료</span>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="track"><div id="progressFill"></div></div>
+    </div>
+
+    <div class="add-row">
+      <input id="todoInput" type="text" placeholder="할 일을 입력하세요" />
+      <button id="addBtn" type="button">+ 추가</button>
+    </div>
+
+    <ul id="todoList" class="todo-list"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>예상문제 03 완성본 — 졸업전시 작품 검색 &amp; 다크모드</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <p class="eyebrow">PNU GRADUATION EXHIBITION</p>
+        <h1>졸업전시 작품 검색</h1>
+      </div>
+      <button id="themeBtn" type="button" class="theme-btn">다크모드</button>
+    </header>
+
+    <div class="search-bar">
+      <input id="searchInput" type="text" placeholder="작품명 검색 (예: 아트, 사운드)" />
+      <p id="countText" class="hint"></p>
+    </div>
+
+    <ul id="artList" class="art-list"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

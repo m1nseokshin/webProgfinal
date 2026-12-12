@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 특징7</title>
+</head>
+
+<body>
+    <h1>간단한 게임 만들기</h1>
+    <p>자바스크립트는 브라우저에서 바로 실행되므로 간단한 게임도 만들 수 있다. <mark>Canvas API</mark>를 사용하면 화면에 도형이나 이미지를 그리고 움직일 수 있다.</p>
+    <p>공 튀기기, 벽돌깨기, 카드 뒤집기, 타자 연습, 퀴즈 게임 등을 만들 수 있다. 원리는 "조금 옮기고 → 다시 그리기"를 아주 빠르게 반복하는 것이다.</p>
+
+    <hr>
+    <h2>맛보기 · 공 튀기기 (캔버스를 클릭하면 색이 바뀐다)</h2>
+    <canvas id="game" width="480" height="270" style="background:#1E222B; border-radius:8px;"></canvas>
+
+    <script>
+        const canvas = document.getElementById("game");
+        const ctx = canvas.getContext("2d");      // 붓 준비
+
+        let x = 60, y = 60;                       // 공의 위치
+        let dx = 3, dy = 2;                       // 한 번에 움직이는 양
+        let color = "#F2C230";
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);   // 지우고
+
+            ctx.beginPath();                                     // 그리고
+            ctx.arc(x, y, 20, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+
+            x = x + dx;                                          // 옮기고
+            y = y + dy;
+            if (x < 20 || x > canvas.width - 20) dx = -dx;       // 벽에 닿으면 방향 반대로
+            if (y < 20 || y > canvas.height - 20) dy = -dy;
+
+            requestAnimationFrame(draw);                         // 반복
+        }
+        draw();
+
+        canvas.addEventListener("click", function () {
+            const colors = ["#F2C230", "#86BFEF", "#A8D88F", "#F2A27C"];
+            color = colors[Math.floor(Math.random() * colors.length)];
+        });
+    </script>
+
+    <footer><small>Copyright(c) AIPICK. Jungsoo Bae</small></footer>
+</body>
+
+</html>

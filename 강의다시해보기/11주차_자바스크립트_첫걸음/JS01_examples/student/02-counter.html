@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11주차 02 · 카운터</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+            background: #F6F4EE;
+            color: #1C1F26;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 40px 20px;
+            transition: background 0.4s;
+        }
+
+        .tag {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #8A6100;
+            margin: 0;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 40px;
+            text-align: center;
+            transition: color 0.3s;
+        }
+
+        .card {
+            background: #FFFDF7;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(23, 26, 33, 0.08);
+            text-align: center;
+            min-width: 320px;
+        }
+
+        button {
+            font: inherit;
+            font-weight: 700;
+            padding: 12px 22px;
+            margin: 4px;
+            border: 0;
+            border-radius: 12px;
+            background: #1E222B;
+            color: #F2C230;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        button:hover {
+            background: #3A4150;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        footer {
+            font-size: 12px;
+            color: #8C93A3;
+        }
+    </style>
+    <style>
+        #number {
+            font-size: 120px;
+            font-weight: 900;
+            margin: 8px 0 16px;
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+
+<body>
+    <p class="tag">11주차 · 02 카운터</p>
+    <div class="card">
+        <p>클릭 카운터</p>
+        <div id="number">0</div>
+        <button onclick="minus()">− 빼기</button>
+        <button onclick="reset()">초기화</button>
+        <button onclick="plus()">+ 더하기</button>
+    </div>
+    <footer>Copyright(c) AIPICK. Jungsoo Bae</footer>
+
+    <script>
+        // 1. 숫자를 기억할 변수 (값이 바뀌므로 let)
+        let count = 0;
+        const number = ___①___;
+
+        // 2. 화면에 숫자를 보여 주는 함수
+        function show() {
+            number.___②___;
+        }
+
+        // 3. 버튼마다 count를 바꾸고 화면에 보여 준다
+        function plus() {
+            count = ___③___;
+            show();
+        }
+
+        function minus() {
+            count = count - 1;
+            show();
+        }
+
+        function reset() {
+            count = ___④___;
+            show();
+        }
+    </script>
+</body>
+
+</html>

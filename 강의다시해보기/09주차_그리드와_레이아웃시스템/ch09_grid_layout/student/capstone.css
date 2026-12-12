@@ -1,0 +1,84 @@
+/* 종합실습 학생용: TODO 01~15를 차례대로 완성한다. */
+:root { --ink:#101630; --muted:#6b7083; --violet:#6a50ee; --line:#e8e9f0; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif; color:var(--ink); background:#fbfaf9; }
+a { color:inherit; text-decoration:none; }
+img { max-width:100%; display:block; }
+.wrap { width:min(1160px,calc(100% - 48px)); margin:0 auto; }
+/* TODO 01: .site-header에 position:sticky; top:0; z-index:30 */
+.site-header { background:#fff; border-bottom:1px solid var(--line);position:sticky; top:0; z-index:30 }
+/* TODO 02: .header-inner을 Flexbox로 가로 정렬 
+display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px;*/
+.header-inner { padding:22px 0; display: flexbox;}
+
+.brand { font-weight:900; font-size:24px; letter-spacing:-1px; }
+.brand span,em { color:var(--violet); font-style:normal; }.brand i { color:#ef9e80; font-size:14px; }
+/* TODO 03: .primary-nav ul을 flex로 나란히 배치하고 gap:30px */
+/* .primary-nav ul{padding:0;margin:0;list-style:none;display:flex;align-items:center;gap:37px} */
+
+.primary-nav ul { list-style:none; padding:0; }
+
+.header-action { display:inline-block; border:1px solid #a3a3bc; padding:10px 18px; border-radius:40px; }
+/* TODO 04: .hero에 display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center */
+
+/* Flexbox Hero */
+.hero { padding:60px 0; }
+.eyebrow { font-size:11px; letter-spacing:2px; color:var(--violet); font-weight:800; }
+.hero h1 { font-size:clamp(44px,5vw,70px); letter-spacing:-3px; line-height:1.18; margin:22px 0; }
+.hero-copy>p { color:#6b7083; line-height:1.8; }
+.pill { display:inline-block; margin-top:15px; background:#101630; color:white; padding:15px 25px; border-radius:40px; }
+/* TODO 05: .hero-metrics를 display:flex; gap:40px */
+/* .hero-metrics{display:flex;gap:39px;margin-top:52px} */
+.hero-metrics { margin-top:30px; }
+.hero-metrics strong { font-size:24px; }.hero-metrics small { font-size:10px; color:#858698; }
+/* TODO 06: .hero-visual에 position:relative 설정 */
+/* .hero-visual{position:relative;min-width:0} */
+.hero-visual img { width:100%; height:400px; object-fit:cover; border-radius:190px 190px 20px 20px; }
+/* TODO 07: .hero-stamp를 부모 오른쪽 상단에 absolute 배치 */
+/* .hero-stamp{position:absolute;top:29px;right:-25px;width:105px;height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:#f6b2a9;color:#522b42;box-shadow:0 12px 24px #453a7524;font-size:10px;font-weight:900;letter-spacing:1px;transform:rotate(13deg)} */
+
+.hero-stamp { background:#f5b3aa; padding:15px; border-radius:50%; width:90px; text-align:center; font-size:11px; }
+.hero-stamp strong { display:block; font-size:25px; }
+.floating-caption { display:inline-block; background:#fff; padding:12px; }
+.section-topline { border-top:1px solid #ddd; padding-top:20px; margin-top:10px; }
+.season { float:right; font-size:10px; color:#888; }
+.section-head h2 { font-size:36px; }.section-head p { color:#858698; }
+
+/* Section heading and filters */
+/* TODO 08: .filters를 flex 및 gap으로 배치 */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 30px}
+
+.filters { margin:24px 0; }
+.filter { display:inline-block; padding:9px 15px; border:1px solid #e0e1e9; border-radius:24px; font-size:12px; }
+.filter.active { background:var(--ink); color:white; }
+
+/* Grid: 2D main and sidebar */
+/* TODO 09: .content-layout에 2열 Grid: minmax(0,1fr) 252px */
+/* .content-layout{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:24px;align-items:start} */
+
+.content-layout { margin-bottom:80px; }
+
+/* TODO 10: .gallery에 2열 Grid 및 gap:18px */
+/* .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} */
+.gallery { }
+.art-card { background:white; border:1px solid var(--line); border-radius:13px; overflow:hidden; margin-bottom:15px; }
+.art-card__image { position:relative; }
+.art-card__image img { width:100%; height:175px; object-fit:cover; }
+/* TODO 11: .art-card--featured에 grid-column:span 2 적용 */
+/* .art-card--featured{grid-column:span 2} */
+.art-card--featured .art-card__image img { height:310px; }
+.tag { position:absolute; left:15px; top:15px; background:white; border-radius:20px; padding:8px; font-size:10px; }
+/* TODO 12: .art-card__meta를 Flexbox로 정렬 */
+/* .art-card__meta{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 19px} */
+.art-card__meta { padding:16px; }
+.art-card h3 { font-size:16px; margin:6px 0; }.category { font-size:10px; color:#7d75ad; }
+.curation { background:#edebfb; padding:26px; border-radius:14px; }.curation h3 { font-size:38px; }.curation p { line-height:1.7; }.curation img { border-radius:10px; width:100%; }
+.banner { background:#171d43; color:white; padding:30px; border-radius:18px; margin-bottom:60px; }.banner a { color:#d8d0ff; }
+.footer { background:#f0eff3; padding:26px 0; }.footer-inner p,.footer-inner span { font-size:12px; color:#777; }
+/* TODO 13: .back-top을 fixed로 화면 오른쪽 아래에 배치 */
+/* .back-top{position:fixed;z-index:40;right:25px;bottom:25px;width:45px;height:45px;display:grid;place-items:center;background:#6650e6;color:white;border-radius:50%;box-shadow:0 8px 20px #33228c33;font-size:20px} */
+
+.back-top { background:var(--violet); color:white; padding:14px; border-radius:50%; }
+/* TODO 14: @media(max-width:720px)에서 hero, content-layout을 1열로 전환 */
+/* TODO 15: @media(max-width:520px)에서 gallery를 1열로 전환하고 featured span 해제 */

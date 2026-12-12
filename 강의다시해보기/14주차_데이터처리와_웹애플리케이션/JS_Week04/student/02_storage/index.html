@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>나만의 컬러 저장하기</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main>
+      <h1>나만의 컬러 저장하기</h1>
+      <p>나만의 테마 컬러를 선택하고 저장하여 보자.</p>
+      <!-- label: 입력창의 이름표
+         for="colorInput" → id가 colorInput인 입력창과 연결
+         → 글자를 클릭해도 색상 선택창이 열림 -->
+      <label for="colorInput">테마 컬러</label>
+      <input type="color" id="colorInput" value="#e8f0fe" />
+      <div class="buttons">
+        <button id="saveBtn">컬러 저장</button>
+        <button id="delBtn">초기화</button>
+      </div>
+      <p id="result">현재 색상</p>
+    </main>
+    <script>
+      // 1. 주요 DOM 요소 선택하기
+      const colorInput = document.getElementById("colorInput");
+      const saveBtn = document.getElementById("saveBtn");
+      const delBtn = document.getElementById("delBtn");
+      const result = document.getElementById("result");
+
+      // 2. 초기 데이터 정의하기
+      const defaultColor = "#e8f0fe";
+
+      // 3. 기능별 함수 작성하기
+      function showColor() {
+        // TODO 01. 저장된 색상 불러오기
+        let color = localStorage.getItem("myColor");
+        if (color === null) {
+          color = defaultColor;
+        }
+        document.body.style.backgroundColor = color;
+        colorInput.value = color;
+        result.textContent = `현재 색상: ${color}`;
+      }
+
+      // 4. 이벤트 연결하기
+      saveBtn.addEventListener("click", function () {
+        // TODO 02. 선택한 색상 저장하기
+        localStorage.setItem("myColor", colorInput.value);
+        showColor();
+      });
+
+      delBtn.addEventListener("click", function () {
+        // TODO 03. 저장된 색상 삭제하기
+        localStorage.removeItem("myColor");
+        showColor();
+      });
+
+      // 5. 프로그램 초기화하기
+      showColor();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>예상문제 02 — 페스티벌 입장 확인</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">DIGITAL ART FESTIVAL 2026</p>
+    <h1>페스티벌 사전예약 &amp; 입장 확인</h1>
+    <p class="sub">18세 이상이며 사전예약을 완료한 방문객만 입장할 수 있습니다.</p>
+
+    <div class="field">
+      <!-- TODO 01: label의 for 속성을 input id와 연결하시오 -->
+      <label ____="name">이름</label>
+      <!-- TODO 02: 이름 입력창 type을 지정하시오 (txt 아님!) -->
+      <input id="name" type="____" placeholder="이름 입력" />
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="age">나이</label>
+        <!-- TODO 02: 숫자 입력창 type을 지정하시오 -->
+        <input id="age" type="____" placeholder="나이 입력" />
+      </div>
+      <div class="field">
+        <label for="email">이메일</label>
+        <!-- TODO 02: 이메일 입력창 type을 지정하시오 -->
+        <input id="email" type="____" placeholder="art@pusan.ac.kr" />
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="zone">전시관</label>
+        <select id="zone">
+          <option value="video">영상 아트</option>
+          <option value="sound">사운드 아트</option>
+          <option value="vr">VR 체험</option>
+        </select>
+      </div>
+      <div class="field">
+        <!-- TODO 01: 글자를 클릭해도 색상 선택창이 열리도록 연결하시오 -->
+        <label ____="themeColor">배경 테마 컬러</label>
+        <!-- TODO 02: 색상 선택기 type을 지정하시오 -->
+        <input id="themeColor" type="____" value="#f3f5fb" />
+      </div>
+    </div>
+
+    <label class="check-row">
+      <!-- TODO 02: 체크박스 type을 지정하시오 -->
+      <input id="ticket" type="____" /> 사전예약 완료
+    </label>
+
+    <button id="checkBtn" type="button">입장 확인</button>
+    <p id="result" class="result">입장 정보를 입력하여 주세요.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

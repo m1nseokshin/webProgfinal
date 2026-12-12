@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>실습 02 | Position 배지와 고정 요소</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+            background: #f5f7fb;
+            color: #16213b;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .panel {
+            width: min(92%, 1050px);
+            margin: 36px auto;
+            padding: 28px;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 12px 38px #14264b10;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 10px;
+        }
+
+        .lead {
+            color: #5d6b85;
+            margin: 0 0 24px;
+            line-height: 1.65;
+        }
+
+        .box {
+            background: #e0eaff;
+            border: 1px solid #adc5fc;
+            color: #173e83;
+            border-radius: 12px;
+            padding: 24px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .hint {
+            background: #eaf7f4;
+            border-left: 4px solid #22a88a;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #1c5b4e;
+        }
+
+        .sticky {
+            background: #243b70;
+            color: white;
+            padding: 20px 5%;
+            /* TODO 3: position:sticky; top:0; z-index:10 */
+
+        }
+
+        .sticky span {
+            font-size: 12px;
+            margin-left: 30px;
+        }
+
+        .visual {
+            position: relative;
+            width: min(500px, 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            /* TODO 1: position:relative */
+
+
+        }
+
+        .visual img {
+            width: 100%;
+            display: block;
+        }
+
+        .badge {
+            background: #ff6584;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 40px;
+            /* TODO 2: position:absolute; top:16px; right:16px */
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            
+
+        }
+
+        .filler {
+            padding-top: 18px;
+            min-height: 900px;
+        }
+
+        .top {
+            background: #315ad7;
+            color: #fff;
+            font-weight: 700;
+            padding: 17px 15px;
+            border-radius: 50%;
+            /* TODO 4: position:fixed; right:24px; bottom:24px */
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="sticky">POSITION LAB <span>Sticky Header · 스크롤하여 확인</span></header>
+    <main class="panel">
+        <h1>실습 02. 카드 배지와 화면 고정 버튼</h1>
+        <p class="lead">카드 오른쪽 위에 NEW 배지를 배치하고, 페이지를 스크롤해도 상단 헤더와 TOP 버튼이 어떻게 움직이는지 살펴본다.</p>
+        <div class="visual"><img src="../image/art02.svg" alt="디지털 작품"><strong class="badge">NEW</strong></div>
+        <p class="hint">카드는 relative, 배지는 absolute, 메뉴는 sticky, TOP 버튼은 fixed이다.</p>
+        <section class="filler">
+            <h2>스크롤 테스트 영역</h2>
+            <p>아래로 스크롤하며 position의 동작 차이를 관찰한다.</p>
+        </section>
+    </main><a class="top" href="#" aria-label="맨 위로 이동">↑ TOP</a>
+</body>
+
+</html>

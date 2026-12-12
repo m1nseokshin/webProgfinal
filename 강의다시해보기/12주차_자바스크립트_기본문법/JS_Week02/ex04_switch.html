@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실습04 switch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <h1>실습 04 — switch · case · break</h1>
+    <h2>switch 구문이란?</h2>
+    <p>switch 조건문은 하나의 변수나 표현식의 값을
+      여러 case와 비교하여 일치하는 경우의 코드를 실행하는 조건문이다.</p>
+    <pre>
+      switch (표현식:비교할 값을 지정) {
+      case 값1:
+      // 값1과 일치할 때 실행
+      break;
+
+      case 값2:
+      // 값2와 일치할 때 실행
+      break;
+
+      default:
+      // 일치하는 값이 없을 때 실행
+      }
+    </pre>
+
+    <h2>break는 왜 필요한가?</h2>
+    <p>break는 현재 switch 문을 종료하는 명령문이다.
+      break를 생략하면 일치하는 case 이후의 코드도 계속 실행될 수 있다.
+      따라서 각각 하나의 메뉴만 선택하도록 만들려면 break를 작성하여야 한다.</p>
+
+    <hr>
+    <p>전시관 값은 JavaScript의 <code>zone</code> 변수를 수정하여 변경한다.</p>
+    <p id="result" class="result"></p>
+  </main>
+  <script>
+    const zone = "video";  // "sound", "vr", "ai"로 변경
+    let guide;
+
+    // if 문 방식
+    // if (zone === "video") {
+    //   console.log("영상 아트 전시관");
+    // } else if (zone === "sound") {
+    //   console.log("사운드 아트 전시관");
+    // } else if (zone === "vr") {
+    //   console.log("VR 체험관");
+    // } else {
+    //   console.log("전시관을 선택하세요.");
+    // }
+
+    //01. switch 조건문으로 변경하기
+
+    document.querySelector("#result").textContent = guide;
+
+    const menu = 1;
+
+    //break가 있는 경우
+    switch (menu) {
+      case 1:
+        console.log("아메리카노");
+        break;
+
+      case 2:
+        console.log("카페라테");
+        break;
+
+      case 3:
+        console.log("아이스티");
+        break;
+    }
+
+    // break가 없는 경우
+
+  </script>
+</body>
+
+</html>

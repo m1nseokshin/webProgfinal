@@ -1,0 +1,8 @@
+body { background-color: #e8f0fe; font-family: "맑은 고딕", sans-serif; padding: 30px; }
+main { max-width: 600px; margin: 0 auto; padding: 30px; background-color: white; border-radius: 15px; }
+h1 { color: #17365d; font-size: 24px; }
+h2 { font-size: 18px; color: #17365d; }
+label { display: block; margin-top: 15px; }
+input { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; }
+button { width: 100%; padding: 12px; margin-top: 15px; background-color: #17365d; color: white; border: none; border-radius: 5px; cursor: pointer; }
+#jsonResult, #objectResult { background-color: #f1f5f9; padding: 15px; border-radius: 5px; overflow-wrap: break-word; }

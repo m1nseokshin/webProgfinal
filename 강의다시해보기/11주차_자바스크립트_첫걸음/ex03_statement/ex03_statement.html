@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자바스크립트 명령문</title>
+</head>
+
+<body>
+    <h1>자바스크립트 명령문</h1>
+
+    <p> 명령문(statement)은 브라우저가 실행하는 하나의 명령 단위이다. </p>
+    <p> 명령문은 값(value), 연산자(operator), 표현식(expression), 키워드(keyword), 주석(comment) 등으로 구성된다.</p>
+
+    <hr>
+    <div id="demo1"></div>
+    <div id="demo2"></div>
+
+    <button id="btn" onclick="changeText()">버튼</button>
+    <div>
+        <p id="number"></p>
+        <p id="result"></p>
+        <button onclick="showResult()">계산하기</button>
+    </div>
+
+    <script>
+        let x, y;
+        x = 5;
+        y = 6;
+
+        console.log(x + y);
+
+        //1.기본 명령문 구성, 종결은 세미클론
+        document.getElementById("demo1").innerHTML = "hello";
+
+        //2.공백-하나의 공백으로 처리
+        document.getElementById("demo1").innerHTML = "   he   llo";
+
+        //3. 가독성을 생각하면 연산자 앞뒤에 공백
+        let z = x + y;
+
+        //4. 가독성을 고려한 적절한 줄바꿈
+        document.getElementById("demo2").innerHTML =
+            "가독성을 고려한 적절한 줄바꿈이 필요하다.";
+
+        //5. 코드블록 - 중괄호{}
+        // 코드 블록(code block)은 여러 개의 명령문을 하나로 묶은 구조
+        function changeText() {
+            const btnText = document.getElementById("btn")
+            btnText.innerText = "눌렀네요";
+        }
+
+        //6. 버튼을 누르면 결과값을 출력 해 보자.
+        function showResult() {
+            let x, y, z;
+            x = 5;
+            y = 3;
+            z = x * y;
+
+            document.getElementById("number").innerHTML = `x * y 결과 <b> ${z} </b>`
+
+        }
+
+    </script>
+</body>
+
+</html>

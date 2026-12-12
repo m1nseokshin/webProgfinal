@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.3 레이아웃과 박스 모델 - 교수용 정답</title>
+    <style>
+        /* 정답 1. padding과 border를 너비/높이에 포함한다. */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        section {
+            border: 1px solid #999;
+            padding: 12px;
+            margin-bottom: 24px;
+        }
+
+        .sample {
+            background: #dcecff;
+            border: 4px solid #3979ba;
+        }
+
+        /* 정답 2. 콘텐츠 너비 제한 및 가운데 정렬 */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 실습 1: content-box는 전역 border-box 설정을 덮어쓴다. */
+        .size-box {
+            width: 220px;
+            padding: 20px;
+            border: 5px solid #3979ba;
+            margin-bottom: 12px;
+        }
+
+        .content-box {
+            box-sizing: content-box;
+            background: #f9d9d9;
+        }
+
+        .border-box {
+            background: #dcecff;
+        }
+
+        /* 정답 3. 안쪽 여백과 바깥쪽 여백 */
+        .spacing {
+            padding: 20px;
+            margin: 24px 0;
+        }
+
+        /* 정답 4. 유동적인 너비에 최소/최대 범위를 적용한다. */
+        .limit {
+            width: 100%;
+            min-width: 200px;
+            max-width: 400px;
+            height: 70px;
+        }
+
+        /* 실습 04. overflow — 영역을 초과하는 콘텐츠 처리 */
+        /* .overflow-box {
+            width: 260px;
+            height: 80px;
+            overflow: auto;
+        } */
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>2.3 레이아웃과 박스 모델</h1>
+        <p>각 속성의 작동 결과를 확인하고 브라우저 크기를 변경하여 비교한다.</p>
+
+        <section>
+            <h2>실습 1. box-sizing</h2>
+            <div class="size-box content-box">content-box: 220px + padding + border</div>
+            <div class="size-box border-box">border-box: padding과 border를 포함하여 220px</div>
+            <p>확인: content-box의 실제 너비는 270px이며 border-box는 220px이다.</p>
+        </section>
+
+        <section>
+            <h2>실습 2. margin과 padding</h2>
+            <div class="sample spacing">이 박스의 안쪽 여백과 바깥쪽 여백을 관찰한다.</div>
+            <div class="sample">다음 박스</div>
+            <p>확인: padding은 테두리 안쪽, margin은 테두리 바깥쪽의 여백이다.</p>
+        </section>
+
+        <section>
+            <h2>실습 3. width, height, min-width, max-width</h2>
+            <div class="sample limit">브라우저 너비를 변경하여 박스 크기를 확인한다.</div>
+            <p>확인: 최대 너비는 400px이며 최소 너비는 200px이다.</p>
+        </section>
+
+        <section>
+            <h2>실습 4. overflow</h2>
+            <div class="sample overflow-box">
+                디지털 아트는 컴퓨터 기술과 예술을 결합한 창작 분야이다.
+                텍스트가 박스의 높이를 초과하면 어떤 현상이 발생하는지 확인한다.
+                overflow 속성을 사용하면 넘친 내용을 스크롤하거나 숨길 수 있다.
+                이 문장은 넘치는 콘텐츠를 확인하기 위하여 추가하였다.
+            </div>
+            <p>확인: overflow를 visible, hidden, auto로 바꾸어 비교하시오.</p>
+            <ul>
+                <li>visible 콘텐츠가 박스 바깥으로 표시된다. 기본값이다.</li>
+                <li>hidden 영역을 초과하는 콘텐츠를 잘라낸다.</li>
+                <li>scroll 스크롤을 통한 콘텐츠 탐색을 지원한다.</li>
+                <li>auto 필요한 경우에 스크롤을 제공한다.</li>
+            </ul>
+
+        </section>
+    </main>
+</body>
+
+</html>

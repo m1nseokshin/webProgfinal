@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 특징6</title>
+</head>
+
+<body>
+    <h1>데이터 저장하기</h1>
+    <p>자바스크립트는 간단한 데이터를 사용자의 브라우저에 저장할 수 있다. 대표적인 기능이 <mark>localStorage</mark>이다.</p>
+    <p>입력한 내용을 저장하면 새로고침하거나 브라우저를 닫았다 열어도 남아 있다. 메모장, 할 일 목록, 설정 저장, 다크모드 상태 저장 등에 쓴다.</p>
+
+    <hr>
+    <h2>맛보기 · 새로고침해도 남는 메모</h2>
+    <input type="text" id="memo" placeholder="메모를 입력하세요">
+    <button onclick="saveMemo()">저장</button>
+    <button onclick="clearMemo()">지우기</button>
+    <p>저장된 메모: <b id="saved"></b></p>
+    <p><small>저장한 뒤 새로고침(F5)해 보자.</small></p>
+
+    <script>
+        // 페이지가 열리면 저장된 값을 꺼내 보여 준다
+        document.getElementById("saved").textContent = localStorage.getItem("memo") || "(없음)";
+
+        function saveMemo() {
+            const text = document.getElementById("memo").value;
+            localStorage.setItem("memo", text);            // 이름표 "memo"로 저장
+            document.getElementById("saved").textContent = text;
+        }
+
+        function clearMemo() {
+            localStorage.removeItem("memo");               // 저장한 값 지우기
+            document.getElementById("saved").textContent = "(없음)";
+        }
+    </script>
+
+    <footer><small>Copyright(c) AIPICK. Jungsoo Bae</small></footer>
+</body>
+
+</html>

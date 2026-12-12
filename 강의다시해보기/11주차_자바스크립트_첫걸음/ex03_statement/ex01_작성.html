@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 삽입</title>
+
+</head>
+
+<body>
+    <h1>자바스크립트 사용법</h1>
+    <p id="box1"></p>
+    <!-- 1. 태그안에 직접 작성한다 -->
+    <div>
+        <button onclick="alert('버튼을 클릭하였습니다.')">버튼</button>
+    </div>
+
+    <!-- 2.HTML 문서 안의 <script> 태그에 작성하기 -->
+    <div>
+        <h2 id="title">처음 문구</h2>
+        <button onclick="changeTitle()">버튼</button>
+    </div>
+
+    <script>
+        function changeTitle() {
+            document.getElementById("title").textContent = "문구를 변경";
+        }
+    </script>
+
+    <!-- 3. head 영역에 작성하기-->
+    <div>
+        <h2 id="demo">처음 문구</h2>
+        <button onclick="changeText()">버튼</button>
+    </div>
+    <script>
+        function changeText() {
+            document.getElementById("demo").innerHTML = "문단 내용이 변경되었습니다.";
+        }
+    </script>
+    <!--4. 외부 영역에 작성하기-->
+    <div>
+        <h2 id="demo2">외부영역에서 불러오기</h2>
+        <button onclick="bgChange()">버튼</button>
+    </div>
+
+    <script src="style.js"></script>
+</body>
+
+</html>

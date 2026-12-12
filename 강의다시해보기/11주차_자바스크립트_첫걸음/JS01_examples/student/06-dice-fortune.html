@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11주차 06 · 주사위와 오늘의 한마디</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+            background: #F6F4EE;
+            color: #1C1F26;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 40px 20px;
+            transition: background 0.4s;
+        }
+        .tag { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #8A6100; margin: 0; }
+        h1 { margin: 0; font-size: 40px; text-align: center; transition: color 0.3s; }
+        .card {
+            background: #FFFDF7;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(23, 26, 33, 0.08);
+            text-align: center;
+            min-width: 320px;
+        }
+        button {
+            font: inherit;
+            font-weight: 700;
+            padding: 12px 22px;
+            margin: 4px;
+            border: 0;
+            border-radius: 12px;
+            background: #1E222B;
+            color: #F2C230;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+        }
+        button:hover { background: #3A4150; }
+        button:active { transform: scale(0.95); }
+        footer { font-size: 12px; color: #8C93A3; }
+    </style>
+    <style>
+        .row { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+        .card { width: 320px; }
+        #dice { font-size: 120px; line-height: 1.1; }
+        #fortune { font-size: 22px; font-weight: 700; min-height: 64px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; }
+        .shake { animation: shake 0.4s; }
+        @keyframes shake {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+    </style>
+</head>
+
+<body>
+    <p class="tag">11주차 · 06 주사위와 오늘의 한마디</p>
+    <div class="row">
+        <div class="card">
+            <div id="dice">🎲</div>
+            <p id="diceText">주사위를 굴려 보세요</p>
+            <button onclick="rollDice()">굴리기</button>
+        </div>
+        <div class="card">
+            <p>디자이너를 위한 오늘의 한마디</p>
+            <div id="fortune">?</div>
+            <button onclick="pickFortune()">뽑기</button>
+        </div>
+    </div>
+    <footer>Copyright(c) AIPICK. Jungsoo Bae</footer>
+
+    <script>
+        // ── 주사위 ──
+        const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+        const dice = document.getElementById("dice");
+
+        function rollDice() {
+            // 0~5 중 하나를 뽑고, 사람이 읽는 숫자는 1~6
+            const index = Math.___①___(Math.random() * 6);
+            dice.textContent = faces[index];
+            document.getElementById("diceText").textContent = (index ___②___) + "이(가) 나왔습니다!";
+
+            // 흔들리는 애니메이션: 클래스를 뺐다가 다시 붙인다
+            dice.classList.remove("shake");
+            void dice.offsetWidth;          // 브라우저가 변화를 알아채도록 하는 요령
+            dice.classList.add("shake");
+        }
+
+        // ── 오늘의 한마디 ──
+        const messages = [
+            "오늘은 여백이 답이다.",
+            "색 하나만 바꿔도 분위기가 달라진다.",
+            "Ctrl + S 는 자주, 많이.",
+            "오늘 만든 코드가 내일의 포트폴리오.",
+            "AI에게 묻고, 내 말로 설명하자.",
+            "작은 버튼 하나가 큰 경험을 만든다."
+        ];
+
+        function pickFortune() {
+            const index = Math.floor(Math.random() * messages.length);
+            document.getElementById("fortune").textContent = ___③___;
+        }
+    </script>
+</body>
+
+</html>

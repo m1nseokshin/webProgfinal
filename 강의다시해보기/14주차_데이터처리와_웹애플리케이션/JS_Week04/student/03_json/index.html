@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 디지털 아트 작품 정보</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <h1>나의 디지털 아트 작품 정보</h1>
+        <p>작품 정보를 JSON으로 변환하고 다시 객체로 복원한다.</p>
+        <label for="titleInput">작품명</label>
+        <input id="titleInput" type="text">
+        <label for="artistInput">작가명</label>
+        <input id="artistInput" type="text">
+        <label for="yearInput">제작연도</label>
+        <input id="yearInput" type="number">
+        <button id="jsonBtn">JSON으로 변환하기</button>
+        <h2>JSON 문자열</h2>
+        <p id="jsonResult">변환 결과</p>
+        <button id="objectBtn">객체로 복원하기</button>
+        <h2>복원한 작품 정보</h2>
+        <p id="objectResult">복원 결과</p>
+    </main>
+    <script>
+        // STEP 01. 주요 DOM 요소 선택하기
+        const titleInput = document.getElementById("titleInput");
+        const artistInput = document.getElementById("artistInput");
+        const yearInput = document.getElementById("yearInput");
+        //JSON변환 버튼
+        const jsonBtn = document.getElementById("jsonBtn");
+        //JSON변환 버튼
+        const objectBtn = document.getElementById("objectBtn");
+        const jsonResult = document.getElementById("jsonResult");
+        const objectResult = document.getElementById("objectResult");
+
+        // STEP 02. 초기 데이터 정의하기
+        let jsonData = "";
+
+        // STEP 03. 기능별 함수 작성하기
+        function convertToJSON() {
+            // TODO 01. 작품 정보 객체 만들기
+            _______작성________
+            // TODO 02. 객체를 JSON 문자열로 변환하기
+            _______작성________
+            // TODO 02: 이곳에 변환 코드를 작성한다.
+            _______작성________
+        }
+
+        function convertToObject() {
+            if (jsonData === "") return;
+            // TODO 03. JSON 문자열을 객체로 복원하기
+            _______작성________
+            _______작성________
+        }
+
+        // STEP 04. 이벤트 연결하기
+        jsonBtn.addEventListener("click", convertToJSON);
+        objectBtn.addEventListener("click", convertToObject);
+
+        // STEP 05. 프로그램 초기화하기
+        titleInput.value = "Digital Garden";
+        artistInput.value = "김아트";
+        yearInput.value = 2026;
+    </script>
+</body>
+
+</html>

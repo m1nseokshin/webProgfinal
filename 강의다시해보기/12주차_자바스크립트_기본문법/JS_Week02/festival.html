@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>종합실습 페스티벌 입장확인</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 입장 결과를 표현하는 수업용 CSS */
+        #result.ok {
+            color: #176138;
+            background: #e5f7e9;
+        }
+
+        #result.no {
+            color: #a51c29;
+            background: #ffecec;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>🎨 디지털 아트 페스티벌 입장 확인</h1>
+        <p class="hint">가상 행사: 18세 이상이며 사전예약을 완료한 경우 입장할 수 있다.</p>
+        <label for="name">이름</label>
+        <input id="name" type="text" placeholder="이름 입력">
+        <label for="age">나이</label>
+        <input id="age" type="number" placeholder="나이 입력">
+        <label class="check-label"><input id="ticket" type="checkbox"> 사전예약 완료</label>
+        <label for="zone">전시관</label>
+        <select id="zone">
+            <option value="video">영상 아트</option>
+            <option value="sound">사운드 아트</option>
+            <option value="vr">VR 체험</option>
+        </select>
+        <button id="checkBtn">입장 확인</button>
+        <p id="result" class="result" aria-live="polite">입장 정보를 입력하여 주세요.</p>
+    </main>
+    <script>
+        // STEP 1. 입력 요소 선택
+        const nameInput = 
+    const ageInput = 
+    const ticket = 
+    const zone = 
+    const button = 
+    const result =
+
+            // STEP 2. 클릭 이벤트
+            button.addEventListener("click", function () {
+                const name = 
+        const ageText = 
+        const age =
+
+                    let message;
+                let allowed = false;
+
+                // STEP 3. 유효성 검사 - if / else if / else
+                if (_____________작성________________) {
+                    message = "이름과 나이를 입력하세요.";
+                } else if (_____________작성________________) {
+                    message = "나이를 다시 확인하세요.";
+                } else if (age < 18) {
+                    message = "18세 이상만 입장 가능합니다.";
+                } else if (_____________작성________________) {
+                    message = "사전예약을 확인하세요.";
+                } else {
+                    allowed = true;
+                    let guide;
+
+                    // STEP 4. switch로 전시관 분류
+                    switch (zone.value) {
+                        case "video":
+                            guide = "🎬 영상 아트 전시관";
+                            break;
+                        case "sound":
+                            guide = "🎵 사운드 아트 전시관";
+                            break;
+                        case "vr":
+                            guide = "🥽 VR 체험관";
+                            break;
+                        default:
+                            guide = "선택한 전시관";
+                    }
+                    message = `${name}님, 입장 가능합니다!\n${guide}으로 안내합니다.`;
+                }
+
+                // STEP 5. DOM과 CSS 클래스 변경
+                result.textContent = message;
+                _____________작성________________
+                if (allowed) {
+                    result.classList.add("ok");
+                } else {
+                    result.classList.add("no");
+                }
+            });
+    </script>
+</body>
+
+</html>
