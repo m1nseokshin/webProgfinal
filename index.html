@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹프로그래밍 기말고사 대비 학습 허브</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f6f8;
+      --ink: #111111;
+      --muted: #555962;
+      --line: #e4e6eb;
+      --accent: #0066ff;
+      --accent-soft: #eef4ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 64px 0 80px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 0 44px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--bg);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+      box-shadow: 0 12px 32px rgba(17, 17, 17, 0.06);
+    }
+    .card--primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .card--primary .card-desc { color: rgba(255, 255, 255, 0.78); }
+    .card--primary .card-num { color: #7db0ff; }
+    .card-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .card-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+    .card-cta {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 40px 0 56px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="eyebrow">부산대학교 웹프로그래밍 기말고사 대비</span>
+    <h1>9~14주차 이론·실기<br />통합 학습실</h1>
+    <p class="lead">
+      필기 4지선다 및 코드 빈칸 단답형 퀴즈, 실기 빈칸 훈련, 주차별 개념 슬라이드, 그리고 클론코딩 예상 기출문제 5세트를 한곳에서 바로 열어 복습할 수 있습니다.
+    </p>
+
+    <section class="grid">
+      <a class="card card--primary" href="final_quiz.html">
+        <div>
+          <div class="card-num">01 · 필기 퀴즈</div>
+          <h2 class="card-title">4지선다 &amp; 코드 빈칸 단답형</h2>
+          <p class="card-desc">
+            총 87문항(4지선다 59 + 코드 빈칸 28). 개념 집중·교수님 픽·오답 노트 필터와 즉시 채점/모의고사 모드를 지원합니다.
+          </p>
+        </div>
+        <div class="card-cta">퀴즈 풀기 →</div>
+      </a>
+
+      <a class="card" href="final_practical.html">
+        <div>
+          <div class="card-num">02 · 실기 빈칸 훈련</div>
+          <h2 class="card-title">핵심 로직 빈칸 채우기</h2>
+          <p class="card-desc">
+            9~14주차 주요 실습 코드의 핵심 빈칸을 단계별로 직접 입력하고 즉시 정답을 확인하는 실기 훈련 페이지입니다.
+          </p>
+        </div>
+        <div class="card-cta">실기 훈련 →</div>
+      </a>
+
+      <a class="card" href="final_slides.html">
+        <div>
+          <div class="card-num">03 · 개념 슬라이드</div>
+          <h2 class="card-title">9~14주차 핵심 정리 덱</h2>
+          <p class="card-desc">
+            교안과 블로그 핵심 내용, 색상 구분 코드, 예제 정답 해설을 16:9 슬라이드와 키보드 방향키로 넘기며 학습합니다.
+          </p>
+        </div>
+        <div class="card-cta">슬라이드 보기 →</div>
+      </a>
+
+      <a class="card" href="%EC%98%88%EC%83%81%EA%B8%B0%EC%B6%9C%EB%AC%B8%EC%A0%9C/index.html">
+        <div>
+          <div class="card-num">04 · 클론코딩 예상문제</div>
+          <h2 class="card-title">실전 클론코딩 5회분</h2>
+          <p class="card-desc">
+            완성본 화면을 보고 핵심 로직 빈칸을 채우는 실전 모의 문제 01~05번과 정답 코드를 확인할 수 있습니다.
+          </p>
+        </div>
+        <div class="card-cta">예상문제 열기 →</div>
+      </a>
+    </section>
+
+    <footer>
+      <span>시험 범위: 9~14주차 (그리드·반응형·자바스크립트·저장소·JSON·Fetch)</span>
+      <span>워드프레스 제외 · 교수님 강조 핵심 반영</span>
+    </footer>
+  </main>
+</body>
+</html>
